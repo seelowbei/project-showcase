@@ -4,7 +4,7 @@ Instructions for coding agents (Codex, Claude Code, others). This file is the so
 
 ## Project
 
-The static website for `cellow.space`: a personal homepage plus the Expenses Tracker landing, privacy, terms and support pages. Hand-written HTML and CSS, intended for Cloudflare Workers Static Assets. The site has no packages, JavaScript or backend; `deploy/` pins Wrangler for CI only. The apps it describes live in the separate `expenses-tracker` and `url-shortener` repositories.
+The static website for `cellow.space`: a personal homepage plus the Expenses Tracker landing, privacy, terms and support pages. Hand-written HTML and CSS, intended for Cloudflare Workers Static Assets. The site has no packages, JavaScript or backend; `deploy/` pins Wrangler for CI and `infra/` is the Pulumi program. The apps it describes live in the separate `expenses-tracker` and `url-shortener` repositories.
 
 `README.md` covers editing, deployment and the pre-launch checklist. Read the relevant section before changing copy or headers.
 
@@ -18,6 +18,7 @@ site/_headers          Cloudflare response headers, including the CSP
 site/404.html          custom not-found page
 scripts/               check-site, check-pr-title, build-staging and smoke (.mjs) and their tests
 deploy/                pinned Wrangler and the staging config; nothing here is published
+infra/                 Pulumi: the Worker and its custom domain (setup steps in infra/README.md)
 dist/                  staging build output (gitignored)
 .github/workflows/     ci.yml (`check`) and pr-title.yml (`pr-title`), both required on main; deploy.yml
 .claude/hooks/         agent safety hooks, shared by Claude Code and Codex
@@ -53,7 +54,7 @@ Before calling a site change done, run the site checks, load every affected page
 ## Delivery
 
 - **PRs:** `ci.yml` runs the checks, tests and a Wrangler dry run, without secrets.
-- **Staging:** every merge to `main` runs `deploy.yml`: CI, deploy to the `cellow-space-staging` Worker, then a smoke test of `main-staging.cellow.space`. The user attaches the domain by hand; keep `routes` out of the Wrangler config.
+- **Staging:** every merge to `main` runs `deploy.yml`: CI, deploy to the `cellow-space-staging` Worker, then a smoke test of `main-staging.cellow.space`. Pulumi (`infra/`) creates the Worker and attaches the domain, from the user's laptop; keep `routes` out of the Wrangler config and code out of the Pulumi program.
 - **Production (not built):** publishing a GitHub release (`vX.Y.Z`, on `main`) will deploy to `cellow.space`, and `www` will redirect to it through a Cloudflare rule. Don't build it unless asked.
 - Commit hashes here are SHA-256 (64 characters). Don't assume 40.
 
@@ -71,5 +72,6 @@ Before calling a site change done, run the site checks, load every affected page
 - **Merge PRs, publish or edit releases, or run workflows.** Merges and releases will deploy. `protect-main.mjs` blocks the `gh` commands for both agents; ask the user.
 - **Commit or push unless asked.**
 - **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (`url-shortener` and `expenses-tracker` manage their own records with Pulumi; the user manages the apex and `www`). Ask the user to run them.
+- **Change infrastructure:** no `pulumi up`, `destroy`, `refresh`, `import`, `cancel`, `state`, `stack init/rm` or `config set/rm`. `pulumi preview` is fine. Ask the user to apply.
 - **Touch secrets:** never read, print or commit `.env` or `.dev.vars` files, or API tokens. `.claude/hooks/protect-secrets.mjs` blocks file access for both agents.
 - **Edit the sibling app repositories** as part of a task here.
