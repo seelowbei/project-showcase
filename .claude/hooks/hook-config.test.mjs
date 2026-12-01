@@ -5,13 +5,17 @@
 // node can't run, the command must exit 2 (block the tool call) instead of
 // failing open.
 import { execFileSync, spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { describe, it } from "node:test";
+import { after, describe, it } from "node:test";
 import assert from "node:assert/strict";
 
 const repo = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
 const nodeDir = dirname(process.execPath);
+const brokenNodeDir = mkdtempSync(join(tmpdir(), "broken-node-"));
+writeFileSync(join(brokenNodeDir, "node"), "#!/bin/sh\nexit 127\n", { mode: 0o755 });
+after(() => rmSync(brokenNodeDir, { recursive: true, force: true }));
 
 const commandsFrom = (file) =>
   JSON.parse(readFileSync(join(repo, file), "utf8")).hooks.PreToolUse.flatMap((group) =>
@@ -40,8 +44,8 @@ describe("hook commands", () => {
   for (const { file, command, secrets } of hooks) {
     const name = `${file} ${secrets ? "protect-secrets" : "protect-main"}`;
 
-    it(`${name}: blocks (exit 2) when node is missing`, () => {
-      const out = run(command, harmless, "/usr/bin:/bin");
+    it(`${name}: blocks (exit 2) when node can't run`, () => {
+      const out = run(command, harmless, `${brokenNodeDir}:/usr/bin:/bin`);
       assert.equal(out.status, 2, out.stderr);
       assert.match(out.stderr, /safety hook could not run/);
     });

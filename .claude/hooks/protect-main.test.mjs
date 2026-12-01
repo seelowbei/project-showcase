@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { blockedPush, simpleCommands } from "./protect-main.mjs";
+import { blockedGh, blockedPush, simpleCommands } from "./protect-main.mjs";
 
 const onBranch = (branch, pushTarget = branch ? `origin/${branch}` : "") => () => ({ branch, pushTarget });
 
@@ -78,6 +78,42 @@ it("simpleCommands splits on shell operators and strips quotes", () => {
   assert.deepEqual(simpleCommands(`a 'b c' && d "e\\"f"; g | h`), [["a", "b c"], ["d", 'e"f'], ["g"], ["h"]]);
 });
 
+describe("blockedGh", () => {
+  for (const cmd of [
+    "gh pr merge 1 --squash",
+    "gh pr merge --auto",
+    "rtk gh pr merge 1",
+    "gh -R o/r pr merge 1",
+    "gh pr -R o/r merge 1",
+    "npm test && gh release create v1.0.0",
+    "gh release new v1.0.0",
+    "gh release edit v1.0.0 --draft=false",
+    "gh workflow run deploy.yml",
+    "gh run rerun 123",
+    "gh api -X PUT repos/o/r/pulls/1/merge",
+    "gh api --method=POST repos/o/r/releases",
+    "gh api repos/o/r/releases -f tag_name=v1.0.0",
+    "gh api repos/o/r/actions/workflows/deploy.yml/dispatches -f ref=main",
+    "gh api graphql -f query='mutation { mergePullRequest(input: {}) { clientMutationId } }'",
+  ]) {
+    it(`blocks ${cmd}`, () => assert.ok(blockedGh(cmd)));
+  }
+  for (const cmd of [
+    "gh pr view 1",
+    "gh pr create --title x --body 'then gh pr merge'",
+    "gh release list",
+    "gh release view v1.0.0",
+    "gh run view 1",
+    "gh run watch 1",
+    "gh api repos/o/r/releases",
+    "gh api repos/o/r/issues/1/comments -f body=hi",
+    "echo 'gh release create v1.0.0'",
+    "git merge feature",
+  ]) {
+    it(`allows ${cmd}`, () => assert.equal(blockedGh(cmd), null));
+  }
+});
+
 describe("hook script", () => {
   const script = new URL("./protect-main.mjs", import.meta.url).pathname;
   const run = (command, cwd) =>
@@ -95,6 +131,11 @@ describe("hook script", () => {
     } finally {
       rmSync(repo, { recursive: true, force: true });
     }
+  });
+
+  it("denies a merge through the script", () => {
+    const out = run("gh pr merge 1", tmpdir());
+    assert.match(JSON.parse(out.stdout).hookSpecificOutput.permissionDecisionReason, /gh pr merge/);
   });
 
   it("ignores other tools and bad input", () => {

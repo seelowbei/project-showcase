@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// PreToolUse hook: deny agent `git push` that would update `main`.
+// PreToolUse hook: deny agent `git push` that would update `main`, and the `gh`
+// commands that merge, release or run a workflow (merges and releases deploy).
 // Shared by Claude Code (.claude/settings.json) and Codex (.codex/hooks.json).
 //
 // A push is blocked when it names main as a destination (`main`, `HEAD:main`,
@@ -188,6 +189,36 @@ export function blockedPush(commandLine, cwd, state = repoState) {
   return null;
 }
 
+const GH_BLOCKED = {
+  pr: ["merge"],
+  release: ["create", "new", "edit", "delete", "delete-asset", "upload"],
+  workflow: ["run", "enable", "disable"],
+  run: ["rerun"],
+};
+const GH_API_PATH = /\/(?:merge|merges|releases|dispatches|rerun|rerun-failed-jobs)(?:[/?]|$)/;
+const GH_API_WRITE = /^(?:-X|--method|-f|-F|--field|--raw-field|--input)/;
+
+/** Returns the `gh` command in `commandLine` that would merge, release or run a workflow, or null. */
+export function blockedGh(commandLine) {
+  for (const words of simpleCommands(commandLine)) {
+    const at = words.findIndex((w) => w === "gh" || w.endsWith("/gh"));
+    if (at < 0) continue;
+    const args = [];
+    for (let i = at + 1; i < words.length; i++) {
+      if (["-R", "--repo", "--hostname"].includes(words[i])) i += 1;
+      else args.push(words[i]);
+    }
+    const [group, action] = args.filter((w) => !w.startsWith("-"));
+    if (Object.hasOwn(GH_BLOCKED, group ?? "") && GH_BLOCKED[group].includes(action)) return `gh ${group} ${action}`;
+    if (group === "api") {
+      const write = args.some((w) => GH_API_WRITE.test(w));
+      if (write && args.some((w) => GH_API_PATH.test(w))) return "gh api merge, release or workflow call";
+      if (args.some((w) => /mergePullRequest|enablePullRequestAutoMerge|createRelease/.test(w))) return "gh api mutation";
+    }
+  }
+  return null;
+}
+
 async function main() {
   let raw = "";
   for await (const chunk of process.stdin) raw += chunk;
@@ -198,16 +229,19 @@ async function main() {
     return; // not our business; let other checks decide
   }
   if (payload.tool_name !== "Bash") return;
-  const reason = blockedPush(commandText(payload.tool_input?.command), payload.cwd || process.cwd());
-  if (!reason) return;
+  const command = commandText(payload.tool_input?.command);
+  const gh = blockedGh(command);
+  const push = blockedPush(command, payload.cwd || process.cwd());
+  if (!gh && !push) return;
   process.stdout.write(
     JSON.stringify({
       hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
-        permissionDecisionReason:
-          `Blocked: agents must not push to main (${reason}). ` +
-          "Push a feature branch and open a PR; if the checkout is on main, create a branch first.",
+        permissionDecisionReason: gh
+          ? `Blocked: agents must not merge, release or run workflows (${gh}). Ask the user to do it.`
+          : `Blocked: agents must not push to main (${push}). ` +
+            "Push a feature branch and open a PR; if the checkout is on main, create a branch first.",
       },
     }),
   );
