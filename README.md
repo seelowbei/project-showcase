@@ -8,7 +8,7 @@ Publish only the contents of `site/`. The HTML files are the editable source, no
 
 - `/`: personal homepage with both projects and About section.
 - `/expenses/`: Expenses Tracker introduction, data-flow explanation, beta limits, and native accessible FAQ disclosures.
-- `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: clearly marked pre-launch drafts.
+- `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: Singapore-law policies effective 1 December 2026, and the support page.
 - `404.html`: custom not-found page.
 - `_headers`: Cloudflare static-asset response headers, including a no-script content security policy.
 
@@ -35,7 +35,7 @@ Pulumi creates the Workers, domains and redirects from a laptop; see `infra/READ
 
 `www.cellow.space` redirects to `cellow.space`, and HTTP redirects to HTTPS on both environments.
 
-**Release:** publish a release whose tag is `vX.Y.Z` on a commit of `main` that has deployed to staging, then approve the run. A release publishes everything in `site/`, including the draft policy pages. Release tags can't be moved or deleted, so fix a bad release with a new one.
+**Release:** publish a release whose tag is `vX.Y.Z` on a commit of `main` that has deployed to staging, then approve the run. A release publishes everything in `site/`, including the policy pages. Release tags can't be moved or deleted, so fix a bad release with a new one.
 
 **Roll back:** run the Release workflow from `main` with the tag of an earlier release, then approve it. Emergency: redeploy an older version in the Cloudflare dashboard, then roll back here too so that GitHub and Cloudflare agree.
 
@@ -47,13 +47,12 @@ The site is intentionally labelled “Preparing for public beta.” It does not 
 
 The following need owner input or verification against the deployed app:
 
-- Public operator name, support email, effective policy date, jurisdiction and eligibility details.
-- Confirm whether expense records are isolated per user or shared, and disclose the actual access model.
-- Retention of ledger/account data, processing records, logs and backups; account-deletion process and completion time.
-- Confirm provider terms for processing, retention, and model training before making statements about them.
-- Review and finalise the privacy policy and terms. Remove draft notices and `noindex` only after the text is complete. Apply the same updates to related landing-page links and support content.
-- Implement and verify the 50-account cap and 5 accepted uploads per user per calendar day in Asia/Singapore in the APP backend. The static site only describes these limits. Retry/deletion quota rules remain a proposed app decision, not an implemented website feature.
-- Check processing capacity for up to 250 new receipts daily, including retries, and communicate queue delays honestly.
+- The private and PDPA data protection contact is `cellowspaceadmin@gmail.com`. The policies use Singapore law, name `@seelowbei` as operator, and limit the beta to people aged 18 or over living in Singapore.
+- Make the app's own `/privacy` and `/terms` match these pages, or link to these instead, so that users see one set of terms.
+- Add an unticked acceptance step at sign-in in the app, covering the terms, age and residence, and the privacy policy including overseas transfers. Record the version accepted.
+- Confirm the Cloudflare and Google terms that cover overseas transfers under the PDPA, and provider statements on processing, retention and model training.
+- Implement and verify the account cap (not stated on the site) and 5 accepted uploads per user per calendar day in Asia/Singapore in the APP backend. The static site only describes these limits. Retry/deletion quota rules remain a proposed app decision, not an implemented website feature.
+- Check processing capacity for the account cap at 5 receipts per user daily, including retries, and communicate queue delays honestly.
 - Verify production registration and authentication. Then change the landing-page primary action to “Join the beta” linking to the verified application URL (`https://expenses.cellow.space` is the repository's intended address), and add an existing-user sign-in action.
 - Use `https://cellow.space/expenses/` as the app homepage; link its privacy and terms URLs in the Google consent configuration. Keep the name exactly “Expenses Tracker.” Verify domain ownership and complete Google's applicable publication process separately.
 

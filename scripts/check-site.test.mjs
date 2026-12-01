@@ -65,7 +65,7 @@ describe("checkSite", () => {
     ["a missing doctype", edit("index.html", /<!doctype html>/i, ""), /missing doctype/],
     ["a changed footer", edit("expenses/index.html", ">Support</a></footer>", ">Help</a></footer>"), /<footer> differs/],
     ["a changed header", edit("404.html", ">About<", ">Info<"), /<header> differs/],
-    ["a draft without noindex", edit("expenses/privacy/index.html", /<meta name="robots"[^>]*>/, ""), /must be noindex/],
+    ["a not-found page without noindex", edit("404.html", /<meta name="robots"[^>]*>/, ""), /must be noindex/],
     ["noindex on a public page", inHead('<meta name="robots" content="noindex">'), /unexpected noindex/],
     ["a weakened CSP", edit("_headers", "script-src 'none'", "script-src 'none' 'unsafe-inline'"), /script-src 'none'/],
     ["a removed CSP", edit("_headers", /.*Content-Security-Policy.*/, ""), /CSP for/],
