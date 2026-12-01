@@ -13,7 +13,7 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: npm
-    directory: /deploy
+    directories: [/deploy, /infra]
     schedule:
       interval: monthly
     cooldown:

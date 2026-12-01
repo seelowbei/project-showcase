@@ -34,6 +34,20 @@ describe("buildStaging", () => {
   });
 });
 
+it("Pulumi, Wrangler and the deploy workflow agree on the Worker and hostname", () => {
+  const read = (path) => readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8");
+  const pulumi = read("infra/index.ts");
+  const wrangler = read("deploy/wrangler.staging.jsonc");
+  const workflow = read(".github/workflows/deploy.yml");
+  const name = /"name": "([^"]+)"/.exec(wrangler)[1];
+  const hostname = /hostname: "([^"]+)"/.exec(pulumi)[1];
+  assert.ok(pulumi.includes(`name: "${name}"`));
+  assert.equal(/url: https:\/\/(\S+)/.exec(workflow)[1], hostname);
+  assert.ok(workflow.includes(`smoke.mjs https://${hostname} `));
+  assert.ok(!/"routes?"\s*:/.test(wrangler));
+  assert.ok(!pulumi.includes("new cloudflare.WorkersScript("));
+});
+
 it("expectedHeaders reads only the /* block", () => {
   assert.deepEqual(expectedHeaders("/*\n  A: b: c\n\n/x\n  D: e\n"), [["A", "b: c"]]);
 });

@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "cellow-space-staging",
   "compatibility_date": "2026-11-11",
-  // No routes here: the user attaches main-staging.cellow.space by hand, so CI needs no DNS or route permission.
+  // No routes here: Pulumi (infra/) attaches the custom domain, so CI needs no DNS or route permission.
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
