@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(*wrangler deploy*)",
+      "Bash(*wrangler versions deploy*)",
+      "Bash(*wrangler pages deploy*)",
+      "Bash(*wrangler triggers deploy*)",
+      "Bash(*wrangler rollback*)",
+      "Bash(*wrangler delete*)",
+      "Bash(*wrangler secret*)",
+      "Bash(*cf deploy*)",
+      "Read(./**/.dev.vars)",
+      "Edit(./**/.dev.vars)",
+      "Read(./**/.dev.vars.local)",
+      "Edit(./**/.dev.vars.local)",
+      "Read(./**/.dev.vars.staging)",
+      "Edit(./**/.dev.vars.staging)",
+      "Read(./**/.dev.vars.production)",
+      "Edit(./**/.dev.vars.production)",
+      "Read(./**/.env)",
+      "Edit(./**/.env)",
+      "Read(./**/.env.local)",
+      "Edit(./**/.env.local)",
+      "Read(./**/.env.*.local)",
+      "Edit(./**/.env.*.local)",
+      "Read(./**/.env.development)",
+      "Edit(./**/.env.development)",
+      "Read(./**/.env.staging)",
+      "Edit(./**/.env.staging)",
+      "Read(./**/.env.production)",
+      "Edit(./**/.env.production)",
+      "Read(./**/.env.test)",
+      "Edit(./**/.env.test)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|MultiEdit|Write|NotebookEdit|Grep|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-secrets.mjs\" || { echo 'Blocked: the protect-secrets safety hook could not run (is node on PATH? try asdf reshim). Fix it, then retry.' >&2; exit 2; }",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-main.mjs\" || { echo 'Blocked: the protect-main safety hook could not run (is node on PATH? try asdf reshim). Fix it, then retry.' >&2; exit 2; }",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

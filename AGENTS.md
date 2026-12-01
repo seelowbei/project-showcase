@@ -1,0 +1,56 @@
+# AGENTS.md
+
+Instructions for coding agents (Codex, Claude Code, others). This file is the source of truth; `CLAUDE.md` imports it.
+
+## Project
+
+The static website for `cellow.space`: a personal homepage plus the Expenses Tracker landing, privacy, terms and support pages. Hand-written HTML and CSS, intended for Cloudflare Workers Static Assets. There is no build step, package manager, JavaScript or backend. The apps it describes live in the separate `expenses-tracker` and `url-shortener` repositories.
+
+`README.md` covers editing, deployment and the pre-launch checklist. Read the relevant section before changing copy or headers.
+
+## Layout
+
+```text
+site/                  everything that is published; the HTML is the source
+site/assets/           shared styles.css and favicon.svg
+site/expenses/         Expenses Tracker pages (index, privacy, terms, support)
+site/_headers          Cloudflare response headers, including the CSP
+site/404.html          custom not-found page
+.claude/hooks/         agent safety hooks, shared by Claude Code and Codex
+```
+
+## Commands
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1 --directory site   # preview on http://127.0.0.1:4173
+node --test ".claude/hooks/*.test.mjs"                          # hook tests (from the repo root)
+```
+
+The preview server does not apply `_headers` or custom 404 routing, so it cannot verify either.
+
+Before calling a site change done, load every affected page over HTTP, check its links, assets and anchors resolve, and check there is no horizontal overflow at 320, 768, 1024 and 1440 px. Run the hook tests after changing `.claude/hooks/`, `.claude/settings.json` or `.codex/hooks.json`.
+
+## Hard constraints
+
+- **Static only.** No JavaScript, packages, build step, third-party fonts, analytics or external runtime requests.
+- **Keep the CSP intact.** It blocks scripts, inline styles and external assets. Styling goes in `site/assets/styles.css`, with no `style` attributes or `<style>` blocks.
+- **Navigation and footer are repeated in each page.** Update every copy together.
+- **Use root-relative URLs** for internal links and assets.
+- **Don't overstate the product.** Make no claim about registration, Google verification, data handling or limits that hasn't been verified against the deployed app.
+- **Drafts stay drafts.** Keep the draft notices and `noindex` on privacy, terms and support until the user says the text is final. Don't invent operator, contact, date or retention details.
+- **Keep the name exactly "Expenses Tracker".**
+
+## Conventions
+
+- **Branches and PRs:** branch off `main`, open a PR.
+- **Atomic commits:** one logical change each, with a Conventional Commits message (`feat:`, `fix:`, `docs:`, `chore:`). Stage by file or hunk, never `git add -A` across unrelated changes.
+- **Accessibility:** one `h1` per page, no duplicate IDs, native elements such as `<details>` for interaction.
+- **Comments:** none by default. Keep one only when removing it would lead a reader to break something.
+
+## Do not
+
+- **Push to `main` or merge into it.** `.claude/hooks/protect-main.mjs` blocks the push. Push a feature branch and open a PR. Check `git status -sb` before committing, since the user may have switched branches between turns.
+- **Commit or push unless asked.**
+- **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (the zone is managed by Pulumi in `url-shortener`). Ask the user to run them.
+- **Touch secrets:** never read, print or commit `.env` or `.dev.vars` files, or API tokens. `.claude/hooks/protect-secrets.mjs` blocks file access for both agents.
+- **Edit the sibling app repositories** as part of a task here.
