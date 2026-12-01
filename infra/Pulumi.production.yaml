@@ -3,3 +3,4 @@ config:
   cellow-space:workerName: cellow-space
   cellow-space:hostname: cellow.space
   cellow-space:zoneName: cellow.space
+  cellow-space:zoneId: 3e7ed690a0d29cc55c20b1469a01c17b

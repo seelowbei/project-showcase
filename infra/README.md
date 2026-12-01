@@ -59,7 +59,7 @@ Check it with `node scripts/smoke.mjs https://main-staging.cellow.space --noinde
 | `staging` | `Pulumi.staging.yaml` | `cellow-space-staging` | `main-staging.cellow.space` |
 | `production` | `Pulumi.production.yaml` | `cellow-space` | `cellow.space` |
 
-Each file holds only those settings, the account ID (not a secret) and the zone name. The token stays in the shell, never in stack config.
+Each file holds only those settings, the account ID, the zone name and, for production, the zone ID (neither ID is a secret). The token stays in the shell, never in stack config.
 
 ## One-time setup (production)
 
@@ -97,6 +97,28 @@ Do this when you are ready for `cellow.space` to serve the site: step 4 makes it
    ```
 
 6. Revoke the Pulumi token, then publish the first release.
+
+## Redirects
+
+The `production` stack also owns the zone's redirect rules and the `www` record:
+
+- `www.cellow.space` (HTTP and HTTPS) to `https://cellow.space`, keeping the path and query.
+- HTTP to HTTPS for `cellow.space` and `main-staging.cellow.space` only. `expenses` shares the zone and is left alone.
+
+They use 302 until verified, because browsers cache a 301.
+
+Before the first apply:
+
+1. In Cloudflare, open Rules and check that the zone has **no redirect rules**. A zone has one redirect ruleset, so existing rules must be moved into `index.ts` first. Stop if there are any.
+2. Create a short-lived Pulumi token with the two permissions above, plus these on the `cellow.space` zone: **DNS, Edit** and **Single Redirect, Edit**.
+3. Note and delete the existing `www` record. Leave every other record alone.
+4. Apply. The plan should create only a `DnsRecord` and a `Ruleset`:
+
+   ```bash
+   pulumi -C infra up --stack production
+   ```
+
+5. Check them: `node scripts/check-redirects.mjs cellow.space --www` and `node scripts/check-redirects.mjs main-staging.cellow.space`.
 
 ## Notes
 
