@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // PreToolUse hook: deny agent `git push` that would update `main`, and the `gh`
-// commands that merge, release, approve a deploy or run a workflow (merges and releases deploy).
+// commands that merge, release, approve a deploy, run a workflow, change settings or secrets, or
+// reveal the token. `gh api` writes are allowed only to issues and pulls.
 // Shared by Claude Code (.claude/settings.json) and Codex (.codex/hooks.json).
 //
 // A push is blocked when it names main as a destination (`main`, `HEAD:main`,
@@ -194,13 +195,80 @@ const GH_BLOCKED = {
   release: ["create", "new", "edit", "delete", "delete-asset", "upload"],
   workflow: ["run", "enable", "disable"],
   run: ["rerun"],
+  secret: ["set", "delete", "remove"],
+  variable: ["set", "delete", "remove"],
+  repo: ["edit", "delete", "rename", "archive", "unarchive"],
+  auth: ["token", "login", "refresh", "logout", "switch"],
+  alias: ["set", "import"],
+  extension: ["install", "exec"],
+  "ssh-key": ["add", "delete"],
+  "gpg-key": ["add", "delete"],
 };
-const GH_API_PATH = /\/(?:merge|merges|releases|dispatches|pending_deployments|deployment_protection_rule|rerun|rerun-failed-jobs)(?:[/?]|$)/;
-const GH_API_WRITE = /^(?:-X|--method|-f|-F|--field|--raw-field|--input)/;
+const API_SHORT_WITH_VALUE = "XHfFqtp";
+const API_LONG_WITH_VALUE = ["--method", "--header", "--field", "--raw-field", "--input", "--jq", "--template", "--preview", "--cache", "--hostname"];
+/** The only REST writes agents need. Anything else could approve a deploy or weaken a protection. */
+const API_WRITABLE = /^\/?repos\/[^/]+\/[^/]+\/(?:issues|pulls)(?:\/[\w/-]*)?$/;
+const HTTP_CLIENTS = /^(?:.*\/)?(?:curl|wget|http|https|httpie|xh)$/;
+const SHELLS = /^(?:.*\/)?(?:sh|bash|zsh|dash)$/;
 
-/** Returns the `gh` command in `commandLine` that would merge, release or run a workflow, or null. */
+function parseApi(args) {
+  const positional = [];
+  const options = [];
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg.startsWith("--")) {
+      const eq = arg.indexOf("=");
+      if (eq > 0) options.push([arg.slice(0, eq), arg.slice(eq + 1)]);
+      else options.push([arg, API_LONG_WITH_VALUE.includes(arg) ? (args[++i] ?? "") : ""]);
+    } else if (arg.startsWith("-")) {
+      // Short flags combine, and the first one that takes a value ends the group: -iXPOST.
+      for (let j = 1; j < arg.length; j++) {
+        if (!API_SHORT_WITH_VALUE.includes(arg[j])) continue;
+        options.push([`-${arg[j]}`, arg.slice(j + 1).replace(/^=/, "") || (args[++i] ?? "")]);
+        break;
+      }
+    } else positional.push(arg);
+  }
+  return { path: positional[0] ?? "", options };
+}
+
+/** Returns why a `gh api` call is blocked, or null. */
+function blockedApi(args) {
+  const { path, options } = parseApi(args);
+  const values = (...names) => options.filter(([name]) => names.includes(name)).map(([, value]) => value);
+  if (/^(?:https:\/\/api\.github\.com)?\/?graphql\/?$/.test(path)) {
+    const queries = values("-f", "-F", "--field", "--raw-field").filter((f) => f.startsWith("query="));
+    // A query read from a file or built by the shell can't be checked here.
+    const readable =
+      values("--input").length === 0 &&
+      queries.length === 1 &&
+      /^query=\s*(?:query\b|\{)/.test(queries[0]) &&
+      !/mutation|`|\$\(/.test(queries[0]);
+    return readable ? null : "gh api graphql call that isn't an inline read query";
+  }
+  const methods = values("-X", "--method");
+  const method = methods.at(-1)?.toUpperCase();
+  const write = method
+    ? !["GET", "HEAD"].includes(method)
+    : values("-f", "-F", "--field", "--raw-field", "--input").length > 0;
+  if (!write) return null;
+  if (!API_WRITABLE.test(path) || /\/merge\/?$/.test(path)) return `gh api write to ${path}`;
+  return null;
+}
+
+/** Returns the command in `commandLine` that would merge, release, approve or change GitHub settings, or null. */
 export function blockedGh(commandLine) {
   for (const words of simpleCommands(commandLine)) {
+    const shellAt = words.findIndex((w) => SHELLS.test(w));
+    const flagAt = shellAt < 0 ? -1 : words.findIndex((w, i) => i > shellAt && /^-[a-z]*c$/.test(w));
+    const nested = words[0] === "eval" ? words.slice(1).join(" ") : flagAt > 0 ? (words[flagAt + 1] ?? "") : "";
+    const inner = nested && blockedGh(nested);
+    if (inner) return inner;
+
+    const clientAt = words.findIndex((w) => HTTP_CLIENTS.test(w));
+    if (clientAt >= 0 && words.slice(clientAt).some((w) => /(?:api|uploads)\.github\.com/i.test(w)))
+      return "direct GitHub API request; use gh api";
+
     const at = words.findIndex((w) => w === "gh" || w.endsWith("/gh"));
     if (at < 0) continue;
     const args = [];
@@ -208,12 +276,13 @@ export function blockedGh(commandLine) {
       if (["-R", "--repo", "--hostname"].includes(words[i])) i += 1;
       else args.push(words[i]);
     }
-    const [group, action] = args.filter((w) => !w.startsWith("-"));
+    const [group, action, sub] = args.filter((w) => !w.startsWith("-"));
     if (Object.hasOwn(GH_BLOCKED, group ?? "") && GH_BLOCKED[group].includes(action)) return `gh ${group} ${action}`;
+    if (group === "repo" && action === "deploy-key" && ["add", "delete"].includes(sub)) return "gh repo deploy-key";
+    if (group === "auth" && args.some((w) => /^(?:--show-token(?:=.*)?|-[a-z]*t)$/.test(w))) return "gh auth --show-token";
     if (group === "api") {
-      const write = args.some((w) => GH_API_WRITE.test(w));
-      if (write && args.some((w) => GH_API_PATH.test(w))) return "gh api merge, release or workflow call";
-      if (args.some((w) => /mergePullRequest|enablePullRequestAutoMerge|createRelease/.test(w))) return "gh api mutation";
+      const reason = blockedApi(args.slice(args.indexOf("api") + 1));
+      if (reason) return reason;
     }
   }
   return null;
@@ -239,7 +308,7 @@ async function main() {
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
         permissionDecisionReason: gh
-          ? `Blocked: agents must not merge, release or run workflows (${gh}). Ask the user to do it.`
+          ? `Blocked: agents must not merge, release, approve deploys, run workflows or change GitHub settings (${gh}). Ask the user to do it.`
           : `Blocked: agents must not push to main (${push}). ` +
             "Push a feature branch and open a PR; if the checkout is on main, create a branch first.",
       },
