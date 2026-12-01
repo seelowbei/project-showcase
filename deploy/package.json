@@ -1,0 +1,8 @@
+{
+  "name": "cellow-space-deploy",
+  "private": true,
+  "description": "Pins Wrangler for deploys. Nothing here is published.",
+  "devDependencies": {
+    "wrangler": "4.158.0"
+  }
+}
