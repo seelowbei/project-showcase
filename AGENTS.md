@@ -16,11 +16,11 @@ site/assets/           shared styles.css and favicon.svg
 site/expenses/         Expenses Tracker pages (index, privacy, terms, support)
 site/_headers          Cloudflare response headers, including the CSP
 site/404.html          custom not-found page
-scripts/               check-site, check-pr-title, build-staging and smoke (.mjs) and their tests
-deploy/                pinned Wrangler and the staging config; nothing here is published
+scripts/               check-site, check-pr-title, check-release, build-staging and smoke (.mjs) and their tests
+deploy/                pinned Wrangler and the staging and production configs; nothing here is published
 infra/                 Pulumi: the Worker and its custom domain (setup steps in infra/README.md)
 dist/                  staging build output (gitignored)
-.github/workflows/     ci.yml (`check`) and pr-title.yml (`pr-title`), both required on main; deploy.yml
+.github/workflows/     ci.yml (`check`) and pr-title.yml (`pr-title`), both required on main; deploy.yml; release.yml
 .claude/hooks/         agent safety hooks, shared by Claude Code and Codex
 ```
 
@@ -54,10 +54,11 @@ Before calling a site change done, run the site checks, load every affected page
 
 ## Delivery
 
-- **PRs:** `ci.yml` runs the checks, tests and a Wrangler dry run, without secrets.
+- **PRs:** `ci.yml` runs the checks, tests and Wrangler dry runs, without secrets.
 - **Staging:** every merge to `main` runs `deploy.yml`: CI, deploy to the `cellow-space-staging` Worker, then a smoke test of `main-staging.cellow.space`. Pulumi (`infra/`) creates the Worker and attaches the domain, from the user's laptop; keep `routes` out of the Wrangler config and code out of the Pulumi program.
-- **Stacks:** settings live in `infra/Pulumi.<stack>.yaml`. The `production` stack is defined but not created.
-- **Production (not built):** publishing a GitHub release (`vX.Y.Z`, on `main`) will deploy to `cellow.space`, and `www` will redirect to it through a Cloudflare rule. Don't build it unless asked.
+- **Stacks:** settings live in `infra/Pulumi.<stack>.yaml`.
+- **Production:** publishing a GitHub release (`vX.Y.Z`, on a commit of `main` that passed staging) runs `release.yml`: release checks, CI, approval, deploy to the `cellow-space` Worker, then a smoke test of `cellow.space`. A manual run with an existing tag rolls back. Releases, approvals and rollbacks are the user's.
+- **Not built:** the `www` redirect, the HTTP to HTTPS redirect, and HSTS. Don't build them unless asked.
 - Commit hashes here are SHA-256 (64 characters). Don't assume 40.
 
 ## Conventions
@@ -71,7 +72,7 @@ Before calling a site change done, run the site checks, load every affected page
 ## Do not
 
 - **Push to `main` or merge into it.** `.claude/hooks/protect-main.mjs` blocks the push. Push a feature branch and open a PR. Check `git status -sb` before committing, since the user may have switched branches between turns.
-- **Merge PRs, publish or edit releases, or run workflows.** Merges and releases will deploy. `protect-main.mjs` blocks the `gh` commands for both agents; ask the user.
+- **Merge PRs, publish or edit releases, or run workflows.** Merges and releases deploy. `protect-main.mjs` blocks the `gh` commands for both agents; ask the user.
 - **Commit or push unless asked.**
 - **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (`url-shortener` and `expenses-tracker` manage their own records with Pulumi; the user manages the apex and `www`). Ask the user to run them.
 - **Change infrastructure:** no `pulumi up`, `destroy`, `refresh`, `import`, `cancel`, `state`, `stack init/rm` or `config set/rm`. `pulumi preview` is fine. Ask the user to apply.

@@ -1,6 +1,6 @@
 # cellow.space
 
-A self-contained static website matching the approved Night Observatory direction: navy, ivory, amber, editorial serif headings, and a minimal footer. No packages, build step, JavaScript, third-party fonts, analytics, or backend are needed.
+A self-contained static website matching the approved Night Observatory direction: navy, ivory, amber, editorial serif headings, and a minimal footer. The site itself has no packages, build step, JavaScript, third-party fonts, analytics, or backend. `deploy/` and `infra/` pin the tools that publish it.
 
 ## Files and editing
 
@@ -24,18 +24,20 @@ Open http://127.0.0.1:4173. Use an HTTP server rather than opening files directl
 
 ## Deployment
 
-No deployment or DNS change has been performed. This website is separate from both application repositories and does not implement registration, authentication, receipt processing, or quota enforcement.
+The site runs on Cloudflare Workers Static Assets, separate from both application repositories. It does not implement registration, authentication, receipt processing, or quota enforcement.
 
-For Cloudflare Workers Static Assets:
+| Environment | URL | Worker | Deployed by |
+|---|---|---|---|
+| Staging | https://main-staging.cellow.space | `cellow-space-staging` | Every merge to `main` (`deploy.yml`), served as `noindex` |
+| Production | https://cellow.space | `cellow-space` | Publishing a GitHub release `vX.Y.Z` (`release.yml`), after approval |
 
-1. Create a separate static-assets Worker for the showcase site using Cloudflare's static-site setup guide: https://developers.cloudflare.com/workers/static-assets/get-started/ . Do not reuse either app's existing Worker or deployment.
-2. Use `site/` as the assets directory. No build command is needed. Keep directory-index HTML routing and use `404-page` for not-found handling, rather than a single-page-app fallback.
-3. Deploy first to the Worker's preview address. Verify the homepage, nested pages, favicon, headers, mobile layout, and a genuinely missing URL. `_headers` applies when Cloudflare serves static assets: https://developers.cloudflare.com/workers/static-assets/headers/ . Other hosts may need equivalent header settings.
-4. Finalise the policy/support drafts before using them for Google publication. Review the launch checklist below.
-5. When ready, attach the exact custom domain `cellow.space` to this new site. Check existing apex DNS records before replacing them. Do not change `expenses`, `expenses-staging`, `go`, or `console` records, and do not introduce wildcard routing.
-6. Verify HTTPS and each public URL on the real domain. Retain the previous deployment for rollback.
+Pulumi creates the Workers and domains from a laptop; see `infra/README.md`. Each deploy ends with a smoke test that compares every page byte for byte and checks the headers, 404s and redirects.
 
-The site can also be uploaded to any static host: upload the CONTENTS of `site/` to the web root and configure directory index pages and the custom 404 response. No environment variables or secrets are needed.
+**Release:** publish a release whose tag is `vX.Y.Z` on a commit of `main` that has deployed to staging, then approve the run. A release publishes everything in `site/`, including the draft policy pages. Release tags can't be moved or deleted, so fix a bad release with a new one.
+
+**Roll back:** run the Release workflow from `main` with the tag of an earlier release, then approve it. Emergency: redeploy an older version in the Cloudflare dashboard, then roll back here too so that GitHub and Cloudflare agree.
+
+Do not change the `expenses`, `expenses-staging`, `go`, or `console` records, and do not introduce wildcard routing.
 
 ## Before public beta / OAuth publication
 
