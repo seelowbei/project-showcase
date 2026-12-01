@@ -24,11 +24,12 @@ Run this from your laptop only. Agents may run `pulumi preview`; the user applie
    pulumi up --target '**cloudflare:index/worker:Worker::worker'
    ```
 
-4. Deploy the staging build into it once, from the repo root. Later deploys come from CI:
+4. Deploy the staging build into it once, from the repo root. Later deploys come from CI. The first line stops if the token isn't loaded in this terminal: without it, Wrangler opens a browser login and saves an account-wide session. If that happens, run `npx --no-install wrangler logout` in `deploy/` afterwards.
 
    ```bash
-   node scripts/build-staging.mjs
-   npm ci --prefix deploy
+   : "${CLOUDFLARE_API_TOKEN:?load the token first}" &&
+   node scripts/build-staging.mjs &&
+   npm ci --prefix deploy &&
    (cd deploy && CLOUDFLARE_ACCOUNT_ID=$(pulumi -C ../infra config get accountId --stack staging) npx --no-install wrangler deploy --config wrangler.staging.jsonc)
    ```
 
