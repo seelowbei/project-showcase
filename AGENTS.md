@@ -16,8 +16,8 @@ site/assets/           shared styles.css and favicon.svg
 site/expenses/         Expenses Tracker pages (index, privacy, terms, support)
 site/_headers          Cloudflare response headers, including the CSP
 site/404.html          custom not-found page
-scripts/               check-site.mjs (the site checks CI runs) and its tests
-.github/workflows/     ci.yml; its `check` job is meant to be the required check on main
+scripts/               check-site.mjs and check-pr-title.mjs (run by CI) and their tests
+.github/workflows/     ci.yml (`check`, required on main) and pr-title.yml (`pr-title`)
 .claude/hooks/         agent safety hooks, shared by Claude Code and Codex
 ```
 
@@ -49,7 +49,8 @@ CI (`ci.yml`) runs on PRs and `main`. Deployment is decided but not built: merge
 
 ## Conventions
 
-- **Branches and PRs:** branch off `main`, open a PR.
+- **Branches and PRs:** branch off `main`, open a PR, squash-merge. The PR title becomes the commit message, so it must be a Conventional Commit.
+- **Actions:** only GitHub-owned actions, pinned to a full commit SHA. The repository settings reject anything else.
 - **Atomic commits:** one logical change each, with a Conventional Commits message (`feat:`, `fix:`, `docs:`, `chore:`). Stage by file or hunk, never `git add -A` across unrelated changes.
 - **Accessibility:** one `h1` per page, no duplicate IDs, native elements such as `<details>` for interaction.
 - **Comments:** none by default. Keep one only when removing it would lead a reader to break something.
