@@ -12,3 +12,6 @@ node_modules/
 .claude/worktrees/
 .dev.vars
 .dev.vars.*
+
+# Staging build output
+/dist/

@@ -1,10 +1,9 @@
-# Site checks and agent hook tests. No dependencies, secrets or deploys.
+# Site checks, tests and a Wrangler dry run on every PR. No secrets or deploys.
+# On main it runs as the first job of deploy.yml (workflow_call).
 name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_call:
 
 permissions:
@@ -35,3 +34,24 @@ jobs:
 
       - name: Tests
         run: node --test "scripts/*.test.mjs" ".claude/hooks/*.test.mjs"
+
+      # Checks only: `pulumi up` runs from the user's laptop, and CI holds no Pulumi credentials.
+      - name: Check infra
+        working-directory: infra
+        run: |
+          npm ci --no-fund --no-audit
+          npm run typecheck
+          node --test index.test.mjs
+
+      - name: Install Wrangler
+        working-directory: deploy
+        run: npm ci --no-fund --no-audit
+
+      - name: Build staging
+        run: node scripts/build-staging.mjs
+
+      - name: Wrangler dry run
+        working-directory: deploy
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: npx --no-install wrangler deploy --dry-run --config wrangler.staging.jsonc

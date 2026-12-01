@@ -1,0 +1,5 @@
+config:
+  cellow-space:accountId: 10640769d8415d865c5f386b850d0ef5
+  cellow-space:workerName: cellow-space
+  cellow-space:hostname: cellow.space
+  cellow-space:zoneName: cellow.space

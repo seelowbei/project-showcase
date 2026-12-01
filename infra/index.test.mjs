@@ -1,0 +1,79 @@
+// node --test infra/index.test.mjs   (after `npm ci` in infra/)
+// Runs the program against Pulumi mocks, once per stack. Nothing reaches Cloudflare or Pulumi Cloud.
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+
+const path = (file) => fileURLToPath(new URL(file, import.meta.url));
+
+const stackConfig = (stack) =>
+  Object.fromEntries(
+    [...readFileSync(path(`Pulumi.${stack}.yaml`), "utf8").matchAll(/^ {2}(cellow-space:\w+): (\S+)$/gm)].map((m) => [m[1], m[2]]),
+  );
+
+const CHILD = `
+const pulumi = require("@pulumi/pulumi");
+const { stack, config } = JSON.parse(process.env.TEST_INPUT);
+const resources = [];
+pulumi.runtime.setMocks(
+  {
+    newResource: (a) => (a.type === "pulumi:pulumi:Stack" || resources.push({ type: a.type, inputs: a.inputs }), { id: a.name, state: a.inputs }),
+    call: (a) => a.inputs,
+  },
+  "cellow-space",
+  stack,
+);
+pulumi.runtime.setAllConfig(config);
+import("./index.ts")
+  .then(() => new Promise((resolve) => setTimeout(resolve, 500)))
+  .then(() => console.log(JSON.stringify(resources)))
+  .catch((error) => { console.error(error.message); process.exit(1); });
+`;
+
+const run = (stack, config = stackConfig(stack)) =>
+  spawnSync(process.execPath, ["-e", CHILD], {
+    cwd: path("."),
+    encoding: "utf8",
+    env: { PATH: process.env.PATH, TEST_INPUT: JSON.stringify({ stack, config }) },
+  });
+
+const expected = {
+  staging: { name: "cellow-space-staging", hostname: "main-staging.cellow.space" },
+  production: { name: "cellow-space", hostname: "cellow.space" },
+};
+
+describe("infra", () => {
+  for (const [stack, { name, hostname }] of Object.entries(expected)) {
+    it(`${stack} creates only its Worker and domain`, () => {
+      const accountId = stackConfig(stack)["cellow-space:accountId"];
+      const out = run(stack);
+      assert.equal(out.status, 0, out.stderr);
+      assert.deepEqual(JSON.parse(out.stdout), [
+        {
+          type: "cloudflare:index/worker:Worker",
+          inputs: { accountId, name, subdomain: { enabled: false, previewsEnabled: false } },
+        },
+        {
+          type: "cloudflare:index/workersCustomDomain:WorkersCustomDomain",
+          inputs: { accountId, hostname, service: name, zoneName: "cellow.space" },
+        },
+      ]);
+    });
+
+    it(`${stack} config holds nothing but the four settings`, () => {
+      const text = readFileSync(path(`Pulumi.${stack}.yaml`), "utf8");
+      assert.equal(text.trim().split("\n").length, 5, text);
+      assert.deepEqual(Object.keys(stackConfig(stack)).sort(), ["cellow-space:accountId", "cellow-space:hostname", "cellow-space:workerName", "cellow-space:zoneName"]);
+    });
+  }
+
+  it("uses one valid account ID for both stacks", () => {
+    const [staging, production] = ["staging", "production"].map((stack) => stackConfig(stack)["cellow-space:accountId"]);
+    assert.match(staging, /^[0-9a-f]{32}$/);
+    assert.equal(production, staging);
+  });
+
+  it("refuses a missing setting", () => assert.match(run("staging", {}).stderr, /accountId/));
+});

@@ -1,0 +1,7 @@
+name: cellow-space
+description: Cloudflare Worker and custom domain for cellow.space (see infra/README.md)
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm
+    typescript: true
