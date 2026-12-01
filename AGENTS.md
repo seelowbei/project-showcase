@@ -73,7 +73,7 @@ Before calling a site change done, run the site checks, load every affected page
 ## Do not
 
 - **Push to `main` or merge into it.** `.claude/hooks/protect-main.mjs` blocks the push. Push a feature branch and open a PR. Check `git status -sb` before committing, since the user may have switched branches between turns.
-- **Merge PRs, publish or edit releases, or run workflows.** Merges and releases deploy. `protect-main.mjs` blocks the `gh` commands for both agents; ask the user.
+- **Merge PRs, publish or edit releases, approve deployments, run workflows, or change GitHub settings or secrets.** Merges and releases deploy, and your `gh` login counts as the user's. `protect-main.mjs` blocks these for both agents. It allows `gh api` writes only to issues and pulls, GraphQL only as inline read queries, and no direct GitHub API requests. It is best effort, so don't look for ways around it; ask the user.
 - **Commit or push unless asked.**
 - **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (`url-shortener` and `expenses-tracker` manage their own records with Pulumi; this repo's Pulumi manages the apex, `www` and `main-staging`). Ask the user to run them.
 - **Change infrastructure:** no `pulumi up`, `destroy`, `refresh`, `import`, `cancel`, `state`, `stack init/rm` or `config set/rm`. `pulumi preview` is fine. Ask the user to apply.
