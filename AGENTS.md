@@ -49,7 +49,7 @@ Before calling a site change done, run the site checks, load every affected page
 - **Navigation and footer are repeated in each page.** Update every copy together.
 - **Use root-relative URLs** for internal links and assets.
 - **Don't overstate the product.** Make no claim about registration, Google verification, data handling or limits that hasn't been verified against the deployed app.
-- **Drafts stay drafts.** Keep the draft notices and `noindex` on privacy, terms and support until the user says the text is final. Don't invent operator, contact, date or retention details.
+- **Policies are final.** Privacy and terms took effect on 1 December 2026. Change their meaning only when the user asks, and confirm the new effective date. Don't invent operator, contact, date or retention details.
 - **Keep the name exactly "Expenses Tracker".**
 
 ## Delivery

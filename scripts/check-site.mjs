@@ -7,8 +7,9 @@ import { join, posix, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
-const NOINDEX = ["404.html", "expenses/privacy/index.html", "expenses/terms/index.html", "expenses/support/index.html"];
-const REQUIRED = ["index.html", "expenses/index.html", "_headers", ...NOINDEX];
+const NOINDEX = ["404.html"];
+const POLICIES = ["expenses/privacy/index.html", "expenses/terms/index.html", "expenses/support/index.html"];
+const REQUIRED = ["index.html", "expenses/index.html", "_headers", ...NOINDEX, ...POLICIES];
 const REQUIRED_CSP = ["default-src 'self'", "style-src 'self'", "img-src 'self'", "script-src 'none'", "object-src 'none'"];
 const EXTENSIONS = /\.(?:html|css|svg|png|jpg|jpeg|webp|avif|ico|txt|xml|woff2)$/;
 const FORBIDDEN_TAGS = new Set(["script", "style", "base", "iframe", "object", "embed", "form"]);
