@@ -110,7 +110,7 @@ They use 302 until verified, because browsers cache a 301.
 Before the first apply:
 
 1. In Cloudflare, open Rules and check that the zone has **no redirect rules**. A zone has one redirect ruleset, so existing rules must be moved into `index.ts` first. Stop if there are any.
-2. Create a short-lived Pulumi token with the two permissions above, plus these on the `cellow.space` zone: **DNS, Edit** and **Single Redirect, Edit**.
+2. Create a short-lived Pulumi token with the two permissions above, plus these on the `cellow.space` zone: **DNS, Edit** and **Single Redirect, Edit**. Newer token forms call the last one **Dynamic URL Redirects, Write**. It must be a zone permission; Bulk or Mass URL Redirects is a different, account-level one.
 3. Note and delete the existing `www` record. Leave every other record alone.
 4. Apply. The plan should create only a `DnsRecord` and a `Ruleset`:
 
