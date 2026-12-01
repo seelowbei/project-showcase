@@ -35,12 +35,13 @@ jobs:
       - name: Tests
         run: node --test "scripts/*.test.mjs" ".claude/hooks/*.test.mjs"
 
-      # Type-check only: `pulumi up` runs from the user's laptop, and CI holds no Pulumi credentials.
-      - name: Typecheck infra
+      # Checks only: `pulumi up` runs from the user's laptop, and CI holds no Pulumi credentials.
+      - name: Check infra
         working-directory: infra
         run: |
           npm ci --no-fund --no-audit
           npm run typecheck
+          node --test index.test.mjs
 
       - name: Install Wrangler
         working-directory: deploy

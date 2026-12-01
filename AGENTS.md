@@ -30,6 +30,7 @@ dist/                  staging build output (gitignored)
 python3 -m http.server 4173 --bind 127.0.0.1 --directory site   # preview on http://127.0.0.1:4173
 node scripts/check-site.mjs                                     # site checks
 node --test "scripts/*.test.mjs" ".claude/hooks/*.test.mjs"     # site check and hook tests (from the repo root)
+node --test infra/index.test.mjs                                # Pulumi program against mocks (needs npm ci in infra/)
 
 node scripts/build-staging.mjs                                  # site/ plus noindex, into dist/staging
 cd deploy && npm ci                                             # install the pinned Wrangler
@@ -55,6 +56,7 @@ Before calling a site change done, run the site checks, load every affected page
 
 - **PRs:** `ci.yml` runs the checks, tests and a Wrangler dry run, without secrets.
 - **Staging:** every merge to `main` runs `deploy.yml`: CI, deploy to the `cellow-space-staging` Worker, then a smoke test of `main-staging.cellow.space`. Pulumi (`infra/`) creates the Worker and attaches the domain, from the user's laptop; keep `routes` out of the Wrangler config and code out of the Pulumi program.
+- **Stacks:** settings live in `infra/Pulumi.<stack>.yaml`. The `production` stack is defined but not created.
 - **Production (not built):** publishing a GitHub release (`vX.Y.Z`, on `main`) will deploy to `cellow.space`, and `www` will redirect to it through a Cloudflare rule. Don't build it unless asked.
 - Commit hashes here are SHA-256 (64 characters). Don't assume 40.
 

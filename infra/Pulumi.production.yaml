@@ -1,0 +1,4 @@
+config:
+  cellow-space:workerName: cellow-space
+  cellow-space:hostname: cellow.space
+  cellow-space:zoneName: cellow.space

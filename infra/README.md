@@ -38,8 +38,19 @@ Run this from your laptop only. Agents may run `pulumi preview`; the user applie
 
 The domain returns an error until the first deploy from `main`.
 
+## Stacks
+
+| Stack | Config | Worker | Hostname |
+|---|---|---|---|
+| `staging` | `Pulumi.staging.yaml` | `cellow-space-staging` | `main-staging.cellow.space` |
+| `production` | `Pulumi.production.yaml` | `cellow-space` | `cellow.space` |
+
+Each file holds only those settings and the zone name. The token and account ID stay in the shell.
+
+Production is defined but not created. Don't create or apply it until its deploy job exists and the current `cellow.space` DNS record has been dealt with: Cloudflare refuses a custom domain on a hostname that has a CNAME, and applying it takes over the apex.
+
 ## Notes
 
 - Both resources are protected, so Pulumi refuses to delete or replace them.
 - The program holds no code for the Worker. Don't add a `WorkersScript`: it would overwrite the deployed site.
-- The Worker name must match `deploy/wrangler.staging.jsonc`, and the hostname must match `.github/workflows/deploy.yml`. A test checks both.
+- The staging Worker name must match `deploy/wrangler.staging.jsonc`, and its hostname must match `.github/workflows/deploy.yml`. A test checks both.

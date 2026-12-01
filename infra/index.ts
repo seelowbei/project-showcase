@@ -3,23 +3,21 @@
 import * as cloudflare from "@pulumi/cloudflare";
 import * as pulumi from "@pulumi/pulumi";
 
-const stack = pulumi.getStack();
-if (stack !== "staging") throw new Error(`Unknown stack "${stack}"; only "staging" exists so far.`);
+const config = new pulumi.Config();
 
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID ?? "";
 if (!/^[0-9a-f]{32}$/.test(accountId)) throw new Error("Set CLOUDFLARE_ACCOUNT_ID to the 32-character account ID.");
 
-// name and subdomain must match deploy/wrangler.staging.jsonc.
 const worker = new cloudflare.Worker(
   "worker",
-  { accountId, name: "cellow-space-staging", subdomain: { enabled: false, previewsEnabled: false } },
+  { accountId, name: config.require("workerName"), subdomain: { enabled: false, previewsEnabled: false } },
   { protect: true },
 );
 
 // Cloudflare creates the DNS record and certificate for the hostname.
 const domain = new cloudflare.WorkersCustomDomain(
   "domain",
-  { accountId, hostname: "main-staging.cellow.space", service: worker.name, zoneName: "cellow.space" },
+  { accountId, hostname: config.require("hostname"), service: worker.name, zoneName: config.require("zoneName") },
   { protect: true },
 );
 

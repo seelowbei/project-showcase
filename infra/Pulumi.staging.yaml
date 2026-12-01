@@ -1,0 +1,4 @@
+config:
+  cellow-space:workerName: cellow-space-staging
+  cellow-space:hostname: main-staging.cellow.space
+  cellow-space:zoneName: cellow.space
