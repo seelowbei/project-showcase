@@ -4,9 +4,7 @@ import * as cloudflare from "@pulumi/cloudflare";
 import * as pulumi from "@pulumi/pulumi";
 
 const config = new pulumi.Config();
-
-const accountId = process.env.CLOUDFLARE_ACCOUNT_ID ?? "";
-if (!/^[0-9a-f]{32}$/.test(accountId)) throw new Error("Set CLOUDFLARE_ACCOUNT_ID to the 32-character account ID.");
+const accountId = config.require("accountId");
 
 const worker = new cloudflare.Worker(
   "worker",

@@ -9,11 +9,10 @@ Run this from your laptop only. Agents may run `pulumi preview`; the user applie
 1. Create a Cloudflare API token for Pulumi, with a short expiry, scoped to the one account and to the `cellow.space` zone:
    - Account: Workers Scripts, Edit
    - Zone: Workers Routes, Edit
-2. Load it and the account ID into the shell, without putting them in the shell history or a file:
+2. Load it into the shell, without putting it in the shell history or a file:
 
    ```bash
    read -rs "CLOUDFLARE_API_TOKEN?Token: " && export CLOUDFLARE_API_TOKEN
-   read -r "CLOUDFLARE_ACCOUNT_ID?Account ID: " && export CLOUDFLARE_ACCOUNT_ID
    ```
 
 3. Create the stack, check the plan, and apply it. The plan should create a `Worker` and a `WorkersCustomDomain`, and nothing else:
@@ -27,7 +26,7 @@ Run this from your laptop only. Agents may run `pulumi preview`; the user applie
    ```
 
 4. Create a second token for CI: the Editor role on the `cellow-space-staging` Worker only.
-5. Store it, and the account ID, as secrets on the GitHub `staging` environment. Each command prompts for the value:
+5. Store it, and the account ID from the stack config, as secrets on the GitHub `staging` environment. Each command prompts for the value:
 
    ```bash
    gh secret set CLOUDFLARE_API_TOKEN --env staging --repo seelowbei/project-showcase
@@ -45,7 +44,7 @@ The domain returns an error until the first deploy from `main`.
 | `staging` | `Pulumi.staging.yaml` | `cellow-space-staging` | `main-staging.cellow.space` |
 | `production` | `Pulumi.production.yaml` | `cellow-space` | `cellow.space` |
 
-Each file holds only those settings and the zone name. The token and account ID stay in the shell.
+Each file holds only those settings, the account ID (not a secret) and the zone name. The token stays in the shell, never in stack config.
 
 Production is defined but not created. Don't create or apply it until its deploy job exists and the current `cellow.space` DNS record has been dealt with: Cloudflare refuses a custom domain on a hostname that has a CNAME, and applying it takes over the apex.
 

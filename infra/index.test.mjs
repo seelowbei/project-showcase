@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-const ACCOUNT = "0".repeat(32);
+const ACCOUNT = "10640769d8415d865c5f386b850d0ef5";
 const path = (file) => fileURLToPath(new URL(file, import.meta.url));
 
 const stackConfig = (stack) =>
@@ -33,11 +33,11 @@ import("./index.ts")
   .catch((error) => { console.error(error.message); process.exit(1); });
 `;
 
-const run = (stack, config = stackConfig(stack), account = ACCOUNT) =>
+const run = (stack, config = stackConfig(stack)) =>
   spawnSync(process.execPath, ["-e", CHILD], {
     cwd: path("."),
     encoding: "utf8",
-    env: { PATH: process.env.PATH, CLOUDFLARE_ACCOUNT_ID: account, TEST_INPUT: JSON.stringify({ stack, config }) },
+    env: { PATH: process.env.PATH, TEST_INPUT: JSON.stringify({ stack, config }) },
   });
 
 const expected = {
@@ -62,13 +62,12 @@ describe("infra", () => {
       ]);
     });
 
-    it(`${stack} config holds nothing but the three settings`, () => {
+    it(`${stack} config holds nothing but the four settings`, () => {
       const text = readFileSync(path(`Pulumi.${stack}.yaml`), "utf8");
-      assert.equal(text.trim().split("\n").length, 4, text);
-      assert.deepEqual(Object.keys(stackConfig(stack)).sort(), ["cellow-space:hostname", "cellow-space:workerName", "cellow-space:zoneName"]);
+      assert.equal(text.trim().split("\n").length, 5, text);
+      assert.deepEqual(Object.keys(stackConfig(stack)).sort(), ["cellow-space:accountId", "cellow-space:hostname", "cellow-space:workerName", "cellow-space:zoneName"]);
     });
   }
 
-  it("refuses a missing setting", () => assert.match(run("staging", {}).stderr, /workerName/));
-  it("refuses a bad account ID", () => assert.match(run("staging", undefined, "bad").stderr, /CLOUDFLARE_ACCOUNT_ID/));
+  it("refuses a missing setting", () => assert.match(run("staging", {}).stderr, /accountId/));
 });
