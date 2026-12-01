@@ -1,0 +1,178 @@
+#!/usr/bin/env node
+// Checks the published site against the rules in AGENTS.md. Usage: node scripts/check-site.mjs [dir]
+// Tag-level checks only, not a full HTML validator.
+
+import { readFileSync, readdirSync } from "node:fs";
+import { join, posix, relative, sep } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
+const NOINDEX = ["404.html", "expenses/privacy/index.html", "expenses/terms/index.html", "expenses/support/index.html"];
+const REQUIRED = ["index.html", "expenses/index.html", "_headers", ...NOINDEX];
+const REQUIRED_CSP = ["default-src 'self'", "style-src 'self'", "img-src 'self'", "script-src 'none'", "object-src 'none'"];
+const EXTENSIONS = /\.(?:html|css|svg|png|jpg|jpeg|webp|avif|ico|txt|xml|woff2)$/;
+const FORBIDDEN_TAGS = new Set(["script", "style", "base", "iframe", "object", "embed", "form"]);
+const EXTERNAL = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
+
+function decode(text) {
+  const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", colon: ":", Tab: "\t", NewLine: "\n" };
+  return text.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));?/gi, (all, hex, dec, name) => {
+    if (name) return named[name] ?? all;
+    const code = parseInt(hex ?? dec, hex ? 16 : 10);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : all;
+  });
+}
+
+export function parseTags(source) {
+  const tags = [];
+  const text = source.replace(/<!--[\s\S]*?-->|<!doctype[^>]*>|<\?[\s\S]*?\?>/gi, "");
+  for (const [, close, name, body, selfClose] of text.matchAll(
+    /<(\/?)([a-z][\w:-]*)((?:"[^"]*"|'[^']*'|[^"'>/]|\/(?!>))*)(\/?)>/gi,
+  )) {
+    const attrs = {};
+    for (const [, key, dq, sq, bare] of body.matchAll(/([^\s"'=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"']+)))?/g)) {
+      attrs[key.toLowerCase()] ??= decode(dq ?? sq ?? bare ?? "");
+    }
+    tags.push({ name: name.toLowerCase(), close: close === "/", selfClose: selfClose === "/", attrs });
+  }
+  return tags;
+}
+
+function listFiles(root) {
+  return readdirSync(root, { recursive: true, withFileTypes: true })
+    .filter((e) => !e.isDirectory())
+    .map((e) => ({ path: relative(root, join(e.parentPath, e.name)).split(sep).join("/"), regular: e.isFile() }))
+    .filter(({ path }) => posix.basename(path) !== ".DS_Store");
+}
+
+function balance(tags) {
+  const stack = [];
+  for (const { name, close, selfClose } of tags) {
+    if (VOID.has(name) || (selfClose && !close)) continue;
+    if (!close) stack.push(name);
+    else if (stack.at(-1) === name) stack.pop();
+    else return `unexpected </${name}>${stack.length ? ` (open: <${stack.at(-1)}>)` : ""}`;
+  }
+  return stack.length ? `unclosed <${stack.at(-1)}>` : null;
+}
+
+export function checkSite(root) {
+  const problems = [];
+  const entries = listFiles(root);
+  const files = new Set(entries.map((e) => e.path));
+  const read = (file) => readFileSync(join(root, file), "utf8");
+  const report = (file, message) => problems.push(`${file}: ${message}`);
+
+  for (const { path, regular } of entries) {
+    if (!regular) report(path, "not a regular file");
+    else if (path !== "_headers" && (path.split("/").some((p) => p.startsWith(".")) || !EXTENSIONS.test(path)))
+      report(path, "file type is not allowed in the published site");
+  }
+  for (const file of REQUIRED) if (!files.has(file)) report(file, "missing");
+
+  const regular = entries.filter((e) => e.regular).map((e) => e.path);
+  const pages = new Map(regular.filter((f) => f.endsWith(".html")).map((f) => [f, parseTags(read(f))]));
+  const ids = new Map([...pages].map(([f, tags]) => [f, tags.filter((t) => !t.close && t.attrs.id).map((t) => t.attrs.id)]));
+
+  function checkUrl(file, raw, isLink) {
+    const url = raw.replace(/[\t\n\r]/g, "").trim();
+    if (EXTERNAL.test(url)) {
+      if (!isLink) report(file, `external asset ${url}`);
+      else if (!/^(?:https:\/\/|mailto:)/i.test(url)) report(file, `disallowed link ${url}`);
+      return;
+    }
+    const [, path, hash] = /^([^?#]*)(?:\?[^#]*)?(?:#(.*))?$/.exec(url);
+    if (path && !path.startsWith("/")) return report(file, `not root-relative: ${url}`);
+    if (!path && hash === undefined) return report(file, "empty URL");
+    let target, fragment;
+    try {
+      target = path ? decodeURIComponent(path).slice(1) : file;
+      fragment = decodeURIComponent(hash ?? "");
+    } catch {
+      return report(file, `malformed URL ${url}`);
+    }
+    if (path.endsWith("/")) target += "index.html";
+    if (!files.has(target)) return report(file, `broken link ${url}`);
+    if (fragment && target.endsWith(".html") && !ids.get(target)?.includes(fragment))
+      report(file, `missing anchor ${url}`);
+  }
+
+  const shared = { header: null, footer: null };
+  for (const [file, tags] of pages) {
+    const source = read(file);
+    const open = tags.filter((t) => !t.close);
+    if (!/^\s*<!doctype html>/i.test(source)) report(file, "missing doctype");
+    const unbalanced = balance(tags);
+    if (unbalanced) report(file, unbalanced);
+    for (const name of ["html", "head", "body", "h1", "main"]) {
+      const count = open.filter((t) => t.name === name).length;
+      if (count !== 1) report(file, `expected one <${name}>, found ${count}`);
+    }
+    if (!open.some((t) => t.name === "title")) report(file, "missing <title>");
+    if (!open.find((t) => t.name === "html")?.attrs.lang) report(file, "missing lang");
+    const pageIds = ids.get(file);
+    for (const id of new Set(pageIds.filter((id, i) => pageIds.indexOf(id) !== i))) report(file, `duplicate id ${id}`);
+
+    for (const { name, attrs } of open) {
+      if (FORBIDDEN_TAGS.has(name)) report(file, `<${name}> is not allowed`);
+      if (name === "img" && attrs.alt === undefined) report(file, "<img> without alt");
+      if (name === "meta" && attrs["http-equiv"]) report(file, "http-equiv is not allowed");
+      for (const [key, value] of Object.entries(attrs)) {
+        if (key === "style") report(file, "inline style");
+        else if (key.startsWith("on")) report(file, `event handler ${key}`);
+        else if (key === "srcset")
+          for (const part of value.split(",")) checkUrl(file, part.trim().split(/\s+/)[0], false);
+        else if (["href", "xlink:href", "src", "poster"].includes(key))
+          checkUrl(file, value, name === "a" || (name === "link" && attrs.rel?.toLowerCase() === "canonical"));
+      }
+    }
+
+    for (const part of ["header", "footer"]) {
+      const html = new RegExp(`<${part}\\b[\\s\\S]*?</${part}>`, "i").exec(source)?.[0];
+      if (!html) report(file, `missing <${part}>`);
+      else if (!shared[part]) shared[part] = { file, html };
+      else if (shared[part].html !== html) report(file, `<${part}> differs from ${shared[part].file}`);
+    }
+
+    const noindex = open.some(
+      (t) => t.name === "meta" && t.attrs.name?.toLowerCase() === "robots" && /\bnoindex\b/i.test(t.attrs.content),
+    );
+    if (NOINDEX.includes(file) && !noindex) report(file, "must be noindex");
+    if (!NOINDEX.includes(file) && noindex) report(file, "unexpected noindex");
+  }
+
+  for (const file of regular) {
+    if (file.endsWith(".svg")) {
+      for (const { name, attrs } of parseTags(read(file)))
+        if (["script", "foreignobject"].includes(name) || Object.keys(attrs).some((k) => k.startsWith("on")))
+          report(file, "active content in SVG");
+    }
+    if (file.endsWith(".css")) {
+      const css = read(file).replace(/\/\*[\s\S]*?\*\//g, "");
+      if (/@import/i.test(css)) report(file, "@import is not allowed");
+      for (const [, , url] of css.matchAll(/url\(\s*(["']?)([^"')]*)\1\s*\)/gi)) checkUrl(file, url, false);
+    }
+  }
+
+  if (files.has("_headers")) {
+    const lines = read("_headers").split("\n");
+    const start = lines.findIndex((l) => l.trim() === "/*");
+    const rest = lines.slice(start + 1);
+    const end = rest.findIndex((l) => /^\S/.test(l));
+    const block = start < 0 ? [] : end < 0 ? rest : rest.slice(0, end);
+    const policy = block.find((l) => /^\s+content-security-policy:/i.test(l)) ?? "";
+    const directives = policy.slice(policy.indexOf(":") + 1).split(";").map((d) => d.trim().replace(/\s+/g, " "));
+    for (const directive of REQUIRED_CSP)
+      if (!directives.includes(directive)) report("_headers", `CSP for /* must include "${directive}"`);
+    if (lines.filter((l) => /content-security-policy/i.test(l)).length > 1) report("_headers", "more than one CSP rule");
+  }
+  return problems;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const root = process.argv[2] ?? "site";
+  const problems = checkSite(root);
+  for (const problem of problems) console.error(problem);
+  if (problems.length) process.exitCode = 1;
+  else console.log(`${root}: all checks passed`);
+}

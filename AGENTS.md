@@ -16,6 +16,8 @@ site/assets/           shared styles.css and favicon.svg
 site/expenses/         Expenses Tracker pages (index, privacy, terms, support)
 site/_headers          Cloudflare response headers, including the CSP
 site/404.html          custom not-found page
+scripts/               check-site.mjs (the site checks CI runs) and its tests
+.github/workflows/     ci.yml; its `check` job is meant to be the required check on main
 .claude/hooks/         agent safety hooks, shared by Claude Code and Codex
 ```
 
@@ -23,12 +25,13 @@ site/404.html          custom not-found page
 
 ```bash
 python3 -m http.server 4173 --bind 127.0.0.1 --directory site   # preview on http://127.0.0.1:4173
-node --test ".claude/hooks/*.test.mjs"                          # hook tests (from the repo root)
+node scripts/check-site.mjs                                     # site checks
+node --test "scripts/*.test.mjs" ".claude/hooks/*.test.mjs"     # site check and hook tests (from the repo root)
 ```
 
 The preview server does not apply `_headers` or custom 404 routing, so it cannot verify either.
 
-Before calling a site change done, load every affected page over HTTP, check its links, assets and anchors resolve, and check there is no horizontal overflow at 320, 768, 1024 and 1440 px. Run the hook tests after changing `.claude/hooks/`, `.claude/settings.json` or `.codex/hooks.json`.
+Before calling a site change done, run the site checks, load every affected page over HTTP, and check there is no horizontal overflow at 320, 768, 1024 and 1440 px. Run the tests after changing `scripts/`, `.claude/hooks/`, `.claude/settings.json` or `.codex/hooks.json`.
 
 ## Hard constraints
 
@@ -40,6 +43,10 @@ Before calling a site change done, load every affected page over HTTP, check its
 - **Drafts stay drafts.** Keep the draft notices and `noindex` on privacy, terms and support until the user says the text is final. Don't invent operator, contact, date or retention details.
 - **Keep the name exactly "Expenses Tracker".**
 
+## Delivery
+
+CI (`ci.yml`) runs on PRs and `main`. Deployment is decided but not built: merges to `main` will deploy to `main-staging.cellow.space`, and publishing a GitHub release (`vX.Y.Z`, on `main`) will deploy to `cellow.space`. `www.cellow.space` will redirect to the apex through a Cloudflare rule. Don't build deployment unless asked.
+
 ## Conventions
 
 - **Branches and PRs:** branch off `main`, open a PR.
@@ -50,7 +57,8 @@ Before calling a site change done, load every affected page over HTTP, check its
 ## Do not
 
 - **Push to `main` or merge into it.** `.claude/hooks/protect-main.mjs` blocks the push. Push a feature branch and open a PR. Check `git status -sb` before committing, since the user may have switched branches between turns.
+- **Merge PRs, publish or edit releases, or run workflows.** Merges and releases will deploy. `protect-main.mjs` blocks the `gh` commands for both agents; ask the user.
 - **Commit or push unless asked.**
-- **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (the zone is managed by Pulumi in `url-shortener`). Ask the user to run them.
+- **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (`url-shortener` and `expenses-tracker` manage their own records with Pulumi; the user manages the apex and `www`). Ask the user to run them.
 - **Touch secrets:** never read, print or commit `.env` or `.dev.vars` files, or API tokens. `.claude/hooks/protect-secrets.mjs` blocks file access for both agents.
 - **Edit the sibling app repositories** as part of a task here.
