@@ -34,19 +34,30 @@ describe("buildStaging", () => {
   });
 });
 
-it("Pulumi, Wrangler and the deploy workflow agree on the Worker and hostname", () => {
+for (const [stack, file] of [["staging", "deploy.yml"], ["production", "release.yml"]]) {
+  it(`Pulumi, Wrangler and the ${stack} workflow agree on the Worker and hostname`, () => {
+    const read = (path) => readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8");
+    const config = read(`infra/Pulumi.${stack}.yaml`);
+    const wrangler = read(`deploy/wrangler.${stack}.jsonc`);
+    const workflow = read(`.github/workflows/${file}`);
+    const hostname = /:hostname: (\S+)/.exec(config)[1];
+    assert.equal(/:workerName: (\S+)/.exec(config)[1], /"name": "([^"]+)"/.exec(wrangler)[1]);
+    assert.equal(/url: https:\/\/(\S+)/.exec(workflow)[1], hostname);
+    assert.ok(workflow.includes(`smoke.mjs https://${hostname} `));
+    assert.ok(workflow.includes(`--config wrangler.${stack}.jsonc`));
+    assert.match(workflow, new RegExp(`name: ${stack}\\b`));
+    assert.ok(!/"routes?"\s*:/.test(wrangler));
+    assert.match(wrangler, /"workers_dev": false/);
+    assert.match(wrangler, /"preview_urls": false/);
+    assert.ok(!read("infra/index.ts").includes("new cloudflare.WorkersScript("));
+  });
+}
+
+it("only staging is served as noindex", () => {
   const read = (path) => readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8");
-  const pulumi = read("infra/index.ts");
-  const stack = read("infra/Pulumi.staging.yaml");
-  const wrangler = read("deploy/wrangler.staging.jsonc");
-  const workflow = read(".github/workflows/deploy.yml");
-  const name = /"name": "([^"]+)"/.exec(wrangler)[1];
-  const hostname = /:hostname: (\S+)/.exec(stack)[1];
-  assert.equal(/:workerName: (\S+)/.exec(stack)[1], name);
-  assert.equal(/url: https:\/\/(\S+)/.exec(workflow)[1], hostname);
-  assert.ok(workflow.includes(`smoke.mjs https://${hostname} `));
-  assert.ok(!/"routes?"\s*:/.test(wrangler));
-  assert.ok(!pulumi.includes("new cloudflare.WorkersScript("));
+  assert.match(read("deploy/wrangler.production.jsonc"), /"directory": "\.\.\/site"/);
+  assert.match(read("deploy/wrangler.staging.jsonc"), /"directory": "\.\.\/dist\/staging"/);
+  assert.ok(!read(".github/workflows/release.yml").includes("--noindex"));
 });
 
 it("expectedHeaders reads only the /* block", () => {

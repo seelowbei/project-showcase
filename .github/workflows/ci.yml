@@ -1,10 +1,15 @@
-# Site checks, tests and a Wrangler dry run on every PR. No secrets or deploys.
-# On main it runs as the first job of deploy.yml (workflow_call).
+# Site checks, tests and Wrangler dry runs on every PR. No secrets or deploys.
+# deploy.yml and release.yml run it before they deploy (workflow_call).
 name: CI
 
 on:
   pull_request:
   workflow_call:
+    inputs:
+      ref:
+        description: Commit to check (default, the one that triggered the run)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -22,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -54,4 +60,6 @@ jobs:
         working-directory: deploy
         env:
           WRANGLER_SEND_METRICS: "false"
-        run: npx --no-install wrangler deploy --dry-run --config wrangler.staging.jsonc
+        run: |
+          npx --no-install wrangler deploy --dry-run --config wrangler.staging.jsonc
+          npx --no-install wrangler deploy --dry-run --config wrangler.production.jsonc
