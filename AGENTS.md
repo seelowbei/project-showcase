@@ -59,7 +59,8 @@ Before calling a site change done, run the site checks, load every affected page
 - **Stacks:** settings live in `infra/Pulumi.<stack>.yaml`.
 - **Production:** publishing a GitHub release (`vX.Y.Z`, on a commit of `main` that passed staging) runs `release.yml`: release checks, CI, approval, deploy to the `cellow-space` Worker, then a smoke test of `cellow.space`. A manual run with an existing tag rolls back. Releases, approvals and rollbacks are the user's.
 - **Redirects:** the `production` stack owns the zone's one redirect ruleset and the `www` record. Every rule must name its hosts, because `expenses` shares the zone. Deploys check the redirects but only warn.
-- **Not built:** HSTS, and 301 instead of 302. Don't build them unless asked.
+- **HSTS:** set in `site/_headers` for this site's own hosts. Don't add `includeSubDomains` or `preload` unless asked: they would bind every `cellow.space` subdomain, including the sibling apps.
+- **Not built:** 301 instead of 302. Don't build it unless asked.
 - Commit hashes here are SHA-256 (64 characters). Don't assume 40.
 
 ## Conventions
