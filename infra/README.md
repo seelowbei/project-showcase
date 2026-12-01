@@ -15,27 +15,41 @@ Run this from your laptop only. Agents may run `pulumi preview`; the user applie
    read -rs "CLOUDFLARE_API_TOKEN?Token: " && export CLOUDFLARE_API_TOKEN
    ```
 
-3. Create the stack, check the plan, and apply it. The plan should create a `Worker` and a `WorkersCustomDomain`, and nothing else:
+3. Create the stack and the Worker only. Cloudflare rejects a custom domain on a Worker with no deployment (error 100124), so the domain comes later. `--target` limits the apply to the Worker:
 
    ```bash
    cd infra
    npm ci
    pulumi stack init staging
-   pulumi preview
+   pulumi up --target '**cloudflare:index/worker:Worker::worker'
+   ```
+
+4. Deploy the staging build into it once, from the repo root. Later deploys come from CI:
+
+   ```bash
+   node scripts/build-staging.mjs
+   npm ci --prefix deploy
+   (cd deploy && CLOUDFLARE_ACCOUNT_ID=$(pulumi -C ../infra config get accountId --stack staging) npx --no-install wrangler deploy --config wrangler.staging.jsonc)
+   ```
+
+5. Attach the domain. The plan should create only a `WorkersCustomDomain`:
+
+   ```bash
+   cd infra
    pulumi up
    ```
 
-4. Create a second token for CI: the Editor role on the `cellow-space-staging` Worker only.
-5. Store it, and the account ID from the stack config, as secrets on the GitHub `staging` environment. Each command prompts for the value:
+6. Create a second token for CI: the Editor role on the `cellow-space-staging` Worker only.
+7. Store it, and the account ID from the stack config, as secrets on the GitHub `staging` environment. Each command prompts for the value:
 
    ```bash
    gh secret set CLOUDFLARE_API_TOKEN --env staging --repo seelowbei/project-showcase
    gh secret set CLOUDFLARE_ACCOUNT_ID --env staging --repo seelowbei/project-showcase
    ```
 
-6. Revoke the Pulumi token when you are done, and create a new one for the next change.
+8. Revoke the Pulumi token when you are done, and create a new one for the next change.
 
-The domain returns an error until the first deploy from `main`.
+Check it with `node scripts/smoke.mjs https://main-staging.cellow.space --noindex --wait 90`. The certificate can take a few minutes.
 
 ## Stacks
 
