@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-const ACCOUNT = "10640769d8415d865c5f386b850d0ef5";
 const path = (file) => fileURLToPath(new URL(file, import.meta.url));
 
 const stackConfig = (stack) =>
@@ -48,16 +47,17 @@ const expected = {
 describe("infra", () => {
   for (const [stack, { name, hostname }] of Object.entries(expected)) {
     it(`${stack} creates only its Worker and domain`, () => {
+      const accountId = stackConfig(stack)["cellow-space:accountId"];
       const out = run(stack);
       assert.equal(out.status, 0, out.stderr);
       assert.deepEqual(JSON.parse(out.stdout), [
         {
           type: "cloudflare:index/worker:Worker",
-          inputs: { accountId: ACCOUNT, name, subdomain: { enabled: false, previewsEnabled: false } },
+          inputs: { accountId, name, subdomain: { enabled: false, previewsEnabled: false } },
         },
         {
           type: "cloudflare:index/workersCustomDomain:WorkersCustomDomain",
-          inputs: { accountId: ACCOUNT, hostname, service: name, zoneName: "cellow.space" },
+          inputs: { accountId, hostname, service: name, zoneName: "cellow.space" },
         },
       ]);
     });
@@ -68,6 +68,12 @@ describe("infra", () => {
       assert.deepEqual(Object.keys(stackConfig(stack)).sort(), ["cellow-space:accountId", "cellow-space:hostname", "cellow-space:workerName", "cellow-space:zoneName"]);
     });
   }
+
+  it("uses one valid account ID for both stacks", () => {
+    const [staging, production] = ["staging", "production"].map((stack) => stackConfig(stack)["cellow-space:accountId"]);
+    assert.match(staging, /^[0-9a-f]{32}$/);
+    assert.equal(production, staging);
+  });
 
   it("refuses a missing setting", () => assert.match(run("staging", {}).stderr, /accountId/));
 });
