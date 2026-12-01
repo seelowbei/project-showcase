@@ -31,13 +31,15 @@ The site runs on Cloudflare Workers Static Assets, separate from both applicatio
 | Staging | https://main-staging.cellow.space | `cellow-space-staging` | Every merge to `main` (`deploy.yml`), served as `noindex` |
 | Production | https://cellow.space | `cellow-space` | Publishing a GitHub release `vX.Y.Z` (`release.yml`), after approval |
 
-Pulumi creates the Workers and domains from a laptop; see `infra/README.md`. Each deploy ends with a smoke test that compares every page byte for byte and checks the headers, 404s and redirects.
+Pulumi creates the Workers, domains and redirects from a laptop; see `infra/README.md`. Each deploy ends with a smoke test that compares every page byte for byte and checks the headers, 404s and trailing-slash redirect. It then checks the `www` and HTTPS redirects and only warns if they fail, because a redeploy can't fix them.
+
+`www.cellow.space` redirects to `cellow.space`, and HTTP redirects to HTTPS on both environments.
 
 **Release:** publish a release whose tag is `vX.Y.Z` on a commit of `main` that has deployed to staging, then approve the run. A release publishes everything in `site/`, including the draft policy pages. Release tags can't be moved or deleted, so fix a bad release with a new one.
 
 **Roll back:** run the Release workflow from `main` with the tag of an earlier release, then approve it. Emergency: redeploy an older version in the Cloudflare dashboard, then roll back here too so that GitHub and Cloudflare agree.
 
-Do not change the `expenses`, `expenses-staging`, `go`, or `console` records, and do not introduce wildcard routing.
+Do not change the MX or TXT records, or the `expenses`, `expenses-staging`, `go`, `console`, or `console-staging` records, and do not introduce wildcard routing.
 
 ## Before public beta / OAuth publication
 
