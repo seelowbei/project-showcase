@@ -16,9 +16,9 @@ site/assets/           shared styles.css and favicon.svg
 site/expenses/         Expenses Tracker pages (index, privacy, terms, support)
 site/_headers          Cloudflare response headers, including the CSP
 site/404.html          custom not-found page
-scripts/               check-site, check-pr-title, check-release, build-staging and smoke (.mjs) and their tests
+scripts/               check-site, check-pr-title, check-release, check-redirects, build-staging and smoke (.mjs) and their tests
 deploy/                pinned Wrangler and the staging and production configs; nothing here is published
-infra/                 Pulumi: the Worker and its custom domain (setup steps in infra/README.md)
+infra/                 Pulumi: Workers, custom domains and redirects (setup steps in infra/README.md)
 dist/                  staging build output (gitignored)
 .github/workflows/     ci.yml (`check`) and pr-title.yml (`pr-title`), both required on main; deploy.yml; release.yml
 .claude/hooks/         agent safety hooks, shared by Claude Code and Codex
@@ -40,7 +40,7 @@ node scripts/smoke.mjs http://localhost:8787 --noindex          # smoke test it 
 
 The Python preview server does not apply `_headers` or custom 404 routing. Use `wrangler dev` for those.
 
-Before calling a site change done, run the site checks, load every affected page over HTTP, and check there is no horizontal overflow at 320, 768, 1024 and 1440 px. Run the tests after changing `scripts/`, `.claude/hooks/`, `.claude/settings.json` or `.codex/hooks.json`.
+Before calling a site change done, run the site checks, load every affected page over HTTP, and check there is no horizontal overflow at 320, 768, 1024 and 1440 px. Run the tests after changing `scripts/`, `infra/`, `deploy/`, `.github/workflows/`, `.claude/hooks/`, `.claude/settings.json` or `.codex/hooks.json`.
 
 ## Hard constraints
 
@@ -55,10 +55,11 @@ Before calling a site change done, run the site checks, load every affected page
 ## Delivery
 
 - **PRs:** `ci.yml` runs the checks, tests and Wrangler dry runs, without secrets.
-- **Staging:** every merge to `main` runs `deploy.yml`: CI, deploy to the `cellow-space-staging` Worker, then a smoke test of `main-staging.cellow.space`. Pulumi (`infra/`) creates the Worker and attaches the domain, from the user's laptop; keep `routes` out of the Wrangler config and code out of the Pulumi program.
+- **Staging:** every merge to `main` runs `deploy.yml`: CI, deploy to the `cellow-space-staging` Worker, then a smoke test of `main-staging.cellow.space`. Pulumi (`infra/`) creates the Workers, domains and redirects, from the user's laptop; keep `routes` out of the Wrangler config and code out of the Pulumi program.
 - **Stacks:** settings live in `infra/Pulumi.<stack>.yaml`.
 - **Production:** publishing a GitHub release (`vX.Y.Z`, on a commit of `main` that passed staging) runs `release.yml`: release checks, CI, approval, deploy to the `cellow-space` Worker, then a smoke test of `cellow.space`. A manual run with an existing tag rolls back. Releases, approvals and rollbacks are the user's.
-- **Not built:** the `www` redirect, the HTTP to HTTPS redirect, and HSTS. Don't build them unless asked.
+- **Redirects:** the `production` stack owns the zone's one redirect ruleset and the `www` record. Every rule must name its hosts, because `expenses` shares the zone. Deploys check the redirects but only warn.
+- **Not built:** HSTS, and 301 instead of 302. Don't build them unless asked.
 - Commit hashes here are SHA-256 (64 characters). Don't assume 40.
 
 ## Conventions
@@ -74,7 +75,7 @@ Before calling a site change done, run the site checks, load every affected page
 - **Push to `main` or merge into it.** `.claude/hooks/protect-main.mjs` blocks the push. Push a feature branch and open a PR. Check `git status -sb` before committing, since the user may have switched branches between turns.
 - **Merge PRs, publish or edit releases, or run workflows.** Merges and releases deploy. `protect-main.mjs` blocks the `gh` commands for both agents; ask the user.
 - **Commit or push unless asked.**
-- **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (`url-shortener` and `expenses-tracker` manage their own records with Pulumi; the user manages the apex and `www`). Ask the user to run them.
+- **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (`url-shortener` and `expenses-tracker` manage their own records with Pulumi; this repo's Pulumi manages the apex, `www` and `main-staging`). Ask the user to run them.
 - **Change infrastructure:** no `pulumi up`, `destroy`, `refresh`, `import`, `cancel`, `state`, `stack init/rm` or `config set/rm`. `pulumi preview` is fine. Ask the user to apply.
 - **Touch secrets:** never read, print or commit `.env` or `.dev.vars` files, or API tokens. `.claude/hooks/protect-secrets.mjs` blocks file access for both agents.
 - **Edit the sibling app repositories** as part of a task here.

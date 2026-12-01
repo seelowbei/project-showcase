@@ -92,3 +92,7 @@ jobs:
 
       - name: Smoke test
         run: node scripts/smoke.mjs https://cellow.space --wait 90
+
+      - name: Check redirects (warning only)
+        continue-on-error: true
+        run: node scripts/check-redirects.mjs cellow.space --www

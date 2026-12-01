@@ -39,6 +39,10 @@ const run = (stack, config = stackConfig(stack)) =>
     env: { PATH: process.env.PATH, TEST_INPUT: JSON.stringify({ stack, config }) },
   });
 
+const ORDER = ["worker:Worker", "workersCustomDomain:WorkersCustomDomain", "dnsRecord:DnsRecord", "ruleset:Ruleset"];
+const rank = ({ type }) => ORDER.indexOf(type.replace("cloudflare:index/", ""));
+const resources = (out) => JSON.parse(out.stdout).sort((a, b) => rank(a) - rank(b));
+
 const expected = {
   staging: { name: "cellow-space-staging", hostname: "main-staging.cellow.space" },
   production: { name: "cellow-space", hostname: "cellow.space" },
@@ -46,11 +50,11 @@ const expected = {
 
 describe("infra", () => {
   for (const [stack, { name, hostname }] of Object.entries(expected)) {
-    it(`${stack} creates only its Worker and domain`, () => {
+    it(`${stack} creates its Worker and domain`, () => {
       const accountId = stackConfig(stack)["cellow-space:accountId"];
       const out = run(stack);
       assert.equal(out.status, 0, out.stderr);
-      assert.deepEqual(JSON.parse(out.stdout), [
+      assert.deepEqual(resources(out).slice(0, 2), [
         {
           type: "cloudflare:index/worker:Worker",
           inputs: { accountId, name, subdomain: { enabled: false, previewsEnabled: false } },
@@ -62,12 +66,35 @@ describe("infra", () => {
       ]);
     });
 
-    it(`${stack} config holds nothing but the four settings`, () => {
+    it(`${stack} config holds only the expected settings`, () => {
       const text = readFileSync(path(`Pulumi.${stack}.yaml`), "utf8");
-      assert.equal(text.trim().split("\n").length, 5, text);
-      assert.deepEqual(Object.keys(stackConfig(stack)).sort(), ["cellow-space:accountId", "cellow-space:hostname", "cellow-space:workerName", "cellow-space:zoneName"]);
+      const keys = ["accountId", "hostname", "workerName", ...(stack === "production" ? ["zoneId"] : []), "zoneName"];
+      assert.equal(text.trim().split("\n").length, keys.length + 1, text);
+      assert.deepEqual(Object.keys(stackConfig(stack)).sort(), keys.map((key) => `cellow-space:${key}`));
     });
   }
+
+  it("staging manages no zone-wide resources", () => assert.equal(resources(run("staging")).length, 2));
+
+  it("production adds only the www record and the host-scoped redirects", () => {
+    const [, , ...extra] = resources(run("production"));
+    assert.deepEqual(extra.map((r) => r.type), ["cloudflare:index/dnsRecord:DnsRecord", "cloudflare:index/ruleset:Ruleset"]);
+    const [record, ruleset] = extra.map((r) => r.inputs);
+    assert.equal(record.name, "www.cellow.space");
+    assert.equal(record.proxied, true);
+    assert.equal(ruleset.phase, "http_request_dynamic_redirect");
+    assert.deepEqual(
+      ruleset.rules.map((r) => [r.expression, r.actionParameters.fromValue.targetUrl.expression]),
+      [
+        ['(http.host eq "www.cellow.space")', 'concat("https://cellow.space", http.request.uri.path)'],
+        ['(not ssl and http.host in {"cellow.space" "main-staging.cellow.space"})', 'concat("https://", http.host, http.request.uri.path)'],
+      ],
+    );
+    for (const rule of ruleset.rules) {
+      assert.equal(rule.action, "redirect");
+      assert.equal(rule.actionParameters.fromValue.preserveQueryString, true);
+    }
+  });
 
   it("uses one valid account ID for both stacks", () => {
     const [staging, production] = ["staging", "production"].map((stack) => stackConfig(stack)["cellow-space:accountId"]);
