@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // PreToolUse hook: deny agent `git push` that would update `main`, and the `gh`
-// commands that merge, release or run a workflow (merges and releases deploy).
+// commands that merge, release, approve a deploy or run a workflow (merges and releases deploy).
 // Shared by Claude Code (.claude/settings.json) and Codex (.codex/hooks.json).
 //
 // A push is blocked when it names main as a destination (`main`, `HEAD:main`,
@@ -195,7 +195,7 @@ const GH_BLOCKED = {
   workflow: ["run", "enable", "disable"],
   run: ["rerun"],
 };
-const GH_API_PATH = /\/(?:merge|merges|releases|dispatches|rerun|rerun-failed-jobs)(?:[/?]|$)/;
+const GH_API_PATH = /\/(?:merge|merges|releases|dispatches|pending_deployments|deployment_protection_rule|rerun|rerun-failed-jobs)(?:[/?]|$)/;
 const GH_API_WRITE = /^(?:-X|--method|-f|-F|--field|--raw-field|--input)/;
 
 /** Returns the `gh` command in `commandLine` that would merge, release or run a workflow, or null. */
