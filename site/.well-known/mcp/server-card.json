@@ -1,0 +1,16 @@
+{
+  "serverInfo": {
+    "name": "cellow-space",
+    "title": "cellow.space",
+    "version": "1.0.0"
+  },
+  "description": "Read-only copies of the cellow.space pages: the homepage, Expenses Tracker, and its privacy policy, terms of use and support page.",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp"
+  },
+  "capabilities": {
+    "tools": {}
+  },
+  "documentationUrl": "https://cellow.space/.well-known/agent-skills/cellow-space-guide/SKILL.md"
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "cellow-space-guide",
+      "type": "skill-md",
+      "description": "Answer questions about cellow.space and Expenses Tracker from the site's own pages, and point people to its privacy policy, terms of use and support page.",
+      "url": "/.well-known/agent-skills/cellow-space-guide/SKILL.md",
+      "digest": "sha256:f771ef2077bfa194f3bd59bf71ed9b92df52946987a403d8bafcd94bfd332430"
+    }
+  ]
+}

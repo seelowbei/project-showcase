@@ -39,7 +39,7 @@ jobs:
         run: node scripts/check-site.mjs
 
       - name: Tests
-        run: node --test "scripts/*.test.mjs" ".claude/hooks/*.test.mjs"
+        run: node --test "scripts/*.test.mjs" "worker/*.test.mjs" ".claude/hooks/*.test.mjs"
 
       # Checks only: `pulumi up` runs from the user's laptop, and CI holds no Pulumi credentials.
       - name: Check infra

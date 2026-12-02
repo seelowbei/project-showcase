@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://cellow.space/mcp",
+      "service-desc": [
+        {
+          "href": "https://cellow.space/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://cellow.space/.well-known/agent-skills/cellow-space-guide/SKILL.md",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}
