@@ -2,6 +2,9 @@
   "name": "cellow-space-deploy",
   "private": true,
   "description": "Pins Wrangler for deploys. Nothing here is published.",
+  "scripts": {
+    "dev": "npm ci && wrangler dev --config wrangler.production.jsonc"
+  },
   "devDependencies": {
     "wrangler": "4.168.0"
   }

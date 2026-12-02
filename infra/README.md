@@ -135,7 +135,7 @@ Step 4 makes `cellow.space` public, draft policy pages included.
 | `http://cellow.space` | `https://cellow.space` |
 | `http://main-staging.cellow.space` | `https://main-staging.cellow.space` |
 
-Paths and query strings are kept. They use 302 until verified, because browsers cache a 301. `expenses` shares the zone and is named in no rule. `go` and `console` don't pass through Cloudflare's proxy, so rules can't affect them.
+Paths and query strings are kept. They use 302 by choice: browsers cache a 301, which is hard to take back. `expenses` shares the zone and is named in no rule. `go` and `console` don't pass through Cloudflare's proxy, so rules can't affect them.
 
 1. In Cloudflare, open Rules and check that the zone has **no redirect rules**. A zone has one redirect ruleset. If there are any, stop: they must be moved into `index.ts` and the ruleset imported first.
 2. Load a Pulumi token that has all four permissions.
