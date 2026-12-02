@@ -1,0 +1,30 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "cellow.space",
+    "identifier": "https://cellow.space"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:cellow.space:mcp:cellow-space",
+      "displayName": "cellow.space MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://cellow.space/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "What is Expenses Tracker?",
+        "Where is the Expenses Tracker privacy policy?",
+        "How do I get support for Expenses Tracker?"
+      ]
+    },
+    {
+      "identifier": "urn:air:cellow.space:skill:cellow-space-guide",
+      "displayName": "cellow.space guide",
+      "type": "text/markdown",
+      "url": "https://cellow.space/.well-known/agent-skills/cellow-space-guide/SKILL.md",
+      "representativeQueries": [
+        "Who can join the Expenses Tracker beta?",
+        "How do I delete my Expenses Tracker data?"
+      ]
+    }
+  ]
+}

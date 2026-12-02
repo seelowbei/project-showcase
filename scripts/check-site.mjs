@@ -2,16 +2,22 @@
 // Checks the published site against the rules in AGENTS.md. Usage: node scripts/check-site.mjs [dir]
 // Tag-level checks only, not a full HTML validator.
 
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, posix, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
+import { markdownFile, pageUrl, toMarkdown } from "./build-markdown.mjs";
 
 const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
 const NOINDEX = ["404.html"];
 const POLICIES = ["expenses/privacy/index.html", "expenses/terms/index.html", "expenses/support/index.html"];
-const REQUIRED = ["index.html", "expenses/index.html", "_headers", ...NOINDEX, ...POLICIES];
+const DISCOVERY = [".well-known/api-catalog", ".well-known/mcp/server-card.json", ".well-known/ai-catalog.json", ".well-known/agent-skills/index.json"];
+const REQUIRED = ["index.html", "expenses/index.html", "_headers", ...NOINDEX, ...POLICIES, ...DISCOVERY];
 const REQUIRED_CSP = ["default-src 'self'", "style-src 'self'", "img-src 'self'", "script-src 'none'", "object-src 'none'"];
-const EXTENSIONS = /\.(?:html|css|svg|png|jpg|jpeg|webp|avif|ico|txt|xml|woff2)$/;
+const EXTENSIONS = /\.(?:html|css|svg|png|jpg|jpeg|webp|avif|ico|txt|xml|woff2|md|json)$/;
+const WELL_KNOWN = ".well-known/";
+const EXTENSIONLESS = new Set(["_headers", ".well-known/api-catalog"]);
+const SKILLS = ".well-known/agent-skills/index.json";
 const FORBIDDEN_TAGS = new Set(["script", "style", "base", "iframe", "object", "embed", "form"]);
 const EXTERNAL = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
 
@@ -68,7 +74,10 @@ export function checkSite(root) {
 
   for (const { path, regular } of entries) {
     if (!regular) report(path, "not a regular file");
-    else if (path !== "_headers" && (path.split("/").some((p) => p.startsWith(".")) || !EXTENSIONS.test(path)))
+    else if (
+      !EXTENSIONLESS.has(path) &&
+      (path.replace(/^\.well-known\//, "").split("/").some((p) => p.startsWith(".")) || !EXTENSIONS.test(path))
+    )
       report(path, "file type is not allowed in the published site");
   }
   for (const file of REQUIRED) if (!files.has(file)) report(file, "missing");
@@ -174,6 +183,47 @@ export function checkSite(root) {
     for (const directive of REQUIRED_CSP)
       if (!directives.includes(directive)) report("_headers", `CSP for /* must include "${directive}"`);
     if (lines.filter((l) => /content-security-policy/i.test(l)).length > 1) report("_headers", "more than one CSP rule");
+  }
+  for (const file of regular.filter((f) => f.endsWith(".json") || f === ".well-known/api-catalog")) {
+    try {
+      JSON.parse(read(file));
+    } catch (error) {
+      report(file, `invalid JSON: ${error.message}`);
+    }
+  }
+
+  const copies = new Set();
+  for (const file of pages.keys()) {
+    if (posix.basename(file) !== "index.html") continue;
+    const copy = markdownFile(file);
+    copies.add(copy);
+    if (!files.has(copy)) report(copy, "missing; run node scripts/build-markdown.mjs");
+    else {
+      let expected;
+      try {
+        expected = toMarkdown(read(file), pageUrl(file));
+      } catch (error) {
+        report(file, `cannot convert to Markdown: ${error.message}`);
+        continue;
+      }
+      if (read(copy) !== expected) report(copy, `out of date with ${file}; run node scripts/build-markdown.mjs`);
+    }
+  }
+  for (const file of regular)
+    if (file.endsWith(".md") && !file.startsWith(WELL_KNOWN) && !copies.has(file))
+      report(file, "Markdown outside .well-known/ must be a page copy made by build-markdown.mjs");
+
+  if (files.has(SKILLS)) {
+    let skills = [];
+    try {
+      skills = JSON.parse(read(SKILLS)).skills ?? [];
+    } catch {}
+    for (const { url, digest } of skills) {
+      const target = url?.startsWith("/") ? url.slice(1) : null;
+      if (!target || !files.has(target)) report(SKILLS, `skill ${url} is missing`);
+      else if (digest !== `sha256:${createHash("sha256").update(readFileSync(join(root, target))).digest("hex")}`)
+        report(SKILLS, `digest for ${url} does not match the file`);
+    }
   }
   return problems;
 }

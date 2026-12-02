@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { checkSite } from "./check-site.mjs";
+import { buildMarkdown } from "./build-markdown.mjs";
 
 const SITE = fileURLToPath(new URL("../site", import.meta.url));
 const SCRIPT = fileURLToPath(new URL("./check-site.mjs", import.meta.url));
@@ -31,6 +32,10 @@ const inMain = (html) => edit("index.html", "</main>", `${html}</main>`);
 const inHead = (html) => edit("index.html", "</head>", `${html}</head>`);
 const add = (file) => (dir) => writeFileSync(join(dir, file), "x");
 const append = (file, text) => (dir) => writeFileSync(join(dir, file), text, { flag: "a" });
+const remarkdown = (dir) => {
+  for (const { file, markdown } of buildMarkdown(dir)) writeFileSync(join(dir, file), markdown);
+};
+const SKILL = ".well-known/agent-skills/cellow-space-guide/SKILL.md";
 
 describe("checkSite", () => {
   it("passes the real site", () => assert.deepEqual(checkSite(SITE), []));
@@ -88,6 +93,16 @@ describe("checkSite", () => {
     ["a JavaScript file", add("app.js"), /not allowed in the published site/],
     ["a dotfile", add(".private.txt"), /not allowed in the published site/],
     ["a symlink", (d) => symlinkSync("index.html", join(d, "copy.html")), /not a regular file/],
+    ["a dotfile in .well-known", add(".well-known/.private.txt"), /not allowed in the published site/],
+    ["an extensionless file", add(".well-known/other"), /not allowed in the published site/],
+    ["a stale Markdown copy", edit("expenses/index.html", "Receipts in.", "Receipts in!"), /expenses\/index.md: out of date/],
+    ["a missing Markdown copy", (d) => rmSync(join(d, "expenses/terms/index.md")), /terms\/index.md: missing/],
+    ["a hand-written Markdown page", add("notes.md"), /notes.md: Markdown outside/],
+    ["invalid JSON", append(".well-known/ai-catalog.json", ","), /ai-catalog.json: invalid JSON/],
+    ["an invalid api-catalog", append(".well-known/api-catalog", "x"), /api-catalog: invalid JSON/],
+    ["a missing server card", (d) => rmSync(join(d, ".well-known/mcp/server-card.json")), /server-card.json: missing/],
+    ["an edited skill", append(SKILL, "\nMore."), /digest for .* does not match/],
+    ["a missing skill", (d) => rmSync(join(d, SKILL)), /skill .* is missing/],
   ];
   for (const [name, change, expected] of failures) {
     it(`rejects ${name}`, () =>
@@ -108,6 +123,7 @@ describe("checkSite", () => {
     it(`allows ${name}`, () =>
       withCopy((dir) => {
         change(dir);
+        remarkdown(dir);
         assert.deepEqual(checkSite(dir), []);
       }));
   }

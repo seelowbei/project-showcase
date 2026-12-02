@@ -1,6 +1,6 @@
 # cellow.space
 
-A self-contained static website matching the approved Night Observatory direction: navy, ivory, amber, editorial serif headings, and a minimal footer. The site itself has no packages, build step, JavaScript, third-party fonts, analytics, or backend. `deploy/` and `infra/` pin the tools that publish it.
+A self-contained static website matching the approved Night Observatory direction: navy, ivory, amber, editorial serif headings, and a minimal footer. The pages have no packages, build step, JavaScript, third-party fonts or analytics. A small read-only Worker serves agents on a few paths (see below). `deploy/` and `infra/` pin the tools that publish it.
 
 ## Files and editing
 
@@ -11,6 +11,18 @@ Publish only the contents of `site/`. The HTML files are the editable source, no
 - `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: Singapore-law policies effective 2 December 2026, and the support page.
 - `404.html`: custom not-found page.
 - `_headers`: Cloudflare static-asset response headers, including a no-script content security policy.
+- `**/index.md`: Markdown copies of the pages. Run `node scripts/build-markdown.mjs` after editing a page; `check-site` fails while a copy is stale.
+- `.well-known/`: agent discovery files (`api-catalog`, `mcp/server-card.json`, `ai-catalog.json`, `agent-skills/`). After editing a `SKILL.md`, update its `sha256` digest in `agent-skills/index.json`; `check-site` checks it.
+
+## Worker for agents
+
+`worker/index.mjs` runs before the static assets on `/`, `/expenses/*`, `/mcp` and `/.well-known/api-catalog` only (`run_worker_first` in `deploy/wrangler.*.jsonc`). Every other request is served straight from the assets.
+
+- `POST /mcp`: a stateless, read-only MCP server (streamable HTTP, JSON responses) with the tools `list_pages`, `get_page` and `get_expenses_tracker_links`. Its answers are the Markdown copies.
+- Pages requested with `Accept: text/markdown` get their Markdown copy, with `x-markdown-tokens` and `Vary: Accept`. Other requests get the HTML unchanged.
+- `/` carries `Link` headers to the api-catalog, the agent skill and the Markdown copy; the api-catalog is served as `application/linkset+json`.
+
+Requests on those paths count as Worker requests, which static asset requests do not. On the Workers Free plan, once the daily request limit is reached those paths return 429 until it resets, instead of falling back to the static files.
 
 ## Local preview
 
@@ -34,7 +46,7 @@ The site runs on Cloudflare Workers Static Assets, separate from both applicatio
 
 The live site is https://cellow.space. Publishing a GitHub release `vX.Y.Z` deploys it (`release.yml`), after approval.
 
-Pulumi creates the Worker, domain and redirects from a laptop; see `infra/README.md`. Each deploy ends with a smoke test that compares every page byte for byte and checks the headers, 404s and trailing-slash redirect. It then checks the `www` and HTTPS redirects and only warns if they fail, because a redeploy can't fix them.
+Pulumi creates the Worker, domain and redirects from a laptop; see `infra/README.md`. Each deploy ends with a smoke test that compares every page and its Markdown copy byte for byte, checks the headers, 404s and trailing-slash redirect, and calls `/mcp`. It then checks the `www` and HTTPS redirects and only warns if they fail, because a redeploy can't fix them.
 
 `www.cellow.space` redirects to `cellow.space`, and HTTP redirects to HTTPS.
 

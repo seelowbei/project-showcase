@@ -7,6 +7,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { addNoindex, buildStaging } from "./build-staging.mjs";
 import { expectedHeaders, smoke } from "./smoke.mjs";
+import { fakeAssets } from "./fake-assets.mjs";
+import worker from "../worker/index.mjs";
 
 const SITE = fileURLToPath(new URL("../site", import.meta.url));
 const HEADERS = readFileSync(join(SITE, "_headers"), "utf8");
@@ -64,19 +66,22 @@ it("expectedHeaders reads only the /* block", () => {
   assert.deepEqual(expectedHeaders("/*\n  A: b: c\n\n/x\n  D: e\n"), [["A", "b: c"]]);
 });
 
-async function withServer(override, fn) {
-  const headers = Object.fromEntries(expectedHeaders(HEADERS));
-  const server = createServer((request, response) => {
-    const path = new URL(request.url, "http://x").pathname;
-    let result;
-    const file = join(SITE, path.endsWith("/") ? `${path}index.html` : path);
-    const type = (f) => (f.endsWith(".css") ? "text/css" : f.endsWith(".svg") ? "image/svg+xml" : "text/html; charset=utf-8");
-    if (path === "/expenses") result = { status: 307, headers: { location: "/expenses/" }, body: "" };
-    else if (path !== "/_headers" && existsSync(file))
-      result = { status: 200, headers: { ...headers, "content-type": type(file) }, body: readFileSync(file) };
-    else result = { status: 404, headers: { ...headers, "content-type": "text/html" }, body: readFileSync(join(SITE, "404.html")) };
-    result.headers["x-robots-tag"] = "noindex, nofollow";
-    override(path, result);
+async function withServer(override, fn, { noindex = true } = {}) {
+  const env = { ASSETS: fakeAssets(SITE, { noindex }), ...(noindex ? { NOINDEX: "true" } : {}) };
+  const server = createServer(async (request, response) => {
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    const url = new URL(request.url, "http://127.0.0.1");
+    const init = { method: request.method, headers: request.headers };
+    if (!["GET", "HEAD"].includes(request.method)) init.body = Buffer.concat(chunks);
+    const req = new Request(url, init);
+    const res = await worker.fetch(req, env);
+    const result = {
+      status: res.status,
+      headers: Object.fromEntries(res.headers),
+      body: Buffer.from(await res.arrayBuffer()),
+    };
+    override(url.pathname, result, req);
     response.writeHead(result.status, result.headers).end(result.body);
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -90,23 +95,22 @@ async function withServer(override, fn) {
 
 describe("smoke", () => {
   const run = (override, options = { noindex: true }) =>
-    withServer(override, async (origin) => (await smoke(origin, options)).join("\n"));
+    withServer(override, async (origin) => (await smoke(origin, options)).join("\n"), { noindex: !!options.noindex });
 
   it("passes a correct deployment", async () => assert.equal(await run(() => {}), ""));
 
   it("passes a robots.txt with Cloudflare's managed prefix", async () =>
     assert.equal(await run((p, r) => p === "/robots.txt" && (r.body = Buffer.concat([Buffer.from("# notice\n\n"), r.body]))), ""));
 
-  it("passes production without noindex", async () =>
-    assert.equal(await run((_, r) => delete r.headers["x-robots-tag"], {}), ""));
+  it("passes production without noindex", async () => assert.equal(await run(() => {}, {}), ""));
 
   const failures = [
     ["an old page", (p, r) => p === "/expenses/" && (r.body = "old"), /\/expenses\/: body differs/],
     ["an old robots.txt", (p, r) => p === "/robots.txt" && (r.body = "# notice\n\nUser-agent: *\nDisallow: /\n"), /robots\.txt: body differs/],
     ["a server error", (p, r) => p === "/" && (r.status = 522), /\/: expected 200, got 522/],
-    ["a missing CSP", (_, r) => delete r.headers["Content-Security-Policy"], /Content-Security-Policy is missing/],
-    ["a changed header", (_, r) => (r.headers["X-Frame-Options"] = "SAMEORIGIN"), /X-Frame-Options is SAMEORIGIN/],
-    ["headers missing on the 404", (_, r) => r.status === 404 && delete r.headers["Referrer-Policy"], /missing-page: Referrer-Policy/],
+    ["a missing CSP", (_, r) => delete r.headers["content-security-policy"], /Content-Security-Policy is missing/],
+    ["a changed header", (_, r) => (r.headers["x-frame-options"] = "SAMEORIGIN"), /X-Frame-Options is SAMEORIGIN/],
+    ["headers missing on the 404", (_, r) => r.status === 404 && delete r.headers["referrer-policy"], /missing-page: Referrer-Policy/],
     ["a soft 404", (_, r) => r.status === 404 && (r.status = 200), /expected 404, got 200/],
     ["a default 404 page", (_, r) => r.status === 404 && (r.body = "Not found"), /missing-page: body differs/],
     ["a served _headers file", (p, r) => p === "/_headers" && (r.status = 200), /_headers: expected 404/],
@@ -114,11 +118,22 @@ describe("smoke", () => {
     ["a redirect elsewhere", (p, r) => p === "/expenses" && (r.headers.location = "https://example.com/expenses/"), /expected a redirect/],
     ["a wrong content type", (p, r) => p === "/assets/styles.css" && (r.headers["content-type"] = "text/plain"), /not text\/css/],
     ["indexable staging", (_, r) => delete r.headers["x-robots-tag"], /noindex is missing/],
+    ["indexable MCP responses", (p, r) => p === "/mcp" && delete r.headers["x-robots-tag"], /\/mcp initialize: X-Robots-Tag is missing/],
+    ["a page without Vary", (p, r) => p === "/expenses/" && delete r.headers.vary, /\/expenses\/: Vary does not include Accept/],
+    ["HTML instead of Markdown", (p, r, q) => p === "/expenses/privacy/" && q.headers.get("accept") === "text/markdown" && (r.headers["content-type"] = "text/html"), /privacy\/ \(Accept: text\/markdown\): content type is not text\/markdown/],
+    ["an old Markdown copy", (p, r, q) => p === "/" && q.headers.get("accept") === "text/markdown" && (r.body = "old"), /\/ \(Accept: text\/markdown\): body differs/],
+    ["no token count", (_, r) => delete r.headers["x-markdown-tokens"], /x-markdown-tokens is missing/],
+    ["a missing sitemap Link on /", (p, r) => p === "/" && (r.headers.link = r.headers.link.replace('</sitemap.xml>; rel="sitemap", ', "")), /\/: Link is </],
+    ["a missing Link header", (p, r) => p === "/" && delete r.headers.link, /Link header lacks rel="api-catalog"/],
+    ["a wrong api-catalog type", (p, r) => p === "/.well-known/api-catalog" && (r.headers["content-type"] = "application/json"), /api-catalog: content type is not application\/linkset\+json/],
+    ["a missing MCP server", (p, r) => p === "/mcp" && Object.assign(r, { status: 404, headers: { ...r.headers, "content-type": "text/html" } }), /\/mcp: 404, content type text\/html/],
+    ["an MCP GET that is served", (p, r, q) => p === "/mcp" && q.method === "GET" && (r.status = 200), /GET expected 405/],
   ];
   for (const [name, override, expected] of failures)
     it(`fails on ${name}`, async () => assert.match(await run(override), expected));
 
-  it("fails on noindex in production", async () => assert.match(await run(() => {}, {}), /unexpected X-Robots-Tag/));
+  it("fails on noindex in production", async () =>
+    assert.match(await withServer(() => {}, async (origin) => (await smoke(origin, {})).join("\n")), /unexpected X-Robots-Tag/));
 
   it("reports a host that can't be reached", async () =>
     assert.match((await smoke("http://127.0.0.1:1", {})).join("\n"), /\/expenses: /));

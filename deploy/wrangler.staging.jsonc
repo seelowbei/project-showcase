@@ -2,12 +2,18 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "cellow-space-staging",
   "compatibility_date": "2026-11-11",
+  "main": "../worker/index.mjs",
+  // build-staging.mjs adds X-Robots-Tag to the assets; this adds it to the responses the Worker makes itself.
+  "vars": { "NOINDEX": "true" },
   // No routes here: Pulumi (infra/) attaches the custom domain, so CI needs no DNS or route permission.
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
     "directory": "../dist/staging",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    // Only these paths invoke the Worker (and count as Worker requests); every other asset is served directly.
+    "run_worker_first": ["/", "/expenses/*", "/mcp", "/.well-known/api-catalog"]
   }
 }
