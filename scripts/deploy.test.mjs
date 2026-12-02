@@ -94,11 +94,15 @@ describe("smoke", () => {
 
   it("passes a correct deployment", async () => assert.equal(await run(() => {}), ""));
 
+  it("passes a robots.txt with Cloudflare's managed prefix", async () =>
+    assert.equal(await run((p, r) => p === "/robots.txt" && (r.body = Buffer.concat([Buffer.from("# notice\n\n"), r.body]))), ""));
+
   it("passes production without noindex", async () =>
     assert.equal(await run((_, r) => delete r.headers["x-robots-tag"], {}), ""));
 
   const failures = [
     ["an old page", (p, r) => p === "/expenses/" && (r.body = "old"), /\/expenses\/: body differs/],
+    ["an old robots.txt", (p, r) => p === "/robots.txt" && (r.body = "# notice\n\nUser-agent: *\nDisallow: /\n"), /robots\.txt: body differs/],
     ["a server error", (p, r) => p === "/" && (r.status = 522), /\/: expected 200, got 522/],
     ["a missing CSP", (_, r) => delete r.headers["Content-Security-Policy"], /Content-Security-Policy is missing/],
     ["a changed header", (_, r) => (r.headers["X-Frame-Options"] = "SAMEORIGIN"), /X-Frame-Options is SAMEORIGIN/],
