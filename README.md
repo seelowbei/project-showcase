@@ -8,7 +8,7 @@ Publish only the contents of `site/`. The HTML files are the editable source, no
 
 - `/`: personal homepage with both projects and About section.
 - `/expenses/`: Expenses Tracker introduction, data-flow explanation, beta limits, and native accessible FAQ disclosures.
-- `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: Singapore-law policies effective 1 December 2026, and the support page.
+- `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: Singapore-law policies effective 2 December 2026, and the support page.
 - `404.html`: custom not-found page.
 - `_headers`: Cloudflare static-asset response headers, including a no-script content security policy.
 
