@@ -35,7 +35,7 @@ export async function smoke(origin, { noindex = false, site = SITE } = {}) {
       signal: AbortSignal.timeout(10_000),
     });
 
-  async function check(path, status, body, type) {
+  async function check(path, status, body, type, prefixed = false) {
     const report = (message) => problems.push(`${path}: ${message}`);
     let response, actual;
     try {
@@ -45,7 +45,8 @@ export async function smoke(origin, { noindex = false, site = SITE } = {}) {
       return report(error.cause?.code ?? error.message);
     }
     if (response.status !== status) return report(`expected ${status}, got ${response.status}`);
-    if (body && !actual.equals(body)) report("body differs from the repository");
+    const matches = prefixed ? actual.subarray(actual.length - body?.length).equals(body) : actual.equals(body);
+    if (body && !matches) report("body differs from the repository");
     if (type && !response.headers.get("content-type")?.startsWith(type)) report(`content type is not ${type}`);
     for (const [name, value] of headers)
       if (response.headers.get(name) !== value) report(`${name} is ${response.headers.get(name) ?? "missing"}`);
@@ -57,7 +58,8 @@ export async function smoke(origin, { noindex = false, site = SITE } = {}) {
   for (const file of files) {
     if (file === "404.html") continue;
     const type = file.endsWith(".html") ? "text/html" : file.endsWith(".css") ? "text/css" : null;
-    await check(urlPath(file), 200, readFileSync(join(site, file)), type);
+    // Cloudflare's managed robots.txt prepends its content-signals notice to ours.
+    await check(urlPath(file), 200, readFileSync(join(site, file)), type, file === "robots.txt");
   }
   const notFound = readFileSync(join(site, "404.html"));
   await check("/smoke-test-missing-page", 404, notFound, "text/html");
