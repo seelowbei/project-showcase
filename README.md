@@ -26,20 +26,17 @@ Open http://127.0.0.1:4173. Use an HTTP server rather than opening files directl
 
 The site runs on Cloudflare Workers Static Assets, separate from both application repositories. It does not implement registration, authentication, receipt processing, or quota enforcement.
 
-| Environment | URL | Worker | Deployed by |
-|---|---|---|---|
-| Staging | https://main-staging.cellow.space | `cellow-space-staging` | Every merge to `main` (`deploy.yml`), served as `noindex` |
-| Production | https://cellow.space | `cellow-space` | Publishing a GitHub release `vX.Y.Z` (`release.yml`), after approval |
+The live site is https://cellow.space. Publishing a GitHub release `vX.Y.Z` deploys it (`release.yml`), after approval.
 
-Pulumi creates the Workers, domains and redirects from a laptop; see `infra/README.md`. Each deploy ends with a smoke test that compares every page byte for byte and checks the headers, 404s and trailing-slash redirect. It then checks the `www` and HTTPS redirects and only warns if they fail, because a redeploy can't fix them.
+Pulumi creates the Worker, domain and redirects from a laptop; see `infra/README.md`. Each deploy ends with a smoke test that compares every page byte for byte and checks the headers, 404s and trailing-slash redirect. It then checks the `www` and HTTPS redirects and only warns if they fail, because a redeploy can't fix them.
 
-`www.cellow.space` redirects to `cellow.space`, and HTTP redirects to HTTPS on both environments.
+`www.cellow.space` redirects to `cellow.space`, and HTTP redirects to HTTPS.
 
-**Release:** publish a release whose tag is `vX.Y.Z` on a commit of `main` that has deployed to staging, then approve the run. A release publishes everything in `site/`, including the policy pages. Release tags can't be moved or deleted, so fix a bad release with a new one.
+**Release:** publish a release whose tag is `vX.Y.Z` on a commit of `main` that has passed its pre-release deploy, then approve the run. A release publishes everything in `site/`, including the policy pages. Release tags can't be moved or deleted, so fix a bad release with a new one.
 
 **Roll back:** run the Release workflow from `main` with the tag of an earlier release, then approve it. Emergency: redeploy an older version in the Cloudflare dashboard, then roll back here too so that GitHub and Cloudflare agree.
 
-Do not change the MX or TXT records, or the `expenses`, `expenses-staging`, `go`, `console`, or `console-staging` records, and do not introduce wildcard routing.
+Do not change the MX or TXT records, or any record that another project manages, and do not introduce wildcard routing.
 
 ## Public beta and OAuth publication
 
