@@ -3,6 +3,6 @@
   "private": true,
   "description": "Pins Wrangler for deploys. Nothing here is published.",
   "devDependencies": {
-    "wrangler": "4.167.0"
+    "wrangler": "4.168.0"
   }
 }
