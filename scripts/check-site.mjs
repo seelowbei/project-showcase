@@ -133,7 +133,10 @@ export function checkSite(root) {
 
     for (const part of ["header", "footer"]) {
       const html = new RegExp(`<${part}\\b[\\s\\S]*?</${part}>`, "i").exec(source)?.[0];
-      if (!html) report(file, `missing <${part}>`);
+      const required = part === "header" || file !== "index.html";
+      if (!html) {
+        if (required) report(file, `missing <${part}>`);
+      } else if (!required) report(file, `<${part}> is not allowed here`);
       else if (!shared[part]) shared[part] = { file, html };
       else if (shared[part].html !== html) report(file, `<${part}> differs from ${shared[part].file}`);
     }
