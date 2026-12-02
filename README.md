@@ -4,7 +4,7 @@ A self-contained static website matching the approved Night Observatory directio
 
 ## Files and editing
 
-Publish only the contents of `site/`. The HTML files are the editable source, not generated build output. Shared styling is in `site/assets/styles.css`; navigation and footer markup are repeated in each page, so update each copy together. The orbital illustration and favicon are SVG. The ledger illustration uses sample data and is not an actual app screenshot.
+Publish only the contents of `site/`. The HTML files are the editable source, not generated build output. Shared styling is in `site/assets/styles.css`; navigation markup is repeated in each page, and the Expenses Tracker footer in each Expenses Tracker page and the 404 page, so update each copy together. The orbital illustration and favicon are SVG. The ledger illustration uses sample data and is not an actual app screenshot.
 
 - `/`: personal homepage with both projects and About section.
 - `/expenses/`: Expenses Tracker introduction, data-flow explanation, beta limits, and native accessible FAQ disclosures.
@@ -37,19 +37,3 @@ Pulumi creates the Worker, domain and redirects from a laptop; see `infra/README
 **Roll back:** run the Release workflow from `main` with the tag of an earlier release, then approve it. Emergency: redeploy an older version in the Cloudflare dashboard, then roll back here too so that GitHub and Cloudflare agree.
 
 Do not change the MX or TXT records, or any record that another project manages, and do not introduce wildcard routing.
-
-## Public beta and OAuth publication
-
-The site says the public beta is open, and its “Join the beta” and “Sign in” links go to `https://expenses.cellow.space/`. It does not claim the application is verified by Google.
-
-The following still need owner input or verification against the deployed app:
-
-- The private and PDPA data protection contact is `cellowspaceadmin@gmail.com`. The policies use Singapore law, name `@seelowbei` as operator, and limit the beta to people aged 18 or over living in Singapore.
-- Make the app's own `/privacy` and `/terms` match these pages, or link to these instead, so that users see one set of terms.
-- Add an unticked acceptance step at sign-in in the app, covering the terms, age and residence, and the privacy policy including overseas transfers. Record the version accepted.
-- Confirm the Cloudflare and Google terms that cover overseas transfers under the PDPA, and provider statements on processing, retention and model training.
-- Implement and verify the account cap (not stated on the site) and 5 accepted uploads per user per calendar day in Asia/Singapore in the APP backend. The static site only describes these limits. Retry/deletion quota rules remain a proposed app decision, not an implemented website feature.
-- Check processing capacity for the account cap at 5 receipts per user daily, including retries, and communicate queue delays honestly.
-- Use `https://cellow.space/expenses/` as the app homepage; link its privacy and terms URLs in the Google consent configuration. Keep the name exactly “Expenses Tracker.” Verify domain ownership and complete Google's applicable publication process separately.
-
-Reference repositories: https://github.com/seelowbei/expenses-tracker and https://github.com/seelowbei/url-shortener . Technical copy is based on their README and the tracker’s Google/AI integration code inspected on 2026-11-30, not an audit of deployed behaviour.
