@@ -41,11 +41,11 @@ Pulumi creates the Workers, domains and redirects from a laptop; see `infra/READ
 
 Do not change the MX or TXT records, or the `expenses`, `expenses-staging`, `go`, `console`, or `console-staging` records, and do not introduce wildcard routing.
 
-## Before public beta / OAuth publication
+## Public beta and OAuth publication
 
-The site is intentionally labelled “Preparing for public beta.” It does not claim registration is open or the application is verified by Google. There is no inert signup button: visitors can read the workflow and source now.
+The site says the public beta is open, and its “Join the beta” and “Sign in” links go to `https://expenses.cellow.space/`. It does not claim the application is verified by Google.
 
-The following need owner input or verification against the deployed app:
+The following still need owner input or verification against the deployed app:
 
 - The private and PDPA data protection contact is `cellowspaceadmin@gmail.com`. The policies use Singapore law, name `@seelowbei` as operator, and limit the beta to people aged 18 or over living in Singapore.
 - Make the app's own `/privacy` and `/terms` match these pages, or link to these instead, so that users see one set of terms.
@@ -53,7 +53,6 @@ The following need owner input or verification against the deployed app:
 - Confirm the Cloudflare and Google terms that cover overseas transfers under the PDPA, and provider statements on processing, retention and model training.
 - Implement and verify the account cap (not stated on the site) and 5 accepted uploads per user per calendar day in Asia/Singapore in the APP backend. The static site only describes these limits. Retry/deletion quota rules remain a proposed app decision, not an implemented website feature.
 - Check processing capacity for the account cap at 5 receipts per user daily, including retries, and communicate queue delays honestly.
-- Verify production registration and authentication. Then change the landing-page primary action to “Join the beta” linking to the verified application URL (`https://expenses.cellow.space` is the repository's intended address), and add an existing-user sign-in action.
 - Use `https://cellow.space/expenses/` as the app homepage; link its privacy and terms URLs in the Google consent configuration. Keep the name exactly “Expenses Tracker.” Verify domain ownership and complete Google's applicable publication process separately.
 
 Reference repositories: https://github.com/seelowbei/expenses-tracker and https://github.com/seelowbei/url-shortener . Technical copy is based on their README and the tracker’s Google/AI integration code inspected on 2026-11-30, not an audit of deployed behaviour.
