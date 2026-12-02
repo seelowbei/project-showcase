@@ -31,7 +31,7 @@ if (zoneId) {
     expression,
     action: "redirect",
     actionParameters: {
-      // 302 until verified: browsers cache a 301.
+      // 302 by choice: browsers cache a 301, which is hard to take back.
       fromValue: { statusCode: 302, preserveQueryString: true, targetUrl: { expression: target } },
     },
   });
