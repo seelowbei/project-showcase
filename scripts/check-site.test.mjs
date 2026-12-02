@@ -73,6 +73,14 @@ describe("checkSite", () => {
     ["an external CSS url", append("assets/styles.css", "\na{background:url(https://example.com/a.png)}"), /external asset/],
     ["a CSS import", append("assets/styles.css", '\n@import "/x.css";'), /@import/],
     ["a script in an SVG", edit("assets/favicon.svg", "</svg>", "<script/></svg>"), /active content/],
+    ["a comment", inMain("<!-- x -->"), /comments and other/],
+    ["a script after an empty comment", inMain("<!--><script src=x></script><p>-->"), /<script> is not allowed/],
+    ["a comment closed by --!>", inMain("<!-- --!><p>x</p><!-- -->"), /comments and other/],
+    ["a quote in a comment hiding a script", inMain('<!-- <a " --><script></script><p title=""></p>'), /comments and other/],
+    ["a processing instruction hiding a script", inMain("<?><script></script>?>"), /<script> is not allowed/],
+    ["a second doctype", inMain("<!doctype html>"), /comments and other/],
+    ["a comment in an SVG", edit("assets/favicon.svg", "</svg>", "<!-- x --></svg>"), /favicon.svg: comments and other/],
+    ["CDATA in an SVG", edit("assets/favicon.svg", "</svg>", "<![CDATA[x]]></svg>"), /favicon.svg: comments and other/],
     ["a JavaScript file", add("app.js"), /not allowed in the published site/],
     ["a dotfile", add(".private.txt"), /not allowed in the published site/],
     ["a symlink", (d) => symlinkSync("index.html", join(d, "copy.html")), /not a regular file/],
@@ -90,7 +98,7 @@ describe("checkSite", () => {
     ["a mailto link", inMain('<a href="mailto:a@example.com">x</a>')],
     ["a query and anchor", inMain('<a href="/expenses/?x=1#main">x</a>')],
     ["a > inside an attribute", inMain('<p title="a > b">x</p>')],
-    ["commented-out markup", inMain("<!-- <script></script> -->")],
+    ["an XML declaration in an SVG", edit("assets/favicon.svg", "<svg", '<?xml version="1.0"?><svg')],
   ];
   for (const [name, change] of allowed) {
     it(`allows ${name}`, () =>
