@@ -26,8 +26,7 @@ function decode(text) {
 
 export function parseTags(source) {
   const tags = [];
-  const text = source.replace(/<!--[\s\S]*?-->|<!doctype[^>]*>|<\?[\s\S]*?\?>/gi, "");
-  for (const [, close, name, body, selfClose] of text.matchAll(
+  for (const [, close, name, body, selfClose] of source.matchAll(
     /<(\/?)([a-z][\w:-]*)((?:"[^"]*"|'[^']*'|[^"'>/]|\/(?!>))*)(\/?)>/gi,
   )) {
     const attrs = {};
@@ -38,6 +37,9 @@ export function parseTags(source) {
   }
   return tags;
 }
+
+// Browsers end these at places a simple parser can't match (`<!-->`), so they could hide a tag from parseTags.
+const hasHiddenMarkup = (source, prolog) => /<[!?]/.test(source.replace(prolog, ""));
 
 function listFiles(root) {
   return readdirSync(root, { recursive: true, withFileTypes: true })
@@ -103,6 +105,7 @@ export function checkSite(root) {
     const source = read(file);
     const open = tags.filter((t) => !t.close);
     if (!/^\s*<!doctype html>/i.test(source)) report(file, "missing doctype");
+    if (hasHiddenMarkup(source, /^\s*<!doctype html>/i)) report(file, "comments and other <! or <? markup are not allowed");
     const unbalanced = balance(tags);
     if (unbalanced) report(file, unbalanced);
     for (const name of ["html", "head", "body", "h1", "main"]) {
@@ -144,6 +147,8 @@ export function checkSite(root) {
 
   for (const file of regular) {
     if (file.endsWith(".svg")) {
+      if (hasHiddenMarkup(read(file), /^\s*<\?xml\s[^<>]*\?>/))
+        report(file, "comments and other <! or <? markup are not allowed");
       for (const { name, attrs } of parseTags(read(file)))
         if (["script", "foreignobject"].includes(name) || Object.keys(attrs).some((k) => k.startsWith("on")))
           report(file, "active content in SVG");
