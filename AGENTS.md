@@ -32,13 +32,15 @@ node scripts/check-site.mjs                                     # site checks
 node --test "scripts/*.test.mjs" ".claude/hooks/*.test.mjs"     # site check and hook tests (from the repo root)
 node --test infra/index.test.mjs                                # Pulumi program against mocks (needs npm ci in infra/)
 
+npm run --prefix deploy dev                                     # site/ as production serves it, on http://localhost:8787
+
 node scripts/build-staging.mjs                                  # site/ plus noindex, into dist/staging
 cd deploy && npm ci                                             # install the pinned Wrangler
 npx --no-install wrangler dev --config wrangler.staging.jsonc   # serve dist/staging locally, with _headers and the 404 page
 node scripts/smoke.mjs http://localhost:8787 --noindex          # smoke test it (from the repo root)
 ```
 
-The Python preview server does not apply `_headers` or custom 404 routing. Use `wrangler dev` for those.
+The Python preview server does not apply `_headers`, the custom 404 page or the trailing-slash redirect. `npm run --prefix deploy dev` does. If port 8787 is taken, add `-- --port <port>`.
 
 Before calling a site change done, run the site checks, load every affected page over HTTP, and check there is no horizontal overflow at 320, 768, 1024 and 1440 px. Run the tests after changing `scripts/`, `infra/`, `deploy/`, `.github/workflows/`, `.claude/hooks/`, `.claude/settings.json` or `.codex/hooks.json`.
 

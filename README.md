@@ -20,7 +20,13 @@ From this project folder run:
 python3 -m http.server 4173 --bind 127.0.0.1 --directory site
 ```
 
-Open http://127.0.0.1:4173. Use an HTTP server rather than opening files directly, because navigation uses root-relative paths. Stop the server with Ctrl+C. Python's preview server does not apply Cloudflare `_headers` or custom 404 routing.
+Open http://127.0.0.1:4173. Use an HTTP server rather than opening files directly, because navigation uses root-relative paths. Stop the server with Ctrl+C. Python's preview server does not apply Cloudflare `_headers`, the custom 404 page or the trailing-slash redirect. To see the site as production serves it, run this instead and open http://localhost:8787:
+
+```sh
+npm run --prefix deploy dev
+```
+
+It reinstalls the pinned Wrangler each time. If port 8787 is taken, add `-- --port 8790`.
 
 ## Deployment
 
