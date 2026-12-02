@@ -66,6 +66,7 @@ describe("checkSite", () => {
     ["a changed footer", edit("expenses/index.html", ">Support</a></footer>", ">Help</a></footer>"), /<footer> differs/],
     ["a changed header", edit("404.html", ">About<", ">Info<"), /<header> differs/],
     ["a footer on the homepage", inMain("</main><footer>x</footer><main>"), /index.html: <footer> is not allowed here/],
+    ["a footer on the 404 page", edit("404.html", "</main>", "</main><footer>x</footer>"), /404.html: <footer> is not allowed here/],
     ["a missing Expenses Tracker footer", edit("expenses/index.html", /<footer[\s\S]*<\/footer>/, ""), /expenses\/index.html: missing <footer>/],
     ["a missing header", edit("index.html", /<header[\s\S]*?<\/header>/, ""), /index.html: missing <header>/],
     ["a not-found page without noindex", edit("404.html", /<meta name="robots"[^>]*>/, ""), /must be noindex/],

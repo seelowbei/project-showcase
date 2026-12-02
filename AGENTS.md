@@ -46,7 +46,7 @@ Before calling a site change done, run the site checks, load every affected page
 
 - **Static only.** No JavaScript, packages or build step for anything in `site/`, and no third-party fonts, analytics or external runtime requests.
 - **Keep the CSP intact.** It blocks scripts, inline styles and external assets. Styling goes in `site/assets/styles.css`, with no `style` attributes or `<style>` blocks.
-- **Navigation is repeated in each page, and the Expenses Tracker footer in each Expenses Tracker page and the 404 page.** The homepage has no footer. Update every copy together.
+- **Navigation is repeated in each page, and the Expenses Tracker footer in each Expenses Tracker page.** The homepage and 404 page have no footer. Update every copy together.
 - **Use root-relative URLs** for internal links and assets.
 - **Don't overstate the product.** Make no claim about registration, Google verification, data handling or limits that hasn't been verified against the deployed app.
 - **Policies are final.** Privacy and terms took effect on 1 December 2026. Change their meaning only when the user asks, and confirm the new effective date. Don't invent operator, contact, date or retention details.

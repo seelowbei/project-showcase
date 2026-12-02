@@ -4,7 +4,7 @@ A self-contained static website matching the approved Night Observatory directio
 
 ## Files and editing
 
-Publish only the contents of `site/`. The HTML files are the editable source, not generated build output. Shared styling is in `site/assets/styles.css`; navigation markup is repeated in each page, and the Expenses Tracker footer in each Expenses Tracker page and the 404 page, so update each copy together. The orbital illustration and favicon are SVG. The ledger illustration uses sample data and is not an actual app screenshot.
+Publish only the contents of `site/`. The HTML files are the editable source, not generated build output. Shared styling is in `site/assets/styles.css`; navigation markup is repeated in each page, and the Expenses Tracker footer in each Expenses Tracker page, so update each copy together. The orbital illustration and favicon are SVG. The ledger illustration uses sample data and is not an actual app screenshot.
 
 - `/`: personal homepage with both projects and About section.
 - `/expenses/`: Expenses Tracker introduction, data-flow explanation, beta limits, and native accessible FAQ disclosures.

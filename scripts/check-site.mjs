@@ -133,7 +133,7 @@ export function checkSite(root) {
 
     for (const part of ["header", "footer"]) {
       const html = new RegExp(`<${part}\\b[\\s\\S]*?</${part}>`, "i").exec(source)?.[0];
-      const required = part === "header" || file !== "index.html";
+      const required = part === "header" || file.startsWith("expenses/");
       if (!html) {
         if (required) report(file, `missing <${part}>`);
       } else if (!required) report(file, `<${part}> is not allowed here`);
