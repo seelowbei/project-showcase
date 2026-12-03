@@ -1,6 +1,6 @@
 # cellow.space
 
-A self-contained static website matching the approved Night Observatory direction: navy, ivory, amber, editorial serif headings, and a minimal footer. The pages have no packages, build step, JavaScript, third-party fonts or analytics. A small read-only Worker serves agents on a few paths (see below). `deploy/` and `infra/` pin the tools that publish it.
+A self-contained static website matching the approved Night Observatory direction: navy, ivory, amber, editorial serif headings, and a minimal footer. The pages have no packages, build step, third-party fonts or analytics, and their only JavaScript is `assets/webmcp.js`, which offers agents in the browser read-only WebMCP tools. A small read-only Worker serves agents on a few paths (see below). `deploy/` and `infra/` pin the tools that publish it.
 
 ## Files and editing
 
@@ -10,7 +10,7 @@ Publish only the contents of `site/`. The HTML files are the editable source, no
 - `/expenses/`: Expenses Tracker introduction, data-flow explanation, beta limits, and native accessible FAQ disclosures.
 - `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: Singapore-law policies effective 2 December 2026, and the support page.
 - `404.html`: custom not-found page.
-- `_headers`: Cloudflare static-asset response headers, including a no-script content security policy.
+- `_headers`: Cloudflare static-asset response headers, including a content security policy that allows only same-origin scripts (the WebMCP script) and no inline ones.
 - `**/index.md`: Markdown copies of the pages. Run `node scripts/build-markdown.mjs` after editing a page; `check-site` fails while a copy is stale.
 - `.well-known/`: agent discovery files (`api-catalog`, `mcp/server-card.json`, `ai-catalog.json`, `agent-skills/`). After editing a `SKILL.md`, update its `sha256` digest in `agent-skills/index.json`; `check-site` checks it.
 

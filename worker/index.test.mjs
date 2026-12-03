@@ -83,7 +83,7 @@ describe("pages", () => {
       const text = await response.text();
       assert.equal(text, read(`${path.slice(1)}index.md`));
       assert.equal(response.headers.get("x-markdown-tokens"), String(Math.ceil(text.length / 4)));
-      assert.ok(response.headers.get("content-security-policy").includes("script-src 'none'"));
+      assert.ok(response.headers.get("content-security-policy").includes("script-src 'self'"));
     });
 
     it(`serves the HTML of ${page} unchanged`, async () => {

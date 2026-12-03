@@ -58,6 +58,15 @@ describe("checkSite", () => {
     ["an external stylesheet", inHead('<link rel="stylesheet" href="https://example.com/a.css">'), /external asset/],
     ["an image without alt", inMain('<img src="/assets/favicon.svg">'), /without alt/],
     ["a script", inMain("<script></script>"), /<script> is not allowed/],
+    ["an inline script", inHead('<script type="module">x</script>'), /<script> is not allowed/],
+    ["another script file", inHead('<script type="module" src="/assets/favicon.svg"></script>'), /<script> is not allowed/],
+    ["the WebMCP script twice", inHead('<script type="module" src="/assets/webmcp.js"></script>'), /more than one/],
+    ["the WebMCP script outside <head>", (d) => {
+      edit("index.html", '<script type="module" src="/assets/webmcp.js"></script>', "")(d);
+      inMain('<script type="module" src="/assets/webmcp.js"></script>')(d);
+    }, /must be in <head>/],
+    ["a page without the WebMCP script", edit("expenses/terms/index.html", '<script type="module" src="/assets/webmcp.js"></script>', ""), /terms\/index.html: missing <script/],
+    ["a missing WebMCP script file", (d) => rmSync(join(d, "assets/webmcp.js")), /webmcp.js: missing/],
     ["a style block", inMain("<style></style>"), /<style> is not allowed/],
     ["an inline style", inMain('<p style="color:red">x</p>'), /inline style/],
     ["an unquoted inline style", inMain("<p style=color:red>x</p>"), /inline style/],
@@ -76,7 +85,7 @@ describe("checkSite", () => {
     ["a missing header", edit("index.html", /<header[\s\S]*?<\/header>/, ""), /index.html: missing <header>/],
     ["a not-found page without noindex", edit("404.html", /<meta name="robots"[^>]*>/, ""), /must be noindex/],
     ["noindex on a public page", inHead('<meta name="robots" content="noindex">'), /unexpected noindex/],
-    ["a weakened CSP", edit("_headers", "script-src 'none'", "script-src 'none' 'unsafe-inline'"), /script-src 'none'/],
+    ["a weakened CSP", edit("_headers", "script-src 'self'", "script-src 'self' 'unsafe-inline'"), /script-src 'self'/],
     ["a removed CSP", edit("_headers", /.*Content-Security-Policy.*/, ""), /CSP for/],
     ["a second CSP", append("_headers", "\n/x\n  Content-Security-Policy: default-src *\n"), /more than one CSP/],
     ["an external CSS url", append("assets/styles.css", "\na{background:url(https://example.com/a.png)}"), /external asset/],
