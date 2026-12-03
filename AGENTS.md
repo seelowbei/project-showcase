@@ -65,7 +65,7 @@ Before calling a site change done, run the site checks, load every affected page
 - **Staging:** every merge to `main` runs `deploy.yml`: CI, deploy to the `cellow-space-staging` Worker, then a smoke test of `main-staging.cellow.space`. Pulumi (`infra/`) creates the Workers, domains and redirects, from the user's laptop; keep `routes` out of the Wrangler config and code out of the Pulumi program.
 - **Stacks:** settings live in `infra/Pulumi.<stack>.yaml`.
 - **Production:** publishing a GitHub release (`vX.Y.Z`, on a commit of `main` that passed staging) runs `release.yml`: release checks, CI, approval, deploy to the `cellow-space` Worker, then a smoke test of `cellow.space`. A manual run with an existing tag rolls back. Releases, approvals and rollbacks are the user's.
-- **Redirects:** the `production` stack owns the zone's one redirect ruleset and the `www` record. Every rule must name its hosts, because `expenses` shares the zone. Deploys check the redirects but only warn.
+- **Redirects:** the `production` stack owns the zone's one redirect ruleset, the `www` record and the DNS-AID SVCB record, which agents trust only while the zone stays DNSSEC-signed. Every rule must name its hosts, because `expenses` shares the zone. Deploys check the redirects but only warn.
 - **HSTS:** set in `site/_headers` for this site's own hosts. Don't add `includeSubDomains` or `preload` unless asked: they would bind every `cellow.space` subdomain, including the sibling apps.
 - **Redirects stay 302** by the user's choice. Don't switch them to 301 unless asked.
 - Commit hashes here are SHA-256 (64 characters). Don't assume 40.
@@ -83,7 +83,7 @@ Before calling a site change done, run the site checks, load every affected page
 - **Push to `main` or merge into it.** `.claude/hooks/protect-main.mjs` blocks the push. Push a feature branch and open a PR. Check `git status -sb` before committing, since the user may have switched branches between turns.
 - **Merge PRs, publish or edit releases, approve deployments, run workflows, or change GitHub settings or secrets.** Merges and releases deploy, and your `gh` login counts as the user's. `protect-main.mjs` blocks these for both agents. It allows `gh api` writes only to issues and pulls, GraphQL only as inline read queries, and no direct GitHub API requests. It is best effort, so don't look for ways around it; ask the user.
 - **Commit or push unless asked.**
-- **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (`url-shortener` and `expenses-tracker` manage their own records with Pulumi; this repo's Pulumi manages the apex, `www` and `main-staging`). Ask the user to run them.
+- **Deploy or change DNS:** no `wrangler` or `cf` deploy, rollback, delete or secret commands, and no changes to any `cellow.space` DNS record (`url-shortener` and `expenses-tracker` manage their own records with Pulumi; this repo's Pulumi manages the apex, `www`, `main-staging` and the `_mcp._agents` DNS-AID record). Ask the user to run them.
 - **Change infrastructure:** no `pulumi up`, `destroy`, `refresh`, `import`, `cancel`, `state`, `stack init/rm` or `config set/rm`. `pulumi preview` is fine. Ask the user to apply.
 - **Touch secrets:** never read, print or commit `.env` or `.dev.vars` files, or API tokens. `.claude/hooks/protect-secrets.mjs` blocks file access for both agents.
 - **Edit the sibling app repositories** as part of a task here.

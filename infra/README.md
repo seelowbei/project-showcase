@@ -9,7 +9,7 @@ Run this from your laptop only. Agents may run `pulumi preview`; the user applie
 | Stack | Creates | Worker | Hostname |
 |---|---|---|---|
 | `staging` | Worker, custom domain | `cellow-space-staging` | `main-staging.cellow.space` |
-| `production` | Worker, custom domain, `www` record, redirect rules | `cellow-space` | `cellow.space` |
+| `production` | Worker, custom domain, `www` record, DNS-AID record (`_mcp._agents`), redirect rules | `cellow-space` | `cellow.space` |
 
 `Pulumi.<stack>.yaml` holds the account ID, Worker name, hostname, zone name and, for production, the zone ID. None of them is a secret. Tokens never go in stack config.
 
@@ -27,7 +27,7 @@ The Pulumi token is limited to the one account and the `cellow.space` zone. Clou
 |---|---|---|---|
 | Account | Workers Scripts: Edit | Workers Scripts: Write | Workers |
 | Zone | Workers Routes: Edit | Workers Routes: Write | Custom domains |
-| Zone | DNS: Edit | DNS: Write | `www` record (production only) |
+| Zone | DNS: Edit | DNS: Write | `www` and DNS-AID records (production only) |
 | Zone | Single Redirect: Edit | Dynamic URL Redirects: Write | Redirects (production only) |
 
 Don't use Bulk or Mass URL Redirects, Account Rulesets, Transform Rules or Config Rules instead of the last one.
