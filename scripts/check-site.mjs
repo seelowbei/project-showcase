@@ -12,13 +12,15 @@ const VOID = new Set("area base br col embed hr img input link meta source track
 const NOINDEX = ["404.html"];
 const POLICIES = ["expenses/privacy/index.html", "expenses/terms/index.html", "expenses/support/index.html"];
 const DISCOVERY = [".well-known/api-catalog", ".well-known/mcp/server-card.json", ".well-known/ai-catalog.json", ".well-known/agent-skills/index.json"];
-const REQUIRED = ["index.html", "expenses/index.html", "_headers", ...NOINDEX, ...POLICIES, ...DISCOVERY];
-const REQUIRED_CSP = ["default-src 'self'", "style-src 'self'", "img-src 'self'", "script-src 'none'", "object-src 'none'"];
+const WEBMCP = "assets/webmcp.js";
+const WEBMCP_TAG = `<script type="module" src="/${WEBMCP}"></script>`;
+const REQUIRED = ["index.html", "expenses/index.html", "_headers", WEBMCP, ...NOINDEX, ...POLICIES, ...DISCOVERY];
+const REQUIRED_CSP = ["default-src 'self'", "style-src 'self'", "img-src 'self'", "script-src 'self'", "object-src 'none'"];
 const EXTENSIONS = /\.(?:html|css|svg|png|jpg|jpeg|webp|avif|ico|txt|xml|woff2|md|json)$/;
 const WELL_KNOWN = ".well-known/";
 const EXTENSIONLESS = new Set(["_headers", ".well-known/api-catalog"]);
 const SKILLS = ".well-known/agent-skills/index.json";
-const FORBIDDEN_TAGS = new Set(["script", "style", "base", "iframe", "object", "embed", "form"]);
+const FORBIDDEN_TAGS = new Set(["style", "base", "iframe", "object", "embed", "form"]);
 const EXTERNAL = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
 
 function decode(text) {
@@ -76,6 +78,7 @@ export function checkSite(root) {
     if (!regular) report(path, "not a regular file");
     else if (
       !EXTENSIONLESS.has(path) &&
+      path !== WEBMCP &&
       (path.replace(/^\.well-known\//, "").split("/").some((p) => p.startsWith(".")) || !EXTENSIONS.test(path))
     )
       report(path, "file type is not allowed in the published site");
@@ -125,6 +128,15 @@ export function checkSite(root) {
     if (!open.find((t) => t.name === "html")?.attrs.lang) report(file, "missing lang");
     const pageIds = ids.get(file);
     for (const id of new Set(pageIds.filter((id, i) => pageIds.indexOf(id) !== i))) report(file, `duplicate id ${id}`);
+
+    const scripts = open.filter((t) => t.name === "script").length;
+    const webmcpTags = source.split(WEBMCP_TAG).length - 1;
+    const head = /<head>[\s\S]*?<\/head>/i.exec(source)?.[0] ?? "";
+    if (scripts !== webmcpTags || (source.match(/<script\b/gi) ?? []).length !== webmcpTags)
+      report(file, `<script> is not allowed, except ${WEBMCP_TAG} in <head>`);
+    else if (webmcpTags > 1) report(file, `more than one ${WEBMCP_TAG}`);
+    else if (webmcpTags && !head.includes(WEBMCP_TAG)) report(file, `${WEBMCP_TAG} must be in <head>`);
+    else if (!webmcpTags && posix.basename(file) === "index.html") report(file, `missing ${WEBMCP_TAG}`);
 
     for (const { name, attrs } of open) {
       if (FORBIDDEN_TAGS.has(name)) report(file, `<${name}> is not allowed`);

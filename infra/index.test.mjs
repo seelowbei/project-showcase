@@ -76,12 +76,21 @@ describe("infra", () => {
 
   it("staging manages no zone-wide resources", () => assert.equal(resources(run("staging")).length, 2));
 
-  it("production adds only the www record and the host-scoped redirects", () => {
+  it("production adds only the www and DNS-AID records and the host-scoped redirects", () => {
     const [, , ...extra] = resources(run("production"));
-    assert.deepEqual(extra.map((r) => r.type), ["cloudflare:index/dnsRecord:DnsRecord", "cloudflare:index/ruleset:Ruleset"]);
-    const [record, ruleset] = extra.map((r) => r.inputs);
-    assert.equal(record.name, "www.cellow.space");
+    assert.deepEqual(extra.map((r) => r.type), [
+      "cloudflare:index/dnsRecord:DnsRecord",
+      "cloudflare:index/dnsRecord:DnsRecord",
+      "cloudflare:index/ruleset:Ruleset",
+    ]);
+    const inputs = extra.map((r) => r.inputs);
+    const record = inputs.find((r) => r.name === "www.cellow.space");
+    const dnsaid = inputs.find((r) => r.name === "_mcp._agents.cellow.space");
+    const ruleset = inputs[2];
     assert.equal(record.proxied, true);
+    assert.equal(dnsaid.type, "SVCB");
+    assert.equal(dnsaid.proxied, undefined);
+    assert.deepEqual(dnsaid.data, { priority: 1, target: "cellow.space.", value: 'alpn="h2" port=443 mandatory=alpn,port' });
     assert.equal(ruleset.phase, "http_request_dynamic_redirect");
     assert.deepEqual(
       ruleset.rules.map((r) => [r.expression, r.actionParameters.fromValue.targetUrl.expression]),

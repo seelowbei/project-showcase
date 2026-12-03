@@ -47,6 +47,16 @@ if (zoneId) {
     comment: "Redirects to the apex. Managed by Pulumi (cellow-space/production)",
   });
 
+  // DNS-AID entry for the Worker's /mcp. Agents trust it only while the zone stays DNSSEC-signed.
+  new cloudflare.DnsRecord("dnsaid-mcp", {
+    zoneId,
+    name: `_mcp._agents.${apex}`,
+    type: "SVCB",
+    data: { priority: 1, target: `${apex}.`, value: 'alpn="h2" port=443 mandatory=alpn,port' },
+    ttl: 3600,
+    comment: "DNS-AID entry for the MCP server. Managed by Pulumi (cellow-space/production)",
+  });
+
   new cloudflare.Ruleset(
     "redirects",
     {
