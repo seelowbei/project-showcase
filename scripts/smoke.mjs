@@ -11,14 +11,18 @@ import { parseArgs } from "node:util";
 
 const SITE = fileURLToPath(new URL("../site", import.meta.url));
 
-export function expectedHeaders(text) {
-  const lines = text.split("\n");
-  const rest = lines.slice(lines.findIndex((l) => l.trim() === "/*") + 1);
-  const end = rest.findIndex((l) => /^\S/.test(l));
-  return (end < 0 ? rest : rest.slice(0, end))
-    .filter((l) => l.includes(":"))
-    .map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()]);
+export function headerRules(text) {
+  const rules = new Map();
+  let headers = null;
+  for (const line of text.split("\n")) {
+    if (/^\S/.test(line)) rules.set(line.trim(), (headers = rules.get(line.trim()) ?? []));
+    else if (headers && line.includes(":"))
+      headers.push([line.slice(0, line.indexOf(":")).trim(), line.slice(line.indexOf(":") + 1).trim()]);
+  }
+  return rules;
 }
+
+export const expectedHeaders = (text) => headerRules(text).get("/*") ?? [];
 
 const urlPath = (file) => `/${file.replace(/(^|\/)index\.html$/, "$1")}`;
 
@@ -33,7 +37,7 @@ const HOME_LINKS = ['rel="api-catalog"', 'rel="service-doc"', 'rel="alternate"; 
 
 export async function smoke(origin, { noindex = false, site = SITE } = {}) {
   const problems = [];
-  const headers = expectedHeaders(readFileSync(join(site, "_headers"), "utf8"));
+  const rules = headerRules(readFileSync(join(site, "_headers"), "utf8"));
   const files = readdirSync(site, { recursive: true, withFileTypes: true })
     .filter((e) => e.isFile() && ![".DS_Store", "_headers"].includes(e.name))
     .map((e) => relative(site, join(e.parentPath, e.name)).split(sep).join("/"));
@@ -46,7 +50,7 @@ export async function smoke(origin, { noindex = false, site = SITE } = {}) {
       signal: AbortSignal.timeout(10_000),
     });
 
-  async function check(path, status, body, type, { init, prefixed = false } = {}) {
+  async function check(path, status, body, type, { init, prefixed = false, rule = path } = {}) {
     const label = init?.headers?.accept ? `${path} (Accept: ${init.headers.accept})` : path;
     const report = (message) => problems.push(`${label}: ${message}`);
     let response, actual;
@@ -64,9 +68,9 @@ export async function smoke(origin, { noindex = false, site = SITE } = {}) {
     const matches = prefixed ? actual.subarray(actual.length - body?.length).equals(body) : actual.equals(body);
     if (body && !matches) report("body differs from the repository");
     if (type && !response.headers.get("content-type")?.startsWith(type)) report(`content type is not ${type}`);
-    for (const [name, value] of headers) {
+    for (const [name, value] of [...(rules.get("/*") ?? []), ...(rules.get(rule) ?? [])]) {
       const actualValue = response.headers.get(name);
-      // The Worker appends its own Link values on /, so the one from _headers only has to be among them.
+      // Link values from several rules and the Worker are joined, so each one only has to be among them.
       const ok = name.toLowerCase() === "link" ? actualValue?.split(/,\s*(?=<)/).includes(value) : actualValue === value;
       if (!ok) report(`${name} is ${actualValue ?? "missing"}`);
     }
@@ -84,7 +88,10 @@ export async function smoke(origin, { noindex = false, site = SITE } = {}) {
     if (file.endsWith("index.html") && response?.status === 200) {
       if (!/\baccept\b/i.test(response.headers.get("vary") ?? "")) problems.push(`${urlPath(file)}: Vary does not include Accept`);
       const markdown = readFileSync(join(site, file.replace(/\.html$/, ".md")));
-      const negotiated = await check(urlPath(file), 200, markdown, "text/markdown", { init: { headers: { accept: "text/markdown" } } });
+      const negotiated = await check(urlPath(file), 200, markdown, "text/markdown", {
+        init: { headers: { accept: "text/markdown" } },
+        rule: urlPath(file.replace(/\.html$/, ".md")),
+      });
       if (negotiated?.status === 200 && !/^\d+$/.test(negotiated.headers.get("x-markdown-tokens") ?? ""))
         problems.push(`${urlPath(file)}: x-markdown-tokens is missing`);
     }

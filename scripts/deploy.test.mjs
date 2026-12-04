@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { addNoindex, buildStaging } from "./build-staging.mjs";
-import { expectedHeaders, smoke } from "./smoke.mjs";
+import { expectedHeaders, headerRules, smoke } from "./smoke.mjs";
 import { fakeAssets } from "./fake-assets.mjs";
 import worker from "../worker/index.mjs";
 
@@ -64,6 +64,13 @@ it("only staging is served as noindex", () => {
 
 it("expectedHeaders reads only the /* block", () => {
   assert.deepEqual(expectedHeaders("/*\n  A: b: c\n\n/x\n  D: e\n"), [["A", "b: c"]]);
+});
+
+it("headerRules groups headers by path", () => {
+  assert.deepEqual(
+    [...headerRules("/*\n  A: b\n\n/x.md\n  Link: <https://e.com/>; rel=\"canonical\"\n")],
+    [["/*", [["A", "b"]]], ["/x.md", [["Link", '<https://e.com/>; rel="canonical"']]]],
+  );
 });
 
 async function withServer(override, fn, { noindex = true } = {}) {
@@ -125,6 +132,8 @@ describe("smoke", () => {
     ["no token count", (_, r) => delete r.headers["x-markdown-tokens"], /x-markdown-tokens is missing/],
     ["a missing sitemap Link on /", (p, r) => p === "/" && (r.headers.link = r.headers.link.replace('</sitemap.xml>; rel="sitemap", ', "")), /\/: Link is </],
     ["a missing Link header", (p, r) => p === "/" && delete r.headers.link, /Link header lacks rel="api-catalog"/],
+    ["a Markdown copy without its canonical", (p, r) => p === "/expenses/index.md" && (r.headers.link = '</sitemap.xml>; rel="sitemap"'), /\/expenses\/index.md: Link is </],
+    ["negotiated Markdown without its canonical", (p, r, q) => p === "/expenses/" && q.headers.get("accept") === "text/markdown" && (r.headers.link = '</sitemap.xml>; rel="sitemap"'), /\/expenses\/ \(Accept: text\/markdown\): Link is </],
     ["a wrong api-catalog type", (p, r) => p === "/.well-known/api-catalog" && (r.headers["content-type"] = "application/json"), /api-catalog: content type is not application\/linkset\+json/],
     ["a missing MCP server", (p, r) => p === "/mcp" && Object.assign(r, { status: 404, headers: { ...r.headers, "content-type": "text/html" } }), /\/mcp: 404, content type text\/html/],
     ["an MCP GET that is served", (p, r, q) => p === "/mcp" && q.method === "GET" && (r.status = 200), /GET expected 405/],

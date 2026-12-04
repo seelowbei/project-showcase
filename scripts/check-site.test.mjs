@@ -83,6 +83,14 @@ describe("checkSite", () => {
     ["a footer on the 404 page", edit("404.html", "</main>", "</main><footer>x</footer>"), /404.html: <footer> is not allowed here/],
     ["a missing Expenses Tracker footer", edit("expenses/index.html", /<footer[\s\S]*<\/footer>/, ""), /expenses\/index.html: missing <footer>/],
     ["a missing header", edit("index.html", /<header[\s\S]*?<\/header>/, ""), /index.html: missing <header>/],
+    ["a page without a canonical link", edit("expenses/terms/index.html", /<link rel="canonical"[^>]*>/, ""), /terms\/index.html: expected one <link rel="canonical"/],
+    ["a canonical link to another page", edit("expenses/index.html", 'rel="canonical" href="https://cellow.space/expenses/"', 'rel="canonical" href="https://cellow.space/"'), /expenses\/index.html: expected one <link rel="canonical"/],
+    ["a canonical link outside <head>", (d) => {
+      edit("index.html", /<link rel="canonical"[^>]*>/, "")(d);
+      inMain('<link rel="canonical" href="https://cellow.space/">')(d);
+    }, /index.html: expected one <link rel="canonical" href="https:\/\/cellow.space\/"> in <head>/],
+    ["a canonical link on the 404 page", edit("404.html", "</head>", '<link rel="canonical" href="https://cellow.space/"></head>'), /404.html: a noindex page must not have a canonical/],
+    ["a Markdown copy without a canonical Link header", edit("_headers", /\n\/expenses\/terms\/index\.md\n.*\n/, "\n"), /_headers: \/expenses\/terms\/index.md must send Link/],
     ["a not-found page without noindex", edit("404.html", /<meta name="robots"[^>]*>/, ""), /must be noindex/],
     ["noindex on a public page", inHead('<meta name="robots" content="noindex">'), /unexpected noindex/],
     ["a weakened CSP", edit("_headers", "script-src 'self'", "script-src 'self' 'unsafe-inline'"), /script-src 'self'/],

@@ -6,3 +6,18 @@
   Link: </sitemap.xml>; rel="sitemap"
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'
+
+/index.md
+  Link: <https://cellow.space/>; rel="canonical"
+
+/expenses/index.md
+  Link: <https://cellow.space/expenses/>; rel="canonical"
+
+/expenses/privacy/index.md
+  Link: <https://cellow.space/expenses/privacy/>; rel="canonical"
+
+/expenses/terms/index.md
+  Link: <https://cellow.space/expenses/terms/>; rel="canonical"
+
+/expenses/support/index.md
+  Link: <https://cellow.space/expenses/support/>; rel="canonical"

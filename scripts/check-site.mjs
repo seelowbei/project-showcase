@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, posix, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { markdownFile, pageUrl, toMarkdown } from "./build-markdown.mjs";
+import { headerRules } from "./smoke.mjs";
 
 const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
 const NOINDEX = ["404.html"];
@@ -162,6 +163,13 @@ export function checkSite(root) {
       else if (shared[part].html !== html) report(file, `<${part}> differs from ${shared[part].file}`);
     }
 
+    const canonicals = open.filter((t) => t.name === "link" && t.attrs.rel?.toLowerCase() === "canonical");
+    const canonical = `<link rel="canonical" href="${pageUrl(file)}">`;
+    if (NOINDEX.includes(file)) {
+      if (canonicals.length) report(file, "a noindex page must not have a canonical link");
+    } else if (canonicals.length !== 1 || canonicals[0].attrs.href !== pageUrl(file) || !head.includes(canonical))
+      report(file, `expected one ${canonical} in <head>`);
+
     const noindex = open.some(
       (t) => t.name === "meta" && t.attrs.name?.toLowerCase() === "robots" && /\bnoindex\b/i.test(t.attrs.content),
     );
@@ -204,11 +212,15 @@ export function checkSite(root) {
     }
   }
 
+  const rules = files.has("_headers") ? headerRules(read("_headers")) : new Map();
   const copies = new Set();
   for (const file of pages.keys()) {
     if (posix.basename(file) !== "index.html") continue;
     const copy = markdownFile(file);
     copies.add(copy);
+    const link = `<${pageUrl(file)}>; rel="canonical"`;
+    if (files.has("_headers") && !rules.get(`/${copy}`)?.some(([name, value]) => name.toLowerCase() === "link" && value === link))
+      report("_headers", `/${copy} must send Link: ${link}`);
     if (!files.has(copy)) report(copy, "missing; run node scripts/build-markdown.mjs");
     else {
       let expected;
