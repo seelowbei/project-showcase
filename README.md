@@ -11,7 +11,7 @@ Publish only the contents of `site/`. The HTML files are the editable source, no
 - `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: Singapore-law policies effective 2 December 2026, and the support page.
 - `404.html`: custom not-found page.
 - `_headers`: Cloudflare static-asset response headers, including a content security policy that allows only same-origin scripts (the WebMCP script) and no inline ones.
-- `**/index.md`: Markdown copies of the pages. Run `node scripts/build-markdown.mjs` after editing a page; `check-site` fails while a copy is stale.
+- `**/index.md`: Markdown copies of the pages. Run `node scripts/build-markdown.mjs` after editing a page; `check-site` fails while a copy is stale. Each page declares its absolute `https://cellow.space/` URL with `<link rel="canonical">`, and `_headers` gives each copy a `Link: <…>; rel="canonical"` back to its page; `check-site` enforces both, so add them with any new page.
 - `.well-known/`: agent discovery files (`api-catalog`, `mcp/server-card.json`, `ai-catalog.json`, `agent-skills/`). After editing a `SKILL.md`, update its `sha256` digest in `agent-skills/index.json`; `check-site` checks it.
 
 ## Worker for agents
