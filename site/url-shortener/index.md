@@ -44,11 +44,13 @@ Turn on click stats for up to 3 links to see clicks over time, referrers, countr
 
 ## See it in action
 
-![The URL Shortener home page: a Long URL field and a Shorten button, with the result go.cellow.space/aZ3kP9q, a Copy button, its destination and when it expires.](https://cellow.space/assets/url-shortener-shorten.svg)**Shorten without signing up.** Paste a long URL and copy your go.cellow.space link. A link made without an account shows when it expires.
+![The URL Shortener home page without an account: a Long URL field and a Shorten button, with the result go.cellow.space/aZ3kP9q, a Copy button, its destination and when it expires.](https://cellow.space/assets/url-shortener-shorten.svg)**Shorten without signing up.** Paste a long URL and copy your go.cellow.space link. A link made without an account shows when it expires.
 
-![The Your links page: a table of five short links with their destinations, click counts and statuses, marked Active, Disabled or Flagged.](https://cellow.space/assets/url-shortener-links.svg)**Keep every link in one place.** With an account, see each link’s destination, clicks and status, and open it to edit, disable, delete or get its QR code.
+![The home page when logged in: totals for links, total clicks and active links, above the shorten form with the Track clicks switch turned on.](https://cellow.space/assets/url-shortener-home.svg)**Choose which links to track.** With an account, see your totals at a glance and switch on Track clicks for up to 3 links.
 
-![A link’s analytics for 30 days: 1,284 clicks, 962 unique visitors, a chart of clicks over time, top referrers, and devices split between mobile, desktop and tablet.](https://cellow.space/assets/url-shortener-stats.svg)**See what happens after you share.** Turn on click stats for a link to see clicks and unique visitors over 7, 30 or 90 days, with top referrers, countries, devices and browsers.
+![The Your links page: a table of five short links with their destinations, click counts, creation dates and statuses, marked Active, Disabled or Flagged.](https://cellow.space/assets/url-shortener-links.svg)**Keep every link in one place.** See each link’s destination, clicks, creation date and status. Links flagged by Google Safe Browsing are marked.
+
+![A link’s page: its short link, destination and creation date, then analytics for the last 30 days with 1,284 clicks, 962 unique visitors, a chart of clicks over time, top referrers, top countries, devices and browsers.](https://cellow.space/assets/url-shortener-stats.svg)**See what happens after you share.** Open a tracked link to see clicks and unique visitors over 7, 30 or 90 days, with top referrers, countries, devices and browsers. From the same page, change its destination, stop it redirecting, download its QR code or delete it.
 
 Mockups with sample data, not screenshots of real accounts.
 

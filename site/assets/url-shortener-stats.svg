@@ -1,63 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 450" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-  <defs><symbol id="logo" viewBox="0 11 64 42"><g fill="none" stroke-width="8.5" stroke-linecap="round"><path d="M27 16H21A16 16 0 0 0 21 48H27M22 32H42" stroke="#a78bfa"/><path d="M39 16H43A16 16 0 0 1 43 48H39" stroke="#f472b6"/></g></symbol><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".35"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs>
-  <rect x=".5" y=".5" width="1119" height="449" rx="18" fill="#0b0b14" stroke="#272738"/>
-  <use href="#logo" x="24" y="20" width="34" height="22"/>
-  <text x="64" y="37" font-size="17" fill="#f2f1f8" font-weight="700">cellow</text>
-  <rect x="140" y="18" width="49" height="26" rx="8" fill="#1e1b33"/>
-  <text x="164.5" y="35" font-size="12" fill="#f2f1f8" font-weight="600" text-anchor="middle">Links</text>
-  <text x="228.5" y="35" font-size="12" fill="#a3a0b8" font-weight="600" text-anchor="middle">Account</text>
-  <circle cx="1082" cy="31" r="13" fill="#1e1b33" stroke="#272738"/>
-  <text x="1082" y="35.5" font-size="12" fill="#ddd6fe" font-weight="700" text-anchor="middle">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <defs><symbol id="logo" viewBox="0 11 64 42"><g fill="none" stroke-width="8.5" stroke-linecap="round"><path d="M27 16H21A16 16 0 0 0 21 48H27M22 32H42" stroke="#a78bfa"/><path d="M39 16H43A16 16 0 0 1 43 48H39" stroke="#f472b6"/></g></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="#f2f1f8" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="copy" viewBox="0 0 24 24"><g fill="none" stroke="#a3a0b8" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></g></symbol><symbol id="link" viewBox="0 0 24 24"><g fill="none" stroke="#a3a0b8" stroke-width="2" stroke-linecap="round"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></g></symbol><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".35"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs>
+  <rect x=".5" y=".5" width="1119" height="689" rx="18" fill="#0b0b14" stroke="#272738"/>
+  <use href="#logo" x="22" y="20" width="34" height="22"/>
+  <text x="62" y="37" font-size="17" fill="#f2f1f8" font-weight="700">cellow</text>
+  <rect x="140" y="18" width="51" height="26" rx="8" fill="#1e1b33"/>
+  <text x="165.5" y="35" font-size="12" fill="#f2f1f8" font-weight="500" text-anchor="middle">Links</text>
+  <text x="229.5" y="35" font-size="12" fill="#a3a0b8" font-weight="500" text-anchor="middle">Account</text>
+  <text x="1012" y="35" font-size="11.5" fill="#a3a0b8" text-anchor="end">sam@example.com</text>
+  <circle cx="1032" cy="31" r="12" fill="#a78bfa"/>
+  <text x="1032" y="35.5" font-size="11" fill="#140b2e" font-weight="700" text-anchor="middle">S</text>
+  <path d="M1051 29l3.5 3.5 3.5-3.5" fill="none" stroke="#a3a0b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#moon" x="1082" y="24" width="15" height="15"/>
   <path d="M0 62H1120" stroke="#272738"/>
-  <text x="32" y="104" font-size="22" fill="#f2f1f8" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">go.cellow.space/launch-day</text>
-  <rect x="396" y="88" width="54" height="20" rx="10" fill="#0f2a1e"/>
-  <text x="423.2" y="102" font-size="10.5" fill="#4ade80" font-weight="600" text-anchor="middle">Active</text>
-  <text x="32" y="128" font-size="12.5" fill="#a3a0b8">→ https://example.com/events/launch-day-2026</text>
-  <rect x="836" y="86" width="252" height="34" rx="9" fill="#1c1c2b"/>
-  <text x="880" y="107.5" font-size="11.5" fill="#a3a0b8" font-weight="600" text-anchor="middle">7 days</text>
-  <rect x="922" y="90" width="80" height="26" rx="7" fill="#14141f" stroke="#272738"/>
-  <text x="962" y="107.5" font-size="11.5" fill="#f2f1f8" font-weight="600" text-anchor="middle">30 days</text>
-  <text x="1044" y="107.5" font-size="11.5" fill="#a3a0b8" font-weight="600" text-anchor="middle">90 days</text>
-  <text x="32" y="170" font-size="16" fill="#f2f1f8" font-weight="700">Analytics</text>
-  <rect x="32" y="186" width="230" height="100" rx="14" fill="#14141f" stroke="#272738"/>
-  <text x="52" y="218" font-size="12" fill="#a3a0b8" font-weight="500">Clicks, 30 days</text>
-  <text x="52" y="258" font-size="30" fill="#f2f1f8" font-weight="700">1,284</text>
-  <rect x="32" y="298" width="230" height="100" rx="14" fill="#14141f" stroke="#272738"/>
-  <text x="52" y="330" font-size="12" fill="#a3a0b8" font-weight="500">Unique visitors</text>
-  <text x="52" y="370" font-size="30" fill="#f2f1f8" font-weight="700">962</text>
-  <rect x="278" y="186" width="470" height="212" rx="14" fill="#14141f" stroke="#272738"/>
-  <text x="298" y="216" font-size="13" fill="#f2f1f8" font-weight="600">Clicks over time</text>
-  <path d="M300 236H728" stroke="#272738" stroke-dasharray="3 4"/>
-  <path d="M300 307H728" stroke="#272738" stroke-dasharray="3 4"/>
-  <path d="M300 378H728" stroke="#272738" stroke-dasharray="3 4"/>
-  <path d="M300.0 345.5L314.8 340.8L329.5 321.4L344.3 327.1L359.0 310.5L373.8 309.5L388.6 313.3L403.3 301.7L418.1 312.6L432.8 305.6L447.6 317.2L462.3 321.4L477.1 319.4L491.9 316.3L506.6 338.1L521.4 341.6L536.1 337.6L550.9 236.0L565.7 291.8L580.4 350.2L595.2 336.4L609.9 354.8L624.7 332.4L639.4 339.5L654.2 335.8L669.0 328.5L683.7 315.8L698.5 295.8L713.2 301.7L728.0 285.0L728 378L300 378Z" fill="url(#area)"/>
-  <path d="M300.0 345.5L314.8 340.8L329.5 321.4L344.3 327.1L359.0 310.5L373.8 309.5L388.6 313.3L403.3 301.7L418.1 312.6L432.8 305.6L447.6 317.2L462.3 321.4L477.1 319.4L491.9 316.3L506.6 338.1L521.4 341.6L536.1 337.6L550.9 236.0L565.7 291.8L580.4 350.2L595.2 336.4L609.9 354.8L624.7 332.4L639.4 339.5L654.2 335.8L669.0 328.5L683.7 315.8L698.5 295.8L713.2 301.7L728.0 285.0" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="300" y="394" font-size="10" fill="#a3a0b8">8 Nov</text>
-  <text x="728" y="394" font-size="10" fill="#a3a0b8" text-anchor="end">7 Dec</text>
-  <rect x="764" y="186" width="324" height="212" rx="14" fill="#14141f" stroke="#272738"/>
-  <text x="784" y="216" font-size="13" fill="#f2f1f8" font-weight="600">Top referrers</text>
-  <rect x="784" y="234" width="284" height="20" rx="5" fill="#a78bfa" fill-opacity="0.42"/>
-  <text x="794" y="248" font-size="11" fill="#f2f1f8" font-weight="500">Direct</text>
-  <text x="1068" y="248" font-size="11" fill="#f2f1f8" font-weight="700" text-anchor="end">512</text>
-  <rect x="784" y="260" width="189" height="20" rx="5" fill="#a78bfa" fill-opacity="0.35"/>
-  <text x="794" y="274" font-size="11" fill="#f2f1f8" font-weight="500">news.example</text>
-  <text x="1068" y="274" font-size="11" fill="#f2f1f8" font-weight="700" text-anchor="end">341</text>
-  <rect x="784" y="286" width="126" height="20" rx="5" fill="#a78bfa" fill-opacity="0.28"/>
-  <text x="794" y="300" font-size="11" fill="#f2f1f8" font-weight="500">social.example</text>
-  <text x="1068" y="300" font-size="11" fill="#f2f1f8" font-weight="700" text-anchor="end">228</text>
-  <rect x="784" y="312" width="65" height="20" rx="5" fill="#a78bfa" fill-opacity="0.21"/>
-  <text x="794" y="326" font-size="11" fill="#f2f1f8" font-weight="500">mail.example</text>
-  <text x="1068" y="326" font-size="11" fill="#f2f1f8" font-weight="700" text-anchor="end">117</text>
-  <text x="784" y="358" font-size="13" fill="#f2f1f8" font-weight="600">Devices</text>
-  <rect x="784" y="368" width="173" height="8" fill="#a78bfa"/>
-  <rect x="957" y="368" width="99" height="8" fill="#f472b6"/>
-  <rect x="1057" y="368" width="11" height="8" fill="#22d3ee"/>
-  <circle cx="788" cy="388" r="3.5" fill="#a78bfa"/>
-  <text x="796" y="392" font-size="10.5" fill="#a3a0b8">Mobile 61%</text>
-  <circle cx="884" cy="388" r="3.5" fill="#f472b6"/>
-  <text x="892" y="392" font-size="10.5" fill="#a3a0b8">Desktop 35%</text>
-  <circle cx="980" cy="388" r="3.5" fill="#22d3ee"/>
-  <text x="988" y="392" font-size="10.5" fill="#a3a0b8">Tablet 4%</text>
-  <rect x="32" y="414" width="1056" height="1" fill="#272738"/>
-  <text x="32" y="436" font-size="11" fill="#a3a0b8">Sample data. Only the link’s owner can see these stats.</text>
+  <text x="48" y="98" font-size="12" fill="#a3a0b8">← Your links</text>
+  <text x="32" y="142" font-size="26" fill="#f2f1f8" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">go.cellow.space/launch-day</text>
+  <rect x="456" y="125" width="60" height="20" rx="10" fill="#0f2a1e" stroke="#4ade80" stroke-opacity=".2"/>
+  <circle cx="466" cy="135" r="2.5" fill="#4ade80"/>
+  <text x="473" y="139" font-size="10.5" fill="#4ade80" font-weight="600">Active</text>
+  <rect x="530" y="123" width="24" height="24" rx="6" fill="#1c1c2b"/>
+  <use href="#copy" x="536" y="129" width="12" height="12"/>
+  <path d="M34 158v6h8M39 161l3 3-3 3" fill="none" stroke="#a3a0b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="168" font-size="12.5" fill="#a3a0b8">https://example.com/events/launch-day-2026</text>
+  <text x="32" y="192" font-size="12" fill="#a3a0b8">1,284 clicks all time    ·    Created 7 Dec 2026, 11:57</text>
+  <text x="32" y="236" font-size="17" fill="#f2f1f8" font-weight="700">Analytics</text>
+  <rect x="840" y="214" width="248" height="34" rx="9" fill="#14141f" stroke="#272738"/>
+  <text x="884" y="235.5" font-size="11.5" fill="#a3a0b8" font-weight="500" text-anchor="middle">7 days</text>
+  <rect x="924" y="218" width="80" height="26" rx="7" fill="#1e1b33"/>
+  <text x="964" y="235.5" font-size="11.5" fill="#f2f1f8" font-weight="500" text-anchor="middle">30 days</text>
+  <text x="1044" y="235.5" font-size="11.5" fill="#a3a0b8" font-weight="500" text-anchor="middle">90 days</text>
+  <rect x="32" y="262" width="244" height="116" rx="14" fill="#14141f" stroke="#272738"/>
+  <text x="52" y="296" font-size="12" fill="#a3a0b8">Clicks, last 30 days</text>
+  <text x="52" y="340" font-size="30" fill="#f2f1f8" font-weight="700">1,284</text>
+  <rect x="32" y="390" width="244" height="116" rx="14" fill="#14141f" stroke="#272738"/>
+  <text x="52" y="424" font-size="12" fill="#a3a0b8">Unique visitors</text>
+  <text x="52" y="468" font-size="30" fill="#f2f1f8" font-weight="700">962</text>
+  <rect x="290" y="262" width="430" height="244" rx="14" fill="#14141f" stroke="#272738"/>
+  <text x="310" y="292" font-size="13" fill="#f2f1f8" font-weight="600">Clicks over time</text>
+  <path d="M312.0 390.3C318.7 390.3 318.7 340.3 325.4 340.3C332.1 340.3 332.1 313.8 338.8 313.8C345.4 313.8 345.4 346.8 352.1 346.8C358.8 346.8 358.8 368.6 365.5 368.6C372.2 368.6 372.2 370.4 378.9 370.4C385.6 370.4 385.6 375.2 392.3 375.2C399.0 375.2 399.0 370.7 405.7 370.7C412.3 370.7 412.3 400.9 419.0 400.9C425.7 400.9 425.7 438.4 432.4 438.4C439.1 438.4 439.1 453.8 445.8 453.8C452.5 453.8 452.5 446.5 459.2 446.5C465.9 446.5 465.9 409.6 472.6 409.6C479.2 409.6 479.2 357.4 485.9 357.4C492.6 357.4 492.6 360.2 499.3 360.2C506.0 360.2 506.0 388.9 512.7 388.9C519.4 388.9 519.4 349.5 526.1 349.5C532.8 349.5 532.8 325.3 539.4 325.3C546.1 325.3 546.1 322.4 552.8 322.4C559.5 322.4 559.5 346.2 566.2 346.2C572.9 346.2 572.9 410.9 579.6 410.9C586.3 410.9 586.3 453.8 593.0 453.8C599.7 453.8 599.7 447.4 606.3 447.4C613.0 447.4 613.0 440.7 619.7 440.7C626.4 440.7 626.4 416.0 633.1 416.0C639.8 416.0 639.8 414.2 646.5 414.2C653.2 414.2 653.2 428.6 659.9 428.6C666.6 428.6 666.6 402.7 673.2 402.7C679.9 402.7 679.9 365.0 686.6 365.0C693.3 365.0 693.3 312.0 700.0 312.0L700 470L312 470Z" fill="url(#area)"/>
+  <path d="M312.0 390.3C318.7 390.3 318.7 340.3 325.4 340.3C332.1 340.3 332.1 313.8 338.8 313.8C345.4 313.8 345.4 346.8 352.1 346.8C358.8 346.8 358.8 368.6 365.5 368.6C372.2 368.6 372.2 370.4 378.9 370.4C385.6 370.4 385.6 375.2 392.3 375.2C399.0 375.2 399.0 370.7 405.7 370.7C412.3 370.7 412.3 400.9 419.0 400.9C425.7 400.9 425.7 438.4 432.4 438.4C439.1 438.4 439.1 453.8 445.8 453.8C452.5 453.8 452.5 446.5 459.2 446.5C465.9 446.5 465.9 409.6 472.6 409.6C479.2 409.6 479.2 357.4 485.9 357.4C492.6 357.4 492.6 360.2 499.3 360.2C506.0 360.2 506.0 388.9 512.7 388.9C519.4 388.9 519.4 349.5 526.1 349.5C532.8 349.5 532.8 325.3 539.4 325.3C546.1 325.3 546.1 322.4 552.8 322.4C559.5 322.4 559.5 346.2 566.2 346.2C572.9 346.2 572.9 410.9 579.6 410.9C586.3 410.9 586.3 453.8 593.0 453.8C599.7 453.8 599.7 447.4 606.3 447.4C613.0 447.4 613.0 440.7 619.7 440.7C626.4 440.7 626.4 416.0 633.1 416.0C639.8 416.0 639.8 414.2 646.5 414.2C653.2 414.2 653.2 428.6 659.9 428.6C666.6 428.6 666.6 402.7 673.2 402.7C679.9 402.7 679.9 365.0 686.6 365.0C693.3 365.0 693.3 312.0 700.0 312.0" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+  <text x="342" y="492" font-size="10" fill="#a3a0b8" text-anchor="middle">12 Nov</text>
+  <text x="412" y="492" font-size="10" fill="#a3a0b8" text-anchor="middle">17 Nov</text>
+  <text x="482" y="492" font-size="10" fill="#a3a0b8" text-anchor="middle">22 Nov</text>
+  <text x="552" y="492" font-size="10" fill="#a3a0b8" text-anchor="middle">27 Nov</text>
+  <text x="622" y="492" font-size="10" fill="#a3a0b8" text-anchor="middle">2 Dec</text>
+  <text x="692" y="492" font-size="10" fill="#a3a0b8" text-anchor="middle">7 Dec</text>
+  <rect x="734" y="262" width="354" height="244" rx="14" fill="#14141f" stroke="#272738"/>
+  <text x="754" y="292" font-size="13" fill="#f2f1f8" font-weight="600">Top referrers</text>
+  <rect x="754" y="308" width="254" height="21" rx="5" fill="#3b3360" fill-opacity="1.00"/>
+  <text x="762" y="323" font-size="11.5" fill="#f2f1f8" font-weight="500">news.example</text>
+  <text x="1068" y="323" font-size="11.5" fill="#f2f1f8" font-weight="700" text-anchor="end">372</text>
+  <rect x="754" y="334" width="203" height="21" rx="5" fill="#3b3360" fill-opacity="0.88"/>
+  <text x="762" y="349" font-size="11.5" fill="#f2f1f8" font-weight="500">Direct</text>
+  <text x="1068" y="349" font-size="11.5" fill="#f2f1f8" font-weight="700" text-anchor="end">298</text>
+  <rect x="754" y="360" width="165" height="21" rx="5" fill="#3b3360" fill-opacity="0.76"/>
+  <text x="762" y="375" font-size="11.5" fill="#f2f1f8" font-weight="500">www.example.org</text>
+  <text x="1068" y="375" font-size="11.5" fill="#f2f1f8" font-weight="700" text-anchor="end">241</text>
+  <rect x="754" y="386" width="134" height="21" rx="5" fill="#3b3360" fill-opacity="0.64"/>
+  <text x="762" y="401" font-size="11.5" fill="#f2f1f8" font-weight="500">social.example</text>
+  <text x="1068" y="401" font-size="11.5" fill="#f2f1f8" font-weight="700" text-anchor="end">196</text>
+  <rect x="754" y="412" width="110" height="21" rx="5" fill="#3b3360" fill-opacity="0.52"/>
+  <text x="762" y="427" font-size="11.5" fill="#f2f1f8" font-weight="500">mail.example</text>
+  <text x="1068" y="427" font-size="11.5" fill="#f2f1f8" font-weight="700" text-anchor="end">88</text>
+  <rect x="32" y="520" width="590" height="146" rx="14" fill="#14141f" stroke="#272738"/>
+  <text x="52" y="550" font-size="13" fill="#f2f1f8" font-weight="600">Top countries</text>
+  <rect x="52" y="566" width="490" height="21" rx="5" fill="#3b3360" fill-opacity="1.00"/>
+  <text x="60" y="581" font-size="11.5" fill="#f2f1f8" font-weight="500">Singapore</text>
+  <text x="602" y="581" font-size="11.5" fill="#f2f1f8" font-weight="700" text-anchor="end">402</text>
+  <rect x="52" y="592" width="351" height="21" rx="5" fill="#3b3360" fill-opacity="0.88"/>
+  <text x="60" y="607" font-size="11.5" fill="#f2f1f8" font-weight="500">United States</text>
+  <text x="602" y="607" font-size="11.5" fill="#f2f1f8" font-weight="700" text-anchor="end">288</text>
+  <rect x="52" y="618" width="211" height="21" rx="5" fill="#3b3360" fill-opacity="0.76"/>
+  <text x="60" y="633" font-size="11.5" fill="#f2f1f8" font-weight="500">Malaysia</text>
+  <text x="602" y="633" font-size="11.5" fill="#f2f1f8" font-weight="700" text-anchor="end">173</text>
+  <rect x="52" y="644" width="133" height="21" rx="5" fill="#3b3360" fill-opacity="0.64"/>
+  <text x="60" y="659" font-size="11.5" fill="#f2f1f8" font-weight="500">Germany</text>
+  <text x="602" y="659" font-size="11.5" fill="#f2f1f8" font-weight="700" text-anchor="end">109</text>
+  <rect x="636" y="520" width="452" height="146" rx="14" fill="#14141f" stroke="#272738"/>
+  <text x="656" y="550" font-size="13" fill="#f2f1f8" font-weight="600">Devices</text>
+  <rect x="656.0" y="562" width="237.0" height="7" rx="2" fill="#a78bfa"/>
+  <rect x="895.0" y="562" width="146.3" height="7" rx="2" fill="#f472b6"/>
+  <rect x="1043.3" y="562" width="22.7" height="7" rx="2" fill="#22d3ee"/>
+  <circle cx="660" cy="584" r="3.5" fill="#a78bfa"/>
+  <text x="668" y="588" font-size="11" fill="#a3a0b8">Mobile 58%</text>
+  <circle cx="753.0" cy="584" r="3.5" fill="#f472b6"/>
+  <text x="761.0" y="588" font-size="11" fill="#a3a0b8">Desktop 36%</text>
+  <circle cx="852.3" cy="584" r="3.5" fill="#22d3ee"/>
+  <text x="860.3" y="588" font-size="11" fill="#a3a0b8">Tablet 6%</text>
+  <text x="656" y="614" font-size="13" fill="#f2f1f8" font-weight="600">Browsers</text>
+  <rect x="656.0" y="626" width="179.3" height="7" rx="2" fill="#a78bfa"/>
+  <rect x="837.3" y="626" width="125.7" height="7" rx="2" fill="#f472b6"/>
+  <rect x="965.0" y="626" width="59.8" height="7" rx="2" fill="#22d3ee"/>
+  <rect x="1026.8" y="626" width="39.2" height="7" rx="2" fill="#fbbf24"/>
+  <circle cx="660" cy="648" r="3.5" fill="#a78bfa"/>
+  <text x="668" y="652" font-size="11" fill="#a3a0b8">Chrome 44%</text>
+  <circle cx="753.0" cy="648" r="3.5" fill="#f472b6"/>
+  <text x="761.0" y="652" font-size="11" fill="#a3a0b8">Safari 31%</text>
+  <circle cx="846.0" cy="648" r="3.5" fill="#22d3ee"/>
+  <text x="854.0" y="652" font-size="11" fill="#a3a0b8">Edge 15%</text>
+  <circle cx="926.4" cy="648" r="3.5" fill="#fbbf24"/>
+  <text x="934.4" y="652" font-size="11" fill="#a3a0b8">Firefox 10%</text>
 </svg>

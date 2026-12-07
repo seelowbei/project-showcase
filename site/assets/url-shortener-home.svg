@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <defs><symbol id="logo" viewBox="0 11 64 42"><g fill="none" stroke-width="8.5" stroke-linecap="round"><path d="M27 16H21A16 16 0 0 0 21 48H27M22 32H42" stroke="#a78bfa"/><path d="M39 16H43A16 16 0 0 1 43 48H39" stroke="#f472b6"/></g></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="#f2f1f8" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="copy" viewBox="0 0 24 24"><g fill="none" stroke="#a3a0b8" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></g></symbol><symbol id="link" viewBox="0 0 24 24"><g fill="none" stroke="#a3a0b8" stroke-width="2" stroke-linecap="round"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></g></symbol></defs>
+  <rect x=".5" y=".5" width="559" height="439" rx="18" fill="#0b0b14" stroke="#272738"/>
+  <use href="#logo" x="22" y="20" width="34" height="22"/>
+  <text x="62" y="37" font-size="17" fill="#f2f1f8" font-weight="700">cellow</text>
+  <text x="165.5" y="35" font-size="12" fill="#a3a0b8" font-weight="500" text-anchor="middle">Links</text>
+  <text x="229.5" y="35" font-size="12" fill="#a3a0b8" font-weight="500" text-anchor="middle">Account</text>
+  <text x="452" y="35" font-size="11.5" fill="#a3a0b8" text-anchor="end">sam@example.com</text>
+  <circle cx="472" cy="31" r="12" fill="#a78bfa"/>
+  <text x="472" y="35.5" font-size="11" fill="#140b2e" font-weight="700" text-anchor="middle">S</text>
+  <path d="M491 29l3.5 3.5 3.5-3.5" fill="none" stroke="#a3a0b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#moon" x="522" y="24" width="15" height="15"/>
+  <path d="M0 62H560" stroke="#272738"/>
+  <text x="40" y="106" font-size="24" fill="#f2f1f8" font-weight="700" letter-spacing="-.4">Shorten a link</text>
+  <text x="40" y="128" font-size="12" fill="#a3a0b8">Paste a long URL to get a short link you can share.</text>
+  <text x="504" y="120" font-size="12" fill="#f2f1f8" font-weight="600" text-anchor="end">All links</text>
+  <path d="M510 116h9M515 112l4 4-4 4" fill="none" stroke="#f2f1f8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="146" width="152" height="62" rx="12" fill="#14141f" stroke="#272738"/>
+  <text x="54" y="166" font-size="9.5" fill="#a3a0b8" font-weight="500" letter-spacing=".8">LINKS</text>
+  <text x="54" y="194" font-size="20" fill="#f2f1f8" font-weight="700">12</text>
+  <rect x="204" y="146" width="152" height="62" rx="12" fill="#14141f" stroke="#272738"/>
+  <text x="218" y="166" font-size="9.5" fill="#a3a0b8" font-weight="500" letter-spacing=".8">TOTAL CLICKS</text>
+  <text x="218" y="194" font-size="20" fill="#f2f1f8" font-weight="700">1,838</text>
+  <rect x="368" y="146" width="152" height="62" rx="12" fill="#14141f" stroke="#272738"/>
+  <text x="382" y="166" font-size="9.5" fill="#a3a0b8" font-weight="500" letter-spacing=".8">ACTIVE</text>
+  <text x="382" y="194" font-size="20" fill="#f2f1f8" font-weight="700">11</text>
+  <rect x="40" y="222" width="480" height="196" rx="16" fill="#14141f" stroke="#272738"/>
+  <text x="60" y="250" font-size="12" fill="#f2f1f8" font-weight="600">Long URL</text>
+  <rect x="60" y="260" width="328" height="38" rx="8" fill="#0b0b14" stroke="#2e2e42"/>
+  <use href="#link" x="72" y="272" width="14" height="14"/>
+  <text x="94" y="283.5" font-size="12" fill="#a3a0b8">https://example.com/a/long/path</text>
+  <rect x="398" y="260" width="102" height="38" rx="8" fill="#a78bfa"/>
+  <text x="449" y="283.5" font-size="13" fill="#140b2e" font-weight="600" text-anchor="middle">Shorten</text>
+  <rect x="60" y="314" width="26" height="15" rx="7.5" fill="#a78bfa"/><circle cx="78.5" cy="321.5" r="5.5" fill="#f2f1f8"/>
+  <text x="96" y="326" font-size="12" fill="#f2f1f8" font-weight="600">Track clicks</text>
+  <text x="96" y="343" font-size="11" fill="#a3a0b8">Record clicks, referrers, countries and devices for this link.</text>
+  <text x="96" y="358" font-size="11" fill="#a3a0b8">Up to 3 links can have it on.</text>
+  <text x="68" y="384" font-size="11.5" fill="#a3a0b8" font-weight="500">Custom alias</text>
+  <path d="M144 379l3.5 3.5 3.5-3.5" fill="none" stroke="#a3a0b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
