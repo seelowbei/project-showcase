@@ -11,11 +11,12 @@ import { headerRules } from "./smoke.mjs";
 
 const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
 const NOINDEX = ["404.html"];
-const POLICIES = ["expenses/privacy/index.html", "expenses/terms/index.html", "expenses/support/index.html"];
+const PRODUCTS = ["expenses/", "url-shortener/"];
+const POLICIES = PRODUCTS.flatMap((dir) => ["privacy", "terms", "support"].map((page) => `${dir}${page}/index.html`));
 const DISCOVERY = [".well-known/api-catalog", ".well-known/mcp/server-card.json", ".well-known/ai-catalog.json", ".well-known/agent-skills/index.json"];
 const WEBMCP = "assets/webmcp.js";
 const WEBMCP_TAG = `<script type="module" src="/${WEBMCP}"></script>`;
-const REQUIRED = ["index.html", "expenses/index.html", "_headers", WEBMCP, ...NOINDEX, ...POLICIES, ...DISCOVERY];
+const REQUIRED = ["index.html", ...PRODUCTS.map((dir) => `${dir}index.html`), "_headers", WEBMCP, ...NOINDEX, ...POLICIES, ...DISCOVERY];
 const REQUIRED_CSP = ["default-src 'self'", "style-src 'self'", "img-src 'self'", "script-src 'self'", "object-src 'none'"];
 const EXTENSIONS = /\.(?:html|css|svg|png|jpg|jpeg|webp|avif|ico|txt|xml|woff2|md|json)$/;
 const WELL_KNOWN = ".well-known/";
@@ -113,7 +114,7 @@ export function checkSite(root) {
       report(file, `missing anchor ${url}`);
   }
 
-  const shared = { header: null, footer: null };
+  const shared = new Map();
   for (const [file, tags] of pages) {
     const source = read(file);
     const open = tags.filter((t) => !t.close);
@@ -155,12 +156,14 @@ export function checkSite(root) {
 
     for (const part of ["header", "footer"]) {
       const html = new RegExp(`<${part}\\b[\\s\\S]*?</${part}>`, "i").exec(source)?.[0];
-      const required = part === "header" || file.startsWith("expenses/");
+      const product = PRODUCTS.find((dir) => file.startsWith(dir));
+      const required = part === "header" || Boolean(product);
+      const key = part === "header" ? part : `${part}:${product}`;
       if (!html) {
         if (required) report(file, `missing <${part}>`);
       } else if (!required) report(file, `<${part}> is not allowed here`);
-      else if (!shared[part]) shared[part] = { file, html };
-      else if (shared[part].html !== html) report(file, `<${part}> differs from ${shared[part].file}`);
+      else if (!shared.has(key)) shared.set(key, { file, html });
+      else if (shared.get(key).html !== html) report(file, `<${part}> differs from ${shared.get(key).file}`);
     }
 
     const canonicals = open.filter((t) => t.name === "link" && t.attrs.rel?.toLowerCase() === "canonical");

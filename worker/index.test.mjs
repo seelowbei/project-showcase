@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import worker, { HOME_LINKS, LINKS, PAGES, prefersMarkdown } from "./index.mjs";
+import worker, { HOME_LINKS, LINKS, PAGES, URL_SHORTENER_LINKS, prefersMarkdown } from "./index.mjs";
 import { fakeAssets } from "../scripts/fake-assets.mjs";
 import { pages } from "../scripts/build-markdown.mjs";
 
@@ -35,6 +35,12 @@ describe("site data", () => {
   it("every Expenses Tracker link is published on the site", () => {
     const copy = ["expenses/index.md", "expenses/support/index.md", "expenses/privacy/index.md"].map(read).join("\n");
     for (const url of Object.values(LINKS)) assert.ok(copy.includes(`](${url})`) || copy.includes(`url: "${url}"`), url);
+  });
+
+  it("every URL Shortener link is published on the site", () => {
+    const copy = ["url-shortener/index.md", "url-shortener/support/index.md", "url-shortener/privacy/index.md"].map(read).join("\n");
+    for (const url of Object.values(URL_SHORTENER_LINKS))
+      assert.ok(copy.includes(`](${url})`) || copy.includes(`url: "${url}"`), url);
   });
 
   it("every Link target on / exists", () => {
@@ -138,7 +144,7 @@ describe("mcp", () => {
 
   it("lists only read-only tools", async () => {
     const { result } = await rpc("tools/list");
-    assert.deepEqual(result.tools.map((t) => t.name), ["list_pages", "get_page", "get_expenses_tracker_links"]);
+    assert.deepEqual(result.tools.map((t) => t.name), ["list_pages", "get_page", "get_expenses_tracker_links", "get_url_shortener_links"]);
     for (const tool of result.tools) assert.equal(tool.annotations.readOnlyHint, true);
   });
 
@@ -163,6 +169,11 @@ describe("mcp", () => {
   it("get_expenses_tracker_links returns the links", async () => {
     const { result } = await rpc("tools/call", { name: "get_expenses_tracker_links", arguments: {} });
     assert.deepEqual(result.structuredContent, LINKS);
+  });
+
+  it("get_url_shortener_links returns the links", async () => {
+    const { result } = await rpc("tools/call", { name: "get_url_shortener_links", arguments: {} });
+    assert.deepEqual(result.structuredContent, URL_SHORTENER_LINKS);
   });
 
   it("reports an unknown tool and method", async () => {

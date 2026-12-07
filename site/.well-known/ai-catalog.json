@@ -13,7 +13,8 @@
       "representativeQueries": [
         "What is Expenses Tracker?",
         "Where is the Expenses Tracker privacy policy?",
-        "How do I get support for Expenses Tracker?"
+        "How do I get support for Expenses Tracker?",
+        "Where are the URL Shortener terms of use?"
       ]
     },
     {
@@ -23,7 +24,8 @@
       "url": "https://cellow.space/.well-known/agent-skills/cellow-space-guide/SKILL.md",
       "representativeQueries": [
         "Who can join the Expenses Tracker beta?",
-        "How do I delete my Expenses Tracker data?"
+        "How do I delete my Expenses Tracker data?",
+        "How do I report a harmful URL Shortener link?"
       ]
     }
   ]

@@ -4,7 +4,7 @@
     "title": "cellow.space",
     "version": "1.0.0"
   },
-  "description": "Read-only copies of the cellow.space pages: the homepage, Expenses Tracker, and its privacy policy, terms of use and support page.",
+  "description": "Read-only copies of the cellow.space pages: the homepage, and the overview, privacy policy, terms of use and support page of Expenses Tracker and of URL Shortener.",
   "transport": {
     "type": "streamable-http",
     "endpoint": "/mcp"

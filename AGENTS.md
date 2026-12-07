@@ -4,7 +4,7 @@ Instructions for coding agents (Codex, Claude Code, others). This file is the so
 
 ## Project
 
-The website for `cellow.space`: a personal homepage plus the Expenses Tracker landing, privacy, terms and support pages. Hand-written HTML and CSS on Cloudflare Workers Static Assets, with a small read-only Worker (`worker/index.mjs`) in front of a few paths for agents: an MCP server at `/mcp`, Markdown copies of the pages for `Accept: text/markdown`, and the `/.well-known/` discovery files. The pages have no packages, and their only JavaScript is `site/assets/webmcp.js`, read-only WebMCP tools for agents in the browser; `deploy/` pins Wrangler for CI and `infra/` is the Pulumi program. The apps it describes live in the separate `expenses-tracker` and `url-shortener` repositories.
+The website for `cellow.space`: a personal homepage plus the landing, privacy, terms and support pages of Expenses Tracker and URL Shortener. Hand-written HTML and CSS on Cloudflare Workers Static Assets, with a small read-only Worker (`worker/index.mjs`) in front of a few paths for agents: an MCP server at `/mcp`, Markdown copies of the pages for `Accept: text/markdown`, and the `/.well-known/` discovery files. The pages have no packages, and their only JavaScript is `site/assets/webmcp.js`, read-only WebMCP tools for agents in the browser; `deploy/` pins Wrangler for CI and `infra/` is the Pulumi program. The apps it describes live in the separate `expenses-tracker` and `url-shortener` repositories.
 
 `README.md` covers editing and deployment. Read the relevant section before changing copy or headers.
 
@@ -17,6 +17,7 @@ site/.well-known/      agent discovery: api-catalog, MCP server card, ai-catalog
 worker/                the Worker: /mcp, Markdown negotiation, api-catalog type and Link headers; and its tests
 site/assets/           shared styles.css, favicon.svg and webmcp.js
 site/expenses/         Expenses Tracker pages (index, privacy, terms, support)
+site/url-shortener/    URL Shortener pages (index, privacy, terms, support); the app links to /url-shortener/terms and /privacy
 site/_headers          Cloudflare response headers, including the CSP
 site/404.html          custom not-found page
 scripts/               check-site, check-pr-title, check-release, check-redirects, build-staging, build-markdown and smoke (.mjs) and their tests
@@ -53,11 +54,11 @@ Before calling a site change done, run the site checks, load every affected page
 - **Static pages.** No packages or build step for anything in `site/`, and no JavaScript except `site/assets/webmcp.js`, loaded by the one `<script type="module">` tag each page has in `<head>`. It stays read-only, reads only the sitemap and Markdown copies, and makes no external requests. No inline scripts, third-party fonts, analytics or external runtime requests. The Markdown copies are generated but committed, and check-site fails while one is stale.
 - **The Worker stays small and read-only.** No packages, bindings other than `ASSETS`, secrets, state or outbound requests. It runs only on the `run_worker_first` paths in `deploy/wrangler.*.jsonc`, since each run counts as a billed Worker request. Its answers come from the Markdown copies, never from copy written in the Worker.
 - **Keep the CSP intact.** It blocks inline and cross-origin scripts, inline styles and external assets. Styling goes in `site/assets/styles.css`, with no `style` attributes or `<style>` blocks.
-- **Navigation is repeated in each page, and the Expenses Tracker footer in each Expenses Tracker page.** The homepage and 404 page have no footer. Update every copy together.
+- **Navigation is repeated in each page, and each product's footer in each of that product's pages.** The homepage and 404 page have no footer. Update every copy together.
 - **Use root-relative URLs** for internal links and assets.
 - **Don't overstate the product.** Make no claim about registration, Google verification, data handling or limits that hasn't been verified against the deployed app.
-- **Policies are final.** Privacy and terms took effect on 2 December 2026. Change their meaning only when the user asks, and confirm the new effective date. Don't invent operator, contact, date or retention details.
-- **Keep the name exactly "Expenses Tracker".**
+- **Policies are final.** The Expenses Tracker privacy and terms took effect on 2 December 2026, and the URL Shortener ones on 7 December 2026. Change their meaning only when the user asks, and confirm the new effective date. Don't invent operator, contact, date or retention details.
+- **Keep the names exactly "Expenses Tracker" and "URL Shortener".**
 
 ## Delivery
 

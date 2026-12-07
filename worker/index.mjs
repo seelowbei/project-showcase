@@ -10,6 +10,10 @@ export const PAGES = {
   privacy: "/expenses/privacy/",
   terms: "/expenses/terms/",
   support: "/expenses/support/",
+  url_shortener: "/url-shortener/",
+  url_shortener_privacy: "/url-shortener/privacy/",
+  url_shortener_terms: "/url-shortener/terms/",
+  url_shortener_support: "/url-shortener/support/",
 };
 const PAGE_PATHS = new Set(Object.values(PAGES));
 
@@ -21,6 +25,16 @@ export const LINKS = {
   support: "https://cellow.space/expenses/support/",
   source: "https://github.com/seelowbei/expenses-tracker",
   issues: "https://github.com/seelowbei/expenses-tracker/issues",
+};
+
+export const URL_SHORTENER_LINKS = {
+  app: "https://console.cellow.space/",
+  overview: "https://cellow.space/url-shortener/",
+  privacy: "https://cellow.space/url-shortener/privacy/",
+  terms: "https://cellow.space/url-shortener/terms/",
+  support: "https://cellow.space/url-shortener/support/",
+  source: "https://github.com/seelowbei/url-shortener",
+  issues: "https://github.com/seelowbei/url-shortener/issues",
 };
 
 export const HOME_LINKS = [
@@ -44,7 +58,7 @@ const TOOLS = [
     name: "get_page",
     title: "Get page",
     description:
-      "Get the full text of one cellow.space page as Markdown: the homepage, the Expenses Tracker overview, or its privacy policy, terms of use or support page.",
+      "Get the full text of one cellow.space page as Markdown: the homepage, or the overview, privacy policy, terms of use or support page of Expenses Tracker or URL Shortener.",
     inputSchema: {
       type: "object",
       properties: { page: { type: "string", enum: Object.keys(PAGES), description: "Which page to return" } },
@@ -58,6 +72,14 @@ const TOOLS = [
     title: "Get Expenses Tracker links",
     description:
       "Get the links for Expenses Tracker, as published on cellow.space: the app, its overview, privacy policy, terms of use, support page, source code and issue tracker.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: "get_url_shortener_links",
+    title: "Get URL Shortener links",
+    description:
+      "Get the links for URL Shortener, as published on cellow.space: the app, its overview, privacy policy, terms of use, support page, source code and issue tracker.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   },
@@ -137,6 +159,8 @@ async function callTool(name, args, env, origin) {
     return text(markdown);
   }
   if (name === "get_expenses_tracker_links") return { ...text(JSON.stringify(LINKS, null, 2)), structuredContent: LINKS };
+  if (name === "get_url_shortener_links")
+    return { ...text(JSON.stringify(URL_SHORTENER_LINKS, null, 2)), structuredContent: URL_SHORTENER_LINKS };
   return null;
 }
 

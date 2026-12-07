@@ -1,6 +1,6 @@
 ---
 title: "cellow.space — Small projects. Room to explore."
-description: "A personal space for useful tools and hobby projects. Explore Expenses Tracker and the URL Shortener prototype."
+description: "A personal space for useful tools and hobby projects. Explore Expenses Tracker and URL Shortener."
 url: "https://cellow.space/"
 ---
 
@@ -28,13 +28,19 @@ Daily limit resets at midnight Singapore time.
 
 ![Expenses Tracker on a phone: an area to add receipts, a recent receipt marked Done, an SGD total split by category, and grocery entries in the ledger.](https://cellow.space/assets/expenses-preview.svg)
 
-Prototype
+Free
 
-### URL Shortener
+## URL Shortener
 
-A URL shortener in development, with a dashboard for managing links and exploring click activity.
+Short links on go.cellow.space, with a dashboard to manage them and click stats when you want them.
 
-[View on GitHub](https://github.com/seelowbei/url-shortener)
+No account needed · Track clicks on up to 3 links
+
+Links made without an account expire after 7 days.
+
+[Discover the app](https://cellow.space/url-shortener/) · [Shorten a link](https://console.cellow.space/)
+
+![URL Shortener mockups with sample data: a link’s analytics page with clicks over time and top referrers, and in front, the shorten form with the result go.cellow.space/aZ3kP9q.](https://cellow.space/assets/url-shortener-preview.svg)
 
 Behind the space
 

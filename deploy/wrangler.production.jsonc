@@ -12,6 +12,6 @@
     "not_found_handling": "404-page",
     "binding": "ASSETS",
     // Only these paths invoke the Worker (and count as Worker requests); every other asset is served directly.
-    "run_worker_first": ["/", "/expenses/*", "/mcp", "/.well-known/api-catalog"]
+    "run_worker_first": ["/", "/expenses/*", "/url-shortener/*", "/mcp", "/.well-known/api-catalog"]
   }
 }
