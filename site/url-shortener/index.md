@@ -20,7 +20,7 @@ Sign up to keep your links and turn on click stats for up to 3 of them.
 
 Accounts are for people aged 18 or over. Read the [privacy policy](https://cellow.space/url-shortener/privacy/) and [terms of use](https://cellow.space/url-shortener/terms/) before you sign up. [How it works](https://cellow.space/url-shortener/#how-it-works) · [View source](https://github.com/seelowbei/url-shortener)
 
-![URL Shortener: a long web address shortened to go.cellow.space/aZ3kP9q, above a chart of clicks over the past week.](https://cellow.space/assets/url-shortener-preview.svg)
+![URL Shortener mockups with sample data: a link’s analytics page with clicks over time and top referrers, and in front, the shorten form with the result go.cellow.space/aZ3kP9q.](https://cellow.space/assets/url-shortener-preview.svg)
 
 ## Three steps, no clutter
 

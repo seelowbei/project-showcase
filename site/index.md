@@ -30,11 +30,17 @@ Daily limit resets at midnight Singapore time.
 
 Free
 
-### URL Shortener
+## URL Shortener
 
-Short links on go.cellow.space, with a dashboard to manage them and optional click stats.
+Short links on go.cellow.space, with a dashboard to manage them and click stats when you want them.
+
+No account needed · Track clicks on up to 3 links
+
+Links made without an account expire after 7 days.
 
 [Discover the app](https://cellow.space/url-shortener/) · [Shorten a link](https://console.cellow.space/)
+
+![URL Shortener mockups with sample data: a link’s analytics page with clicks over time and top referrers, and in front, the shorten form with the result go.cellow.space/aZ3kP9q.](https://cellow.space/assets/url-shortener-preview.svg)
 
 Behind the space
 
