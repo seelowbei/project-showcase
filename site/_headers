@@ -21,3 +21,15 @@
 
 /expenses/support/index.md
   Link: <https://cellow.space/expenses/support/>; rel="canonical"
+
+/url-shortener/index.md
+  Link: <https://cellow.space/url-shortener/>; rel="canonical"
+
+/url-shortener/privacy/index.md
+  Link: <https://cellow.space/url-shortener/privacy/>; rel="canonical"
+
+/url-shortener/terms/index.md
+  Link: <https://cellow.space/url-shortener/terms/>; rel="canonical"
+
+/url-shortener/support/index.md
+  Link: <https://cellow.space/url-shortener/support/>; rel="canonical"
