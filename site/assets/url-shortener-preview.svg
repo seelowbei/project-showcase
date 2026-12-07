@@ -1,21 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
   <defs>
-    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#F472B6"/></linearGradient>
+    <symbol id="logo" viewBox="0 11 64 42"><g fill="none" stroke-width="8.5" stroke-linecap="round"><path d="M27 16H21A16 16 0 0 0 21 48H27M22 32H42" stroke="#a78bfa"/><path d="M39 16H43A16 16 0 0 1 43 48H39" stroke="#f472b6"/></g></symbol>
     <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".35"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient>
   </defs>
 
-  <rect x="40" y="36" width="520" height="210" rx="22" fill="#0B0B14" stroke="#2c2c44"/>
+  <rect x="40" y="36" width="520" height="210" rx="22" fill="#0B0B14" stroke="#272738"/>
   <circle cx="68" cy="62" r="5" fill="#3a3a55"/><circle cx="86" cy="62" r="5" fill="#3a3a55"/><circle cx="104" cy="62" r="5" fill="#3a3a55"/>
-  <rect x="130" y="52" width="300" height="20" rx="10" fill="#16162a"/>
+  <rect x="130" y="52" width="300" height="20" rx="10" fill="#14141f"/>
   <text x="280" y="66" font-size="11" fill="#8f8fb0" text-anchor="middle">console.cellow.space</text>
 
-  <rect x="68" y="96" width="30" height="30" rx="8" fill="url(#brand)"/>
-  <path d="M79 115l8-8M82 106l3-3a4 4 0 0 1 6 6l-3 3M85 119l-3 3a4 4 0 0 1-6-6l3-3" fill="none" stroke="#0B0B14" stroke-width="2.4" stroke-linecap="round"/>
+  <use href="#logo" x="66" y="100" width="34" height="22"/>
   <text x="110" y="117" font-size="20" font-weight="700" fill="#f4f1ff">Shorten a link</text>
 
-  <rect x="68" y="142" width="358" height="40" rx="10" fill="#16162a" stroke="#34345a"/>
+  <rect x="68" y="142" width="358" height="40" rx="10" fill="#14141f" stroke="#2e2e42"/>
   <text x="84" y="167" font-size="13" fill="#b9b6d6">https://example.com/blog/2026/12/a-very-long-p…</text>
-  <rect x="438" y="142" width="94" height="40" rx="10" fill="url(#brand)"/>
+  <rect x="438" y="142" width="94" height="40" rx="10" fill="#A78BFA"/>
   <text x="485" y="167" font-size="13" font-weight="700" fill="#0B0B14" text-anchor="middle">Shorten</text>
 
   <rect x="68" y="196" width="464" height="34" rx="10" fill="#1b1430" stroke="#A78BFA" stroke-opacity=".55"/>
@@ -25,7 +24,7 @@
   <rect x="482" y="203" width="40" height="20" rx="6" fill="#2a2148"/>
   <text x="502" y="217" font-size="10" font-weight="600" fill="#d7ccff" text-anchor="middle">Copy</text>
 
-  <rect x="96" y="268" width="464" height="164" rx="22" fill="#0B0B14" stroke="#2c2c44"/>
+  <rect x="96" y="268" width="464" height="164" rx="22" fill="#0B0B14" stroke="#272738"/>
   <text x="124" y="300" font-size="12" fill="#8f8fb0">Clicks · last 7 days</text>
   <text x="124" y="330" font-size="26" font-weight="700" fill="#f4f1ff">142</text>
   <text x="532" y="300" font-size="11" fill="#8f8fb0" text-anchor="end">Top referrer</text>

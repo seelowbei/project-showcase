@@ -42,6 +42,16 @@ Sign up with an email and password or with Google. Change where a link goes, dis
 
 Turn on click stats for up to 3 links to see clicks over time, referrers, countries, devices and browsers. Stats are off by default, and only you can see them.
 
+## See it in action
+
+![The URL Shortener home page: a Long URL field and a Shorten button, with the result go.cellow.space/aZ3kP9q, a Copy button, its destination and when it expires.](https://cellow.space/assets/url-shortener-shorten.svg)**Shorten without signing up.** Paste a long URL and copy your go.cellow.space link. A link made without an account shows when it expires.
+
+![The Your links page: a table of five short links with their destinations, click counts and statuses, marked Active, Disabled or Flagged.](https://cellow.space/assets/url-shortener-links.svg)**Keep every link in one place.** With an account, see each link’s destination, clicks and status, and open it to edit, disable, delete or get its QR code.
+
+![A link’s analytics for 30 days: 1,284 clicks, 962 unique visitors, a chart of clicks over time, top referrers, and devices split between mobile, desktop and tablet.](https://cellow.space/assets/url-shortener-stats.svg)**See what happens after you share.** Turn on click stats for a link to see clicks and unique visitors over 7, 30 or 90 days, with top referrers, countries, devices and browsers.
+
+Mockups with sample data, not screenshots of real accounts.
+
 Your data, explained
 
 ## Short links, light on data.
