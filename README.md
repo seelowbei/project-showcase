@@ -8,7 +8,7 @@ Publish only the contents of `site/`. The HTML files are the editable source, no
 
 - `/`: personal homepage with both projects and About section.
 - `/expenses/`: Expenses Tracker introduction, data-flow explanation, beta limits, and native accessible FAQ disclosures.
-- `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: Singapore-law policies effective 2 December 2026, and the support page.
+- `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: Singapore-law privacy policy effective 17 December 2026, terms effective 2 December 2026, and the support page.
 - `/url-shortener/`: URL Shortener introduction, data explanation, limits and FAQ.
 - `/url-shortener/privacy/`, `/url-shortener/terms/`, `/url-shortener/support/`: Singapore-law policies effective 7 December 2026, and the support page, including how to report a harmful link. The app links its sign-up notice and footer to `/url-shortener/terms` and `/url-shortener/privacy` (its `NEXT_PUBLIC_LEGAL_BASE_URL`), so keep those paths.
 - `404.html`: custom not-found page.
