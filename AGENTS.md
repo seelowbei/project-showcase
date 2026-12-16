@@ -57,7 +57,7 @@ Before calling a site change done, run the site checks, load every affected page
 - **Navigation is repeated in each page, and each product's footer in each of that product's pages.** The homepage and 404 page have no footer. Update every copy together.
 - **Use root-relative URLs** for internal links and assets.
 - **Don't overstate the product.** Make no claim about registration, Google verification, data handling or limits that hasn't been verified against the deployed app.
-- **Policies are final.** The Expenses Tracker privacy and terms took effect on 2 December 2026, and the URL Shortener ones on 7 December 2026. Change their meaning only when the user asks, and confirm the new effective date. Don't invent operator, contact, date or retention details.
+- **Policies are final.** The Expenses Tracker terms took effect on 2 December 2026 and its privacy policy on 17 December 2026 (shared format rules), and the URL Shortener ones on 7 December 2026. Change their meaning only when the user asks, and confirm the new effective date. Don't invent operator, contact, date or retention details.
 - **Keep the names exactly "Expenses Tracker" and "URL Shortener".**
 
 ## Delivery
