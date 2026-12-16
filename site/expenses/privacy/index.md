@@ -26,7 +26,8 @@ Do not send personal data through [GitHub Issues](https://github.com/seelowbei/e
 - **Google authorisation:** a refresh token, encrypted by the app before it is stored.
 - **Receipts:** file type, size, a fingerprint used to detect duplicates, the Drive file’s identifier and link, processing status and errors, and what the AI read. Receipt files are stored in your Google Drive, not in the app’s database, but pass through the app when uploaded, read or viewed.
 - **Expense records:** merchant, date, time, amounts, currency, tax, category, payment method, line items, notes and your edits, and the format-rule contributions recorded from your corrections (section 7). These can reveal sensitive details, such as where and when you shop, or health purchases.
-- **Account and usage:** Drive folder identifier and connection status, default currency, account creation time, categories you create, sign-in session records, and records of uploads, retries and AI calls.
+- **Manual and recurring expenses:** expenses you enter yourself, and recurring expenses you set up: merchant, amount, currency, category, payment method, notes, how often it repeats, and its start, end and next due dates. The app adds an entry to your ledger on each due date.
+- **Account and usage:** Drive folder identifier and connection status, default currency, account creation time, the time you last signed in and agreed to this policy and the terms, categories you create, sign-in session records, counts of review flags you found unnecessary for each kind of receipt (section 7), and records of uploads, retries and AI calls.
 - **Technical data:** the hosting provider processes request details such as your IP address and the address requested.
 
 ## 4. Purposes and consent
@@ -34,7 +35,7 @@ Do not send personal data through [GitHub Issues](https://github.com/seelowbei/e
 Personal data is collected, used and disclosed only to:
 
 - sign you in and keep your account working;
-- save receipts to your Drive, read them with AI and show your expense records;
+- save receipts to your Drive, read them with AI, record the expenses you enter or schedule, and show your expense records;
 - improve extraction for all users with format rules learned from corrections (section 7);
 - enforce usage limits, prevent abuse, and keep the app secure and working;
 - answer your requests; and
@@ -58,6 +59,8 @@ Receipt images and PDF files are sent to Cloudflare Workers AI. A PDF is first c
 
 When you first save a reviewed entry the AI extracted, the app compares your values with what the AI read. A recurring kind of correction, such as which printed amount is the total, is recorded against a format rule for that kind of receipt: a normalised merchant name, the file type, the currency, the kind of fix and a short normalised label or currency code. Whether you kept or changed a fix a rule made is recorded too. Format rules are shared, so your corrections improve extraction for all users: once enough users make the same correction, or the operator approves the rule, it fixes that value on other users’ receipts of the same format, using amounts read from their own receipt, and sends those receipts to review. Your own repeated corrections also apply to your later receipts. A rule never holds your amounts, dates or other receipt text, and users cannot see rules or who contributed to them.
 
+The app also counts, for you alone, how often a review flag on a kind of receipt turned out to be unnecessary because you kept the AI’s total, date and currency. After 3 such reviews in a row, that flag is no longer raised on your receipts of that kind. Correcting one of those values resets the count.
+
 ## 8. Who receives data
 
 - **Google**, for sign-in and for receipt files in your Drive.
@@ -75,11 +78,11 @@ Google and Cloudflare operate worldwide, so your data may be stored or processed
 
 - **Account and expense records** are kept until you delete your account. There is no automatic expiry. The operator may delete data that is no longer needed for the purposes above, and may give notice first.
 - **Deleting an entry** removes that entry. The receipt’s processing record, including what the AI read, your format-rule contributions and usage records remain until you delete your account.
-- **Deleting your account** (account menu, Delete account) removes your profile, sign-ins, receipt records, ledger, categories, format-rule contributions and usage records from the live database, and any format rule only you contributed to, and asks Google to revoke the app’s access.
+- **Deleting your account** (account menu, Delete account) removes your profile, sign-ins, receipt records, ledger, recurring expenses, categories, format-rule contributions, review-flag counts and usage records from the live database, and any format rule only you contributed to, and asks Google to revoke the app’s access.
 - **Receipt files** stay in your Google Drive until you delete them.
 - **Recovery history:** deleted records can remain recoverable for up to 7 days through [Cloudflare D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/).
 - **Same-day sign-up block:** a keyed hash of your Google account identifier is kept after deletion to enforce daily limits. It blocks signing up again until midnight Singapore time and is removed by a later daily clean-up, or remains longer if that clean-up fails.
-- **Blocked accounts:** the email address is kept in private settings while the block is needed, even after the account is deleted.
+- **Blocked accounts:** the email address is kept in the app’s database while the block is needed, even after the account is deleted.
 - **Queued messages and logs:** queue messages hold identifiers for up to 24 hours in each of two queues. Logs are kept for a limited period set by Cloudflare.
 
 Data may be kept longer where needed for a legal obligation, a legal claim, or an unresolved security incident.
