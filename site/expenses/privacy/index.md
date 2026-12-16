@@ -25,7 +25,7 @@ Do not send personal data through [GitHub Issues](https://github.com/seelowbei/e
 - **Google account:** account identifier, verified email address, and name when supplied. The app does not store your profile picture.
 - **Google authorisation:** a refresh token, encrypted by the app before it is stored.
 - **Receipts:** file type, size, a fingerprint used to detect duplicates, the Drive file’s identifier and link, processing status and errors, and what the AI read. Receipt files are stored in your Google Drive, not in the app’s database, but pass through the app when uploaded, read or viewed.
-- **Expense records:** merchant, date, time, amounts, currency, tax, category, payment method, line items, notes and your edits, and the format-rule contributions recorded from your corrections (section 7). These can reveal sensitive details, such as your location or health purchases.
+- **Expense records:** merchant, date, time, amounts, currency, tax, category, payment method, line items, notes and your edits, and the format-rule contributions recorded from your corrections (section 7). These can reveal sensitive details, such as where and when you shop, or health purchases.
 - **Account and usage:** Drive folder identifier and connection status, default currency, account creation time, categories you create, sign-in session records, and records of uploads, retries and AI calls.
 - **Technical data:** the hosting provider processes request details such as your IP address and the address requested.
 
