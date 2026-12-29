@@ -96,7 +96,7 @@ describe("infra", () => {
       ruleset.rules.map((r) => [r.expression, r.actionParameters.fromValue.targetUrl.expression]),
       [
         ['(http.host eq "www.cellow.space")', 'concat("https://cellow.space", http.request.uri.path)'],
-        ['(not ssl and http.host in {"cellow.space" "main-staging.cellow.space"})', 'concat("https://", http.host, http.request.uri.path)'],
+        ['(not ssl and http.host in {"cellow.space" "main-staging.cellow.space" "pos.cellow.space" "pos-staging.cellow.space"})', 'concat("https://", http.host, http.request.uri.path)'],
       ],
     );
     for (const rule of ruleset.rules) {
