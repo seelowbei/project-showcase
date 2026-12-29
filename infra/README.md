@@ -134,6 +134,8 @@ Step 4 makes `cellow.space` public, draft policy pages included.
 | `http://` or `https://www.cellow.space` | `https://cellow.space` |
 | `http://cellow.space` | `https://cellow.space` |
 | `http://main-staging.cellow.space` | `https://main-staging.cellow.space` |
+| `http://pos.cellow.space` | `https://pos.cellow.space` |
+| `http://pos-staging.cellow.space` | `https://pos-staging.cellow.space` |
 
 Paths and query strings are kept. They use 302 by choice: browsers cache a 301, which is hard to take back. `expenses` shares the zone and is named in no rule. `go` and `console` don't pass through Cloudflare's proxy, so rules can't affect them.
 

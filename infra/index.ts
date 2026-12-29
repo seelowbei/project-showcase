@@ -69,7 +69,7 @@ if (zoneId) {
         redirect(
           "http_to_https",
           "HTTP to HTTPS",
-          `(not ssl and http.host in {"${apex}" "main-staging.${apex}"})`,
+          `(not ssl and http.host in {"${apex}" "main-staging.${apex}" "pos.${apex}" "pos-staging.${apex}"})`,
           `concat("https://", http.host, http.request.uri.path)`,
         ),
       ],
