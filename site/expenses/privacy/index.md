@@ -8,7 +8,7 @@ url: "https://cellow.space/expenses/privacy/"
 
 # Privacy policy
 
-**Effective 17 December 2026**
+**Effective 30 December 2026**
 
 ## 1. Who this policy covers
 
@@ -80,7 +80,7 @@ Google and Cloudflare operate worldwide, so your data may be stored or processed
 - **Deleting an entry** removes that entry. The receipt’s processing record, including what the AI read, your format-rule contributions and usage records remain until you delete your account.
 - **Deleting your account** (account menu, Delete account) removes your profile, sign-ins, receipt records, ledger, recurring expenses, categories, format-rule contributions, review-flag counts and usage records from the live database, and any format rule only you contributed to, and asks Google to revoke the app’s access.
 - **Receipt files** stay in your Google Drive until you delete them.
-- **Recovery history:** deleted records can remain recoverable for up to 7 days through [Cloudflare D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/).
+- **Recovery history:** deleted records can remain recoverable for up to 30 days through [Cloudflare D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/).
 - **Same-day sign-up block:** a keyed hash of your Google account identifier is kept after deletion to enforce daily limits. It blocks signing up again until midnight Singapore time and is removed by a later daily clean-up, or remains longer if that clean-up fails.
 - **Blocked accounts:** the email address is kept in the app’s database while the block is needed, even after the account is deleted.
 - **Queued messages and logs:** queue messages hold identifiers for up to 24 hours in each of two queues. Logs are kept for a limited period set by Cloudflare.
