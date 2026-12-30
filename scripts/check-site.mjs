@@ -11,7 +11,7 @@ import { headerRules } from "./smoke.mjs";
 
 const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
 const NOINDEX = ["404.html"];
-const PRODUCTS = ["expenses/", "url-shortener/"];
+const PRODUCTS = ["expenses/", "url-shortener/", "pos/"];
 const POLICIES = PRODUCTS.flatMap((dir) => ["privacy", "terms", "support"].map((page) => `${dir}${page}/index.html`));
 const DISCOVERY = [".well-known/api-catalog", ".well-known/mcp/server-card.json", ".well-known/ai-catalog.json", ".well-known/agent-skills/index.json"];
 const WEBMCP = "assets/webmcp.js";

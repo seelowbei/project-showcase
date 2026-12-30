@@ -1,6 +1,6 @@
 ---
 title: "cellow.space — Small projects. Room to explore."
-description: "A personal space for useful tools and hobby projects. Explore Expenses Tracker and URL Shortener."
+description: "A personal space for useful tools and hobby projects. Explore Expenses Tracker, URL Shortener and Simple POS."
 url: "https://cellow.space/"
 ---
 
@@ -41,6 +41,20 @@ Links made without an account expire after 7 days.
 [Discover the app](https://cellow.space/url-shortener/) · [Shorten a link](https://console.cellow.space/)
 
 ![URL Shortener mockups with sample data: a link’s analytics page with clicks over time and top referrers, and in front, the shorten form with the result go.cellow.space/aZ3kP9q.](https://cellow.space/assets/url-shortener-preview.svg)
+
+Free
+
+## Simple POS
+
+A point-of-sale web app for small Singapore shops. Ring up a sale, take cash or PayNow, and give the customer an invoice.
+
+Demo shop to try · No sign-in needed
+
+PayNow payments go straight to your own bank account.
+
+[Discover the app](https://cellow.space/pos/) · [Open Simple POS](https://pos.cellow.space/)
+
+![Simple POS mockup with sample data: a grid of food and drink items, the current sale with a discount, promo code and GST, and in front, a cash payment of $12.85 with $7.15 change.](https://cellow.space/assets/simple-pos-preview.svg)
 
 Behind the space
 

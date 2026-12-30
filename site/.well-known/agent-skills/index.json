@@ -4,9 +4,9 @@
     {
       "name": "cellow-space-guide",
       "type": "skill-md",
-      "description": "Answer questions about cellow.space, Expenses Tracker and URL Shortener from the site's own pages, and point people to their privacy policies, terms of use and support pages.",
+      "description": "Answer questions about cellow.space, Expenses Tracker, URL Shortener and Simple POS from the site's own pages, and point people to the apps' privacy policies, terms of use and support pages.",
       "url": "/.well-known/agent-skills/cellow-space-guide/SKILL.md",
-      "digest": "sha256:e6814afb9d1e7a2b9d3281356a98fc569573428d39ed34e204bb5ebb7220e470"
+      "digest": "sha256:73bdea6cef671123cf9159bf3c5e2ec32e326b055f7cc5f01e4645f597b70a98"
     }
   ]
 }
