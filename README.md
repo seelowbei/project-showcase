@@ -4,13 +4,15 @@ A self-contained static website matching the approved Night Observatory directio
 
 ## Files and editing
 
-Publish only the contents of `site/`. The HTML files are the editable source, not generated build output. Shared styling is in `site/assets/styles.css`; navigation markup is repeated in each page, and each product's footer in each of that product's pages, so update each copy together. The orbital illustration and favicon are SVG. The ledger and URL Shortener illustrations use sample data and are not actual app screenshots.
+Publish only the contents of `site/`. The HTML files are the editable source, not generated build output. Shared styling is in `site/assets/styles.css`; navigation markup is repeated in each page, and each product's footer in each of that product's pages, so update each copy together. The orbital illustration and favicon are SVG. The ledger, URL Shortener and Simple POS illustrations use sample data and are not actual app screenshots.
 
-- `/`: personal homepage with both projects and About section.
+- `/`: personal homepage with all three projects and About section.
 - `/expenses/`: Expenses Tracker introduction, data-flow explanation, beta limits, and native accessible FAQ disclosures.
 - `/expenses/privacy/`, `/expenses/terms/`, `/expenses/support/`: Singapore-law privacy policy effective 30 December 2026, terms effective 2 December 2026, and the support page.
 - `/url-shortener/`: URL Shortener introduction, data explanation, limits and FAQ.
 - `/url-shortener/privacy/`, `/url-shortener/terms/`, `/url-shortener/support/`: Singapore-law policies effective 7 December 2026, and the support page, including how to report a harmful link. The app links its sign-up notice and footer to `/url-shortener/terms` and `/url-shortener/privacy` (its `NEXT_PUBLIC_LEGAL_BASE_URL`), so keep those paths.
+- `/pos/`: Simple POS introduction, which payments are real, data explanation, limits and FAQ.
+- `/pos/privacy/`, `/pos/terms/`, `/pos/support/`: Singapore-law policies effective 30 December 2026, and the support page. The app's login page links to `/pos/terms` and `/pos/privacy`, on `main-staging.cellow.space` from its staging site, so keep those paths.
 - `404.html`: custom not-found page.
 - `_headers`: Cloudflare static-asset response headers, including a content security policy that allows only same-origin scripts (the WebMCP script) and no inline ones.
 - `**/index.md`: Markdown copies of the pages. Run `node scripts/build-markdown.mjs` after editing a page; `check-site` fails while a copy is stale. Each page declares its absolute `https://cellow.space/` URL with `<link rel="canonical">`, and `_headers` gives each copy a `Link: <…>; rel="canonical"` back to its page; `check-site` enforces both, so add them with any new page.
@@ -18,9 +20,9 @@ Publish only the contents of `site/`. The HTML files are the editable source, no
 
 ## Worker for agents
 
-`worker/index.mjs` runs before the static assets on `/`, `/expenses/*`, `/url-shortener/*`, `/mcp` and `/.well-known/api-catalog` only (`run_worker_first` in `deploy/wrangler.*.jsonc`). Every other request is served straight from the assets.
+`worker/index.mjs` runs before the static assets on `/`, `/expenses/*`, `/url-shortener/*`, `/pos/*`, `/mcp` and `/.well-known/api-catalog` only (`run_worker_first` in `deploy/wrangler.*.jsonc`). Every other request is served straight from the assets.
 
-- `POST /mcp`: a stateless, read-only MCP server (streamable HTTP, JSON responses) with the tools `list_pages`, `get_page`, `get_expenses_tracker_links` and `get_url_shortener_links`. Its answers are the Markdown copies.
+- `POST /mcp`: a stateless, read-only MCP server (streamable HTTP, JSON responses) with the tools `list_pages`, `get_page`, `get_expenses_tracker_links`, `get_url_shortener_links` and `get_simple_pos_links`. Its answers are the Markdown copies.
 - Pages requested with `Accept: text/markdown` get their Markdown copy, with `x-markdown-tokens` and `Vary: Accept`. Other requests get the HTML unchanged.
 - `/` carries `Link` headers to the api-catalog, the agent skill and the Markdown copy; the api-catalog is served as `application/linkset+json`.
 

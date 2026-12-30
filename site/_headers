@@ -33,3 +33,15 @@
 
 /url-shortener/support/index.md
   Link: <https://cellow.space/url-shortener/support/>; rel="canonical"
+
+/pos/index.md
+  Link: <https://cellow.space/pos/>; rel="canonical"
+
+/pos/privacy/index.md
+  Link: <https://cellow.space/pos/privacy/>; rel="canonical"
+
+/pos/terms/index.md
+  Link: <https://cellow.space/pos/terms/>; rel="canonical"
+
+/pos/support/index.md
+  Link: <https://cellow.space/pos/support/>; rel="canonical"

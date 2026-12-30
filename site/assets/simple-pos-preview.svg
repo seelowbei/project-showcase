@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <defs>
+    <symbol id="kopi-o" viewBox="0 0 320 320"><path fill="#e9c9a0" d="M0 0h320v320H0z"/><ellipse cx="160" cy="246" rx="112" ry="14" opacity=".15"/><ellipse cx="160" cy="236" rx="108" ry="20" fill="#fff"/><path d="M226 140h18a30 30 0 0 1 0 60h-26" fill="none" stroke="#fff" stroke-width="14"/><path fill="#fff" d="M84 122h152c0 60-22 108-58 108h-36c-36 0-58-48-58-108z"/><path d="M89 158q71 16 142 0" fill="none" stroke="#2f7d5b" stroke-width="7"/><ellipse cx="160" cy="122" rx="76" ry="18" fill="#eee"/><ellipse cx="160" cy="123" rx="66" ry="13" fill="#3a1d10"/></symbol>
+    <symbol id="teh-tarik" viewBox="0 0 320 320"><path fill="#f3d9a4" d="M0 0h320v320H0z"/><ellipse cx="160" cy="262" rx="70" ry="14" opacity=".15"/><path fill="#fff" opacity=".7" d="M96 76h128l-18 186h-92z"/><path fill="#c67a3c" d="M100 112h120l-14 142h-92z"/><path fill="#f7e8cf" d="M100 112h120l-2 20H102z"/><path d="M216 130h20a24 24 0 0 1 0 74h-28" fill="none" stroke="#fff" stroke-width="12"/><path fill="#f7e8cf" d="M100 116q0-36 30-34 30-22 56 0 34-4 34 34z"/></symbol>
+    <symbol id="kaya-toast-set" viewBox="0 0 320 320"><path fill="#cfe0dc" d="M0 0h320v320H0z"/><ellipse cx="160" cy="234" rx="116" ry="14" opacity=".15"/><path fill="#b8692e" d="m56 202 150 26 58-34v20l-58 36-150-28z"/><path fill="#f6d65c" d="m56 184 150 26 58-34v18l-58 34-150-26z"/><path fill="#7fae4d" d="m56 172 150 26 58-34v12l-58 34-150-26z"/><path fill="#e2a45c" d="m56 142 58-36 150 24-58 38z"/><path fill="#b8692e" d="m56 142 150 26 58-38v34l-58 34-150-26z"/><path d="m104 138 92 16M126 122l92 16" stroke="#8a4a1c" stroke-width="7"/></symbol>
+    <symbol id="curry-puff" viewBox="0 0 320 320"><path fill="#f7d3c0" d="M0 0h320v320H0z"/><ellipse cx="160" cy="226" rx="118" ry="14" opacity=".15"/><path fill="#e3a044" d="M44 212q12-124 116-124t116 124q-116 18-232 0z"/><g fill="#c97b22"><circle cx="48" cy="204" r="15"/><circle cx="54" cy="172" r="15"/><circle cx="70" cy="142" r="15"/><circle cx="94" cy="116" r="15"/><circle cx="126" cy="98" r="15"/><circle cx="160" cy="92" r="15"/><circle cx="194" cy="98" r="15"/><circle cx="226" cy="116" r="15"/><circle cx="250" cy="142" r="15"/><circle cx="266" cy="172" r="15"/><circle cx="272" cy="204" r="15"/></g><path d="m122 158-14 28M164 144l-12 34M206 158l-14 28" stroke="#b56a1a" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="nasi-lemak" viewBox="0 0 320 320"><path fill="#f3dca8" d="M0 0h320v320H0z"/><ellipse cx="160" cy="262" rx="104" ry="14" opacity=".15"/><circle cx="160" cy="160" r="116" fill="#fff"/><circle cx="160" cy="160" r="96" fill="#f4f0e6"/><path fill="#3f8a3c" d="M72 168q88-110 178-18-68 104-178 18z"/><ellipse cx="138" cy="140" rx="46" ry="36" fill="#fff"/><g transform="translate(212 130) scale(0.9)"><ellipse rx="34" ry="28" fill="#fff"/><circle r="15" fill="#f7a51c"/></g><ellipse cx="206" cy="184" rx="30" ry="22" fill="#c4301f"/><circle cx="126" cy="202" r="19" fill="#7db356"/><circle cx="126" cy="202" r="14" fill="#dcefc0"/><circle cx="158" cy="212" r="19" fill="#7db356"/><circle cx="158" cy="212" r="14" fill="#dcefc0"/></symbol>
+    <symbol id="laksa" viewBox="0 0 320 320"><path fill="#d3dfe8" d="M0 0h320v320H0z"/><ellipse cx="160" cy="262" rx="104" ry="14" opacity=".15"/><circle cx="160" cy="160" r="116" fill="#fff"/><circle cx="160" cy="160" r="96" fill="#ea8436"/><g fill="none" stroke="#fdf0cf" stroke-width="9" stroke-linecap="round"><path d="M92 150q34-40 68 0t68 0"/><path d="M96 180q34-40 68 0t60 0"/><path d="M112 212q26-34 52 0t48-4"/><path d="M118 122q24-26 46 0t44 0"/></g><path d="M176 124q40-20 44 18-4 26-28 22" fill="none" stroke="#f0664e" stroke-width="18" stroke-linecap="round"/><g fill="#4d8c3a"><circle cx="112" cy="190" r="7"/><circle cx="140" cy="204" r="7"/><circle cx="196" cy="200" r="7"/></g></symbol>
+    <symbol id="bandung" viewBox="0 0 320 320"><path fill="#f8dde2" d="M0 0h320v320H0z"/><ellipse cx="160" cy="262" rx="70" ry="14" opacity=".15"/><path fill="#fff" opacity=".7" d="M96 76h128l-18 186h-92z"/><path fill="#f080a6" d="M100 112h120l-14 142h-92z"/><path fill="#f7a9c2" d="M100 112h120l-2 20H102z"/><g fill="#fff" opacity=".45"><path d="m120 138 28-6 6 28-28 6z"/><path d="m166 150 28 6-6 28-28-6z"/></g></symbol>
+    <symbol id="milo-dinosaur" viewBox="0 0 320 320"><path fill="#d2e2c4" d="M0 0h320v320H0z"/><ellipse cx="160" cy="262" rx="70" ry="14" opacity=".15"/><path fill="#fff" opacity=".7" d="M96 76h128l-18 186h-92z"/><path fill="#7d4a2d" d="M100 112h120l-14 142h-92z"/><path fill="#9a6440" d="M100 112h120l-2 20H102z"/><g fill="#fff" opacity=".45"><path d="m120 138 28-6 6 28-28 6z"/><path d="m166 150 28 6-6 28-28-6z"/></g><path fill="#4a2413" d="M100 112q60-104 120 0-60 22-120 0z"/></symbol>
+    <clipPath id="photo"><rect width="44" height="44" rx="9"/></clipPath>
+    <clipPath id="window"><rect x="10" y="14" width="580" height="404" rx="18"/></clipPath>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>
+  </defs>
+  <g clip-path="url(#window)"><rect x="10" y="14" width="580" height="404" fill="#1b1c1d"/><rect x="394" y="58" width="196" height="360" fill="#2a2c2d"/></g>
+  <rect x="10.5" y="14.5" width="579" height="403" rx="18" fill="none" stroke="#45484a"/>
+  <text x="28" y="41" font-size="13" fill="#f4f5f2" font-weight="600">Demo shop</text>
+  <rect x="294" y="24" width="42" height="24" rx="7" fill="#3b3e40"/>
+  <text x="315" y="40" font-size="10.5" fill="#f4f5f2" font-weight="600" text-anchor="middle">Sell</text>
+  <text x="362" y="40" font-size="10.5" fill="#b4b7b1" text-anchor="middle">Orders</text>
+  <text x="405" y="40" font-size="10.5" fill="#b4b7b1" text-anchor="middle">Items</text>
+  <text x="449" y="40" font-size="10.5" fill="#b4b7b1" text-anchor="middle">Promos</text>
+  <text x="499" y="40" font-size="10.5" fill="#b4b7b1" text-anchor="middle">Reports</text>
+  <text x="552" y="40" font-size="10.5" fill="#b4b7b1" text-anchor="middle">Settings</text>
+  <path d="M10 58H590" stroke="#45484a"/>
+  <text x="28" y="88" font-size="17" fill="#f4f5f2" font-weight="600">New sale</text>
+  <rect x="232.5" y="70.5" width="145" height="26" rx="7" fill="none" stroke="#b4b7b1" stroke-opacity=".7"/>
+  <text x="242" y="87" font-size="9.5" fill="#b4b7b1">Search name or SKU</text>
+  <rect x="28.5" y="110.5" width="170" height="63" rx="12" fill="#2a2c2d" stroke="#d3e27a"/>
+  <g transform="translate(38 120)"><use href="#kopi-o" width="44" height="44" clip-path="url(#photo)"/></g>
+  <text x="94" y="138" font-size="11" fill="#f4f5f2" font-weight="600">Kopi O</text>
+  <text x="94" y="156" font-size="12.5" fill="#f4f5f2" font-weight="600">$1.60</text>
+  <circle cx="82" cy="121" r="9" fill="#d3e27a" stroke="#1b1c1d" stroke-width="1.5"/>
+  <text x="82" y="124.7" font-size="10" fill="#23270f" font-weight="700" text-anchor="middle">2</text>
+  <rect x="207.5" y="110.5" width="170" height="63" rx="12" fill="#2a2c2d" stroke="#d3e27a"/>
+  <g transform="translate(217 120)"><use href="#teh-tarik" width="44" height="44" clip-path="url(#photo)"/></g>
+  <text x="273" y="138" font-size="11" fill="#f4f5f2" font-weight="600">Teh tarik</text>
+  <text x="273" y="156" font-size="12.5" fill="#f4f5f2" font-weight="600">$1.90</text>
+  <circle cx="261" cy="121" r="9" fill="#d3e27a" stroke="#1b1c1d" stroke-width="1.5"/>
+  <text x="261" y="124.7" font-size="10" fill="#23270f" font-weight="700" text-anchor="middle">1</text>
+  <rect x="28.5" y="184.5" width="170" height="63" rx="12" fill="#2a2c2d" stroke="#d3e27a"/>
+  <g transform="translate(38 194)"><use href="#kaya-toast-set" width="44" height="44" clip-path="url(#photo)"/></g>
+  <text x="94" y="212" font-size="11" fill="#f4f5f2" font-weight="600">Kaya toast set</text>
+  <text x="94" y="230" font-size="12.5" fill="#f4f5f2" font-weight="600">$4.80</text>
+  <circle cx="82" cy="195" r="9" fill="#d3e27a" stroke="#1b1c1d" stroke-width="1.5"/>
+  <text x="82" y="198.7" font-size="10" fill="#23270f" font-weight="700" text-anchor="middle">1</text>
+  <rect x="207.5" y="184.5" width="170" height="63" rx="12" fill="#2a2c2d" stroke="#d3e27a"/>
+  <g transform="translate(217 194)"><use href="#curry-puff" width="44" height="44" clip-path="url(#photo)"/></g>
+  <text x="273" y="212" font-size="11" fill="#f4f5f2" font-weight="600">Curry puff</text>
+  <text x="273" y="230" font-size="12.5" fill="#f4f5f2" font-weight="600">$2.20</text>
+  <circle cx="261" cy="195" r="9" fill="#d3e27a" stroke="#1b1c1d" stroke-width="1.5"/>
+  <text x="261" y="198.7" font-size="10" fill="#23270f" font-weight="700" text-anchor="middle">3</text>
+  <rect x="28.5" y="258.5" width="170" height="63" rx="12" fill="#2a2c2d"/>
+  <g transform="translate(38 268)"><use href="#nasi-lemak" width="44" height="44" clip-path="url(#photo)"/></g>
+  <text x="94" y="286" font-size="11" fill="#f4f5f2" font-weight="600">Nasi lemak</text>
+  <text x="94" y="304" font-size="12.5" fill="#f4f5f2" font-weight="600">$5.50</text>
+  <rect x="207.5" y="258.5" width="170" height="63" rx="12" fill="#2a2c2d"/>
+  <g transform="translate(217 268)"><use href="#laksa" width="44" height="44" clip-path="url(#photo)"/></g>
+  <text x="273" y="286" font-size="11" fill="#f4f5f2" font-weight="600">Laksa</text>
+  <text x="273" y="304" font-size="12.5" fill="#f4f5f2" font-weight="600">$5.80</text>
+  <rect x="28.5" y="332.5" width="170" height="63" rx="12" fill="#2a2c2d"/>
+  <g transform="translate(38 342)"><use href="#bandung" width="44" height="44" clip-path="url(#photo)"/></g>
+  <text x="94" y="360" font-size="11" fill="#f4f5f2" font-weight="600">Bandung</text>
+  <text x="94" y="378" font-size="12.5" fill="#f4f5f2" font-weight="600">$2.40</text>
+  <rect x="207.5" y="332.5" width="170" height="63" rx="12" fill="#2a2c2d"/>
+  <g transform="translate(217 342)"><use href="#milo-dinosaur" width="44" height="44" clip-path="url(#photo)"/></g>
+  <text x="273" y="360" font-size="11" fill="#f4f5f2" font-weight="600">Milo dinosaur</text>
+  <text x="273" y="378" font-size="12.5" fill="#f4f5f2" font-weight="600">$3.80</text>
+  <text x="408" y="88" font-size="14" fill="#f4f5f2" font-weight="600">Current sale</text>
+  <text x="408" y="118" font-size="10.5" fill="#f4f5f2" font-weight="600">Kopi O</text>
+  <text x="512" y="118" font-size="10.5" fill="#b4b7b1" text-anchor="middle">× 2</text>
+  <text x="576" y="118" font-size="10.5" fill="#f4f5f2" text-anchor="end">$3.20</text>
+  <path d="M408 130.5H576" stroke="#45484a"/>
+  <text x="408" y="150" font-size="10.5" fill="#f4f5f2" font-weight="600">Teh tarik</text>
+  <text x="512" y="150" font-size="10.5" fill="#b4b7b1" text-anchor="middle">× 1</text>
+  <text x="576" y="150" font-size="10.5" fill="#f4f5f2" text-anchor="end">$1.90</text>
+  <path d="M408 162.5H576" stroke="#45484a"/>
+  <text x="408" y="182" font-size="10.5" fill="#f4f5f2" font-weight="600">Kaya toast set</text>
+  <text x="512" y="182" font-size="10.5" fill="#b4b7b1" text-anchor="middle">× 1</text>
+  <text x="576" y="182" font-size="10.5" fill="#f4f5f2" text-anchor="end">$4.80</text>
+  <path d="M408 194.5H576" stroke="#45484a"/>
+  <text x="408" y="214" font-size="10.5" fill="#f4f5f2" font-weight="600">Curry puff</text>
+  <text x="512" y="214" font-size="10.5" fill="#b4b7b1" text-anchor="middle">× 3</text>
+  <text x="576" y="214" font-size="10.5" fill="#f4f5f2" text-anchor="end">$6.60</text>
+  <path d="M408 226.5H576" stroke="#45484a"/>
+  <text x="408" y="264" font-size="10.5" fill="#b4b7b1">Subtotal</text>
+  <text x="576" y="264" font-size="10.5" fill="#b4b7b1" text-anchor="end">$16.50</text>
+  <text x="408" y="282" font-size="10.5" fill="#d3e27a">Discount 10%</text>
+  <text x="576" y="282" font-size="10.5" fill="#d3e27a" text-anchor="end">−$1.65</text>
+  <text x="408" y="300" font-size="10.5" fill="#d3e27a">WELCOME2</text>
+  <text x="576" y="300" font-size="10.5" fill="#d3e27a" text-anchor="end">−$2.00</text>
+  <text x="408" y="335" font-size="12" fill="#f4f5f2" font-weight="600">Total</text>
+  <text x="576" y="337" font-size="25" fill="#f4f5f2" font-weight="700" text-anchor="end">$12.85</text>
+  <text x="576" y="353" font-size="9" fill="#b4b7b1" text-anchor="end">Includes GST $1.06</text>
+  <rect x="408" y="366" width="168" height="36" rx="10" fill="#d3e27a"/>
+  <text x="492" y="388.5" font-size="12" fill="#23270f" font-weight="600" text-anchor="middle">Pay $12.85</text>
+  <rect x="4.5" y="352.5" width="202" height="90" rx="14" fill="#fff" stroke="#d6d6d6" filter="url(#shadow)"/>
+  <circle cx="30" cy="380" r="11" fill="#dff2e6"/>
+  <path d="M24.8 380.3l3.6 3.6 6.8-7.2" fill="none" stroke="#0f5f36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="384" font-size="12" fill="#111" font-weight="600">Payment done</text>
+  <text x="192" y="384" font-size="12" fill="#111" font-weight="600" text-anchor="end">$12.85</text>
+  <path d="M20 401.5H192" stroke="#d6d6d6"/>
+  <text x="20" y="424" font-size="9.5" fill="#5c5c5c">Cash received $20.00</text>
+  <text x="192" y="424" font-size="9.5" fill="#111" font-weight="600" text-anchor="end">Change $7.15</text>
+</svg>

@@ -14,6 +14,10 @@ export const PAGES = {
   url_shortener_privacy: "/url-shortener/privacy/",
   url_shortener_terms: "/url-shortener/terms/",
   url_shortener_support: "/url-shortener/support/",
+  simple_pos: "/pos/",
+  simple_pos_privacy: "/pos/privacy/",
+  simple_pos_terms: "/pos/terms/",
+  simple_pos_support: "/pos/support/",
 };
 const PAGE_PATHS = new Set(Object.values(PAGES));
 
@@ -37,6 +41,16 @@ export const URL_SHORTENER_LINKS = {
   issues: "https://github.com/seelowbei/url-shortener/issues",
 };
 
+export const SIMPLE_POS_LINKS = {
+  app: "https://pos.cellow.space/",
+  overview: "https://cellow.space/pos/",
+  privacy: "https://cellow.space/pos/privacy/",
+  terms: "https://cellow.space/pos/terms/",
+  support: "https://cellow.space/pos/support/",
+  source: "https://github.com/seelowbei/simple-pos",
+  issues: "https://github.com/seelowbei/simple-pos/issues",
+};
+
 export const HOME_LINKS = [
   '</.well-known/api-catalog>; rel="api-catalog"',
   '</.well-known/agent-skills/cellow-space-guide/SKILL.md>; rel="service-doc"; type="text/markdown"',
@@ -58,7 +72,7 @@ const TOOLS = [
     name: "get_page",
     title: "Get page",
     description:
-      "Get the full text of one cellow.space page as Markdown: the homepage, or the overview, privacy policy, terms of use or support page of Expenses Tracker or URL Shortener.",
+      "Get the full text of one cellow.space page as Markdown: the homepage, or the overview, privacy policy, terms of use or support page of Expenses Tracker, URL Shortener or Simple POS.",
     inputSchema: {
       type: "object",
       properties: { page: { type: "string", enum: Object.keys(PAGES), description: "Which page to return" } },
@@ -80,6 +94,14 @@ const TOOLS = [
     title: "Get URL Shortener links",
     description:
       "Get the links for URL Shortener, as published on cellow.space: the app, its overview, privacy policy, terms of use, support page, source code and issue tracker.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: "get_simple_pos_links",
+    title: "Get Simple POS links",
+    description:
+      "Get the links for Simple POS, as published on cellow.space: the app, its overview, privacy policy, terms of use, support page, source code and issue tracker.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   },
@@ -161,6 +183,8 @@ async function callTool(name, args, env, origin) {
   if (name === "get_expenses_tracker_links") return { ...text(JSON.stringify(LINKS, null, 2)), structuredContent: LINKS };
   if (name === "get_url_shortener_links")
     return { ...text(JSON.stringify(URL_SHORTENER_LINKS, null, 2)), structuredContent: URL_SHORTENER_LINKS };
+  if (name === "get_simple_pos_links")
+    return { ...text(JSON.stringify(SIMPLE_POS_LINKS, null, 2)), structuredContent: SIMPLE_POS_LINKS };
   return null;
 }
 
