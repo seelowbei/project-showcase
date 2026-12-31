@@ -8,7 +8,7 @@ url: "https://cellow.space/pos/terms/"
 
 # Terms of use
 
-**Effective 30 December 2026**
+**Effective 31 December 2026**
 
 ## 1. Agreement
 
@@ -16,11 +16,11 @@ These terms are between you and [@seelowbei](https://github.com/seelowbei), an i
 
 ## 2. Who may use it
 
-To have an account you must be at least 18 and able to enter into a binding agreement. You may use the app for your own shop or business. If you use it for a business, you confirm that you are allowed to agree to these terms for it, and “you” includes that business. The app is made for shops in Singapore.
+To have an account you must be at least 18 and able to enter into a binding agreement. You may use the app for your own shop or business, or as a cashier in a shop whose owner invited you. If you use it for your own business, you confirm that you are allowed to agree to these terms for it, and “you” includes that business. The app is made for shops in Singapore.
 
 ## 3. A free hobby service
 
-The app is a personal project, provided free of charge, without advertising. The operator charges no fee and takes no share of your sales. Usage is limited, including the number of items on sale, the largest sale, photo uploads and invoice emails, and the limits can change. The operator has no obligation to provide support, maintenance, backups, availability or continued access. Have another way to take orders and payments if the app stops working.
+The app is a personal project, provided free of charge, without advertising. The operator charges no fee and takes no share of your sales. Usage is limited, including the number of items on sale, the largest sale, photo uploads, invoice emails, and cashiers and invitations, and the limits can change. The operator has no obligation to provide support, maintenance, backups, availability or continued access. Have another way to take orders and payments if the app stops working.
 
 ## 4. Payments
 
@@ -36,12 +36,15 @@ The demo shop is shared and is for trying the app only. Do not use it for real s
 
 ## 6. Your shop and your responsibilities
 
-You are responsible for your shop, your account and everything sold through it. That includes:
+If you own a shop, you are responsible for it, your account and everything sold through it, including by your cashiers. That includes:
 
 - your goods and services, prices, discounts, refunds and dealings with customers, and any licences you need;
 - your tax. The app calculates GST from the rate and details you enter. You must check that your GST registration, rate, amounts and invoices are correct, and issue any credit note or other document that the law requires, because the app does not;
-- your records. Save your own copies of invoices, orders and reports for as long as the law requires. Deleting your account permanently deletes the app’s copies; and
-- personal data you enter, and any consent you need from your customers.
+- your records. Save your own copies of invoices, orders and reports for as long as the law requires. Deleting your account permanently deletes the app’s copies;
+- who you invite, what they do in your shop, and removing them when they should no longer have access; and
+- personal data you enter, and any consent you need from your customers and the people you invite.
+
+If you are a cashier, you are responsible for your account and for how you use the shop. Use it only as its owner allows. The owner can see which orders you made and can end your access at any time.
 
 Nothing in the app or on this website is tax, legal or financial advice. Your content remains yours. You allow the operator and its service providers to store, display and send it, only as needed to run the app and as the [privacy policy](https://cellow.space/pos/privacy/) describes. Anyone with an invoice’s link can open that invoice.
 
@@ -53,14 +56,14 @@ You must not use the app to:
 - issue false invoices, or show GST when you are not registered for it;
 - collect payments with a PayNow number or UEN that is not yours;
 - upload content that is unlawful, offensive or infringes someone else’s rights;
-- send invoice emails to people who did not ask for them; or
-- access other people’s shops, get around limits, probe, overload or disrupt the app, or resell the service.
+- send invoice emails to people who did not ask for them, or invitations to people who did not agree to be invited; or
+- access a shop that you do not own and are not a cashier in, get around limits, probe, overload or disrupt the app, or resell the service.
 
 The operator may remove content, and suspend or delete any account, that appears to break this section, without notice.
 
 ## 8. Third-party services
 
-The app depends on third parties, including Cloudflare, Google, Stripe, Mailjet, and the banks and PayNow, whose own terms apply to their services. The operator does not control them and, to the fullest extent permitted by law, is not responsible for their acts, outages, changes, charges, data loss or security failures. Each shop is run by its owner. The operator is not a party to any sale and is not responsible for a shop’s goods, services, invoices or refunds.
+The app depends on third parties, including Cloudflare, Google, Stripe, Mailjet, and the banks and PayNow, whose own terms apply to their services. The operator does not control them and, to the fullest extent permitted by law, is not responsible for their acts, outages, changes, charges, data loss or security failures. Each shop is run by its owner. The operator is not a party to any sale, or to any arrangement between a shop’s owner and its cashiers, and is not responsible for a shop’s goods, services, invoices or refunds.
 
 ## 9. No warranties
 

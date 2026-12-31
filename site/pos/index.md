@@ -12,7 +12,7 @@ A free hobby project by cellow.space
 
 A till that opens in your browser. Ring up a sale, take cash or PayNow, and give the customer an invoice.
 
-Try the demo shop without signing in
+Try the demo shop as the owner or a cashier, without signing in
 
 In your own shop, PayNow payments go straight to your bank account.
 
@@ -62,7 +62,9 @@ Your data, explained
 
 **No customer names.** Invoices do not name the customer, and an address used to email a copy is not saved in the app.
 
-**Delete it all yourself.** Deleting your account removes your shop, orders and invoices from the app at once. Database backups last up to 30 days longer.
+**Cashiers see only the till.** They cannot open your orders list, reports or settings. You see their email address and which sales they made.
+
+**Delete it all yourself.** Deleting your account removes your own shop, orders and invoices from the app at once. Database backups last up to 30 days longer.
 
 [Read the privacy policy](https://cellow.space/pos/privacy/) · [Read the terms of use](https://cellow.space/pos/terms/) · [Get support](https://cellow.space/pos/support/)
 
@@ -70,7 +72,7 @@ Your data, explained
 
 ### Can I try it without an account?
 
-Yes. “Try the demo” opens a shared shop with sample items and orders. Other visitors can see what you add, so do not enter personal information. It resets at 4:00 am Singapore time each day, and invoice links from the demo stop working then.
+Yes. Choose “Try it as the owner” or “Try it as a cashier” to open a shared shop with sample items and orders. Other visitors can see what you add, so do not enter personal information. It resets at 4:00 am Singapore time each day, and invoice links from the demo stop working then.
 
 ### Can I use it in a real shop?
 
@@ -82,7 +84,7 @@ If your shop is GST-registered, enter your GST number and rate in Settings. Pric
 
 ### What are the limits?
 
-A shop can have up to 100 items on sale, and each sale can total up to $500 after discounts. An invoice can be emailed 3 times. The demo shop cannot send email, change its settings or upload photos.
+A shop can have up to 100 items on sale, and 500 in total including removed ones. Each sale can total up to $500 after discounts. An invoice can be emailed 3 times, and a shop can email 50 invoices a day. A shop can have 20 people, counting the owner and invitations that are waiting or expired, and can send 20 invitation emails a day. The demo shop cannot send email, change its settings or team, or upload photos.
 
 ### How do refunds work?
 
@@ -90,4 +92,8 @@ Choose the items to refund on the order and give a reason. The app works out the
 
 ### Can my staff have their own logins?
 
-No. Each shop has one Google sign-in and no staff accounts.
+Yes. In Settings, open Team and invite each cashier by their Google email address. They have 7 days to sign in with that address and join. Cashiers can sell, give discounts up to your limit, use promo codes and take payment. Only the owner can see the orders list and reports, record refunds, and change items, promo codes, settings or the team. You can remove a cashier at any time.
+
+### Can I work in more than one shop?
+
+Yes. You can own one shop and be a cashier in others, and switch between them with the same Google account. Ownership of a shop cannot be transferred.

@@ -12,7 +12,7 @@ Publish only the contents of `site/`. The HTML files are the editable source, no
 - `/url-shortener/`: URL Shortener introduction, data explanation, limits and FAQ.
 - `/url-shortener/privacy/`, `/url-shortener/terms/`, `/url-shortener/support/`: Singapore-law policies effective 7 December 2026, and the support page, including how to report a harmful link. The app links its sign-up notice and footer to `/url-shortener/terms` and `/url-shortener/privacy` (its `NEXT_PUBLIC_LEGAL_BASE_URL`), so keep those paths.
 - `/pos/`: Simple POS introduction, which payments are real, data explanation, limits and FAQ.
-- `/pos/privacy/`, `/pos/terms/`, `/pos/support/`: Singapore-law policies effective 30 December 2026, and the support page. The app's login page links to `/pos/terms` and `/pos/privacy`, on `main-staging.cellow.space` from its staging site, so keep those paths.
+- `/pos/privacy/`, `/pos/terms/`, `/pos/support/`: Singapore-law policies effective 31 December 2026, and the support page. The app's login page links to `/pos/terms` and `/pos/privacy`, on `main-staging.cellow.space` from its staging site, so keep those paths.
 - `404.html`: custom not-found page.
 - `_headers`: Cloudflare static-asset response headers, including a content security policy that allows only same-origin scripts (the WebMCP script) and no inline ones.
 - `**/index.md`: Markdown copies of the pages. Run `node scripts/build-markdown.mjs` after editing a page; `check-site` fails while a copy is stale. Each page declares its absolute `https://cellow.space/` URL with `<link rel="canonical">`, and `_headers` gives each copy a `Link: <…>; rel="canonical"` back to its page; `check-site` enforces both, so add them with any new page.
