@@ -6,6 +6,6 @@
     "dev": "npm ci && wrangler dev --config wrangler.production.jsonc"
   },
   "devDependencies": {
-    "wrangler": "4.168.0"
+    "wrangler": "4.177.0"
   }
 }
